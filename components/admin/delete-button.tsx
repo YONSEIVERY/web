@@ -9,6 +9,7 @@ import { deleteSessionSubmission } from '@/app/members/actions/submissions'
 import { deleteIntroComment } from '@/app/members/actions/intro-comments'
 import { deleteSubmissionFeedback } from '@/app/members/actions/feedback'
 import { deleteNotice, deleteSession } from '@/app/members/actions/portal'
+import { deleteMockInvestRound } from '@/app/members/actions/mock-invest'
 import {
   DELETE_INITIAL,
   type DeleteState,
@@ -25,6 +26,7 @@ type Kind =
   | 'submission_feedback'
   | 'club_session'
   | 'notice'
+  | 'mock_invest_round'
 
 const ACTIONS: Record<
   Kind,
@@ -40,6 +42,7 @@ const ACTIONS: Record<
   submission_feedback: deleteSubmissionFeedback,
   club_session: deleteSession,
   notice: deleteNotice,
+  mock_invest_round: deleteMockInvestRound,
 }
 
 export function DeleteButton({

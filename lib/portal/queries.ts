@@ -662,3 +662,125 @@ export async function getIntroComments(
     created_at: String(r.created_at),
   }))
 }
+
+export type MockInvestRound = {
+  id: string
+  title: string
+  teams: string[]
+  is_open: boolean
+  created_at: string
+}
+
+function toRound(r: Record<string, unknown>): MockInvestRound {
+  return {
+    id: String(r.id),
+    title: String(r.title ?? ''),
+    teams: toStringArray(r.teams),
+    is_open: Boolean(r.is_open),
+    created_at: String(r.created_at),
+  }
+}
+
+const ROUND_COLUMNS = 'id, title, teams, is_open, created_at'
+
+/**
+ * 열린 모의 투자 라운드 (0038). 없거나 조회가 실패하면 null.
+ * 레이아웃이 메뉴를 그릴 때마다 부르므로 실패를 던지지 않는다. 마이그레이션
+ * 전에 코드가 먼저 나가도 포털은 그대로이고 모의 투자 메뉴만 숨는다.
+ */
+export async function getOpenMockInvestRound(): Promise<MockInvestRound | null> {
+  const { data, error } = await supabaseService
+    .from('mock_invest_rounds')
+    .select(ROUND_COLUMNS)
+    .eq('is_open', true)
+    .limit(1)
+    .maybeSingle()
+  if (error) {
+    console.error('[getOpenMockInvestRound] query failed', error)
+    return null
+  }
+  return data ? toRound(data as Record<string, unknown>) : null
+}
+
+export async function getMockInvestRounds(): Promise<MockInvestRound[]> {
+  const { data, error } = await supabaseService
+    .from('mock_invest_rounds')
+    .select(ROUND_COLUMNS)
+    .order('created_at', { ascending: false })
+  if (error) {
+    console.error('[getMockInvestRounds] query failed', error)
+    return []
+  }
+  return ((data ?? []) as Record<string, unknown>[]).map(toRound)
+}
+
+export async function getMockInvestRound(id: string): Promise<MockInvestRound | null> {
+  const { data, error } = await supabaseService
+    .from('mock_invest_rounds')
+    .select(ROUND_COLUMNS)
+    .eq('id', id)
+    .maybeSingle()
+  if (error) {
+    console.error('[getMockInvestRound] query failed', error)
+    return null
+  }
+  return data ? toRound(data as Record<string, unknown>) : null
+}
+
+export type MockInvestBallotRow = {
+  ownTeam: string
+  picks: { team: string; chips: number; reason: string }[]
+  passTeam: string
+  passReason: string
+}
+
+function toBallot(r: Record<string, unknown>): MockInvestBallotRow {
+  const picks = Array.isArray(r.picks) ? (r.picks as Record<string, unknown>[]) : []
+  return {
+    ownTeam: String(r.own_team ?? ''),
+    picks: picks.map((p) => ({
+      team: String(p.team ?? ''),
+      chips: Number(p.chips ?? 0),
+      reason: String(p.reason ?? ''),
+    })),
+    passTeam: String(r.pass_team ?? ''),
+    passReason: String(r.pass_reason ?? ''),
+  }
+}
+
+const BALLOT_COLUMNS = 'own_team, picks, pass_team, pass_reason'
+
+/**
+ * 라운드의 전체 투표. 투표자 이메일은 고르지 않는다. 결과 화면과 CSV가
+ * 이 함수만 쓰므로 팀에 보낼 자료에 이메일이 섞일 경로가 없다.
+ * 32명 규모라 페이지네이션은 두지 않는다(PostgREST 기본 1000행).
+ */
+export async function getMockInvestBallots(roundId: string): Promise<MockInvestBallotRow[]> {
+  const { data, error } = await supabaseService
+    .from('mock_invest_ballots')
+    .select(BALLOT_COLUMNS)
+    .eq('round_id', roundId)
+  if (error) {
+    console.error('[getMockInvestBallots] query failed', error)
+    return []
+  }
+  return ((data ?? []) as Record<string, unknown>[]).map(toBallot)
+}
+
+/** 본인 투표 한 건. 투자 화면이 이전 값을 채울 때 쓴다. */
+export async function getMyMockInvestBallot(
+  roundId: string,
+  email: string,
+): Promise<MockInvestBallotRow | null> {
+  const { data, error } = await supabaseService
+    .from('mock_invest_ballots')
+    .select(BALLOT_COLUMNS)
+    .eq('round_id', roundId)
+    .eq('voter_email', email.toLowerCase())
+    .maybeSingle()
+  if (error) {
+    console.error('[getMyMockInvestBallot] query failed', error)
+    return null
+  }
+  return data ? toBallot(data as Record<string, unknown>) : null
+}

@@ -28,7 +28,11 @@ const EXEC_ITEMS: NavItem[] = [
   { href: '/members/manage/sessions' as Route, label: '세션 관리' },
   { href: '/members/manage/notices' as Route, label: '공지 관리' },
   { href: '/members/manage/attendance' as Route, label: '출결 관리' },
+  { href: '/members/manage/invest' as Route, label: '모의 투자 관리' },
 ]
+
+// 모의 투자 라운드가 열려 있을 때만 홈 바로 아래에 세운다(0038).
+const INVEST_ITEM: NavItem = { href: '/members/invest' as Route, label: '모의 투자' }
 
 function isActive(pathname: string, href: string) {
   return href === '/members'
@@ -39,8 +43,11 @@ function isActive(pathname: string, href: string) {
 export function PortalNav({
   isExec,
   email,
+  showInvest = false,
 }: {
   isExec: boolean
+  /** 열린 모의 투자 라운드가 있는지. 레이아웃이 조회해 넘긴다. */
+  showInvest?: boolean
   /** 레이아웃이 이미 확인한 로그인 이메일. 추가 조회 없이 프롭으로 받는다. */
   email: string
 }) {
@@ -52,7 +59,7 @@ export function PortalNav({
       {/* Desktop: fixed left sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col gap-1 border-r border-border p-6 md:flex">
         <Brand className="mb-6" />
-        <NavList isExec={isExec} pathname={pathname} />
+        <NavList isExec={isExec} showInvest={showInvest} pathname={pathname} />
         <LogoutButton email={email} />
       </aside>
 
@@ -95,6 +102,7 @@ export function PortalNav({
             </div>
             <NavList
               isExec={isExec}
+              showInvest={showInvest}
               pathname={pathname}
               onNavigate={() => setOpen(false)}
             />
@@ -109,16 +117,21 @@ export function PortalNav({
 /** 학회원 공통 메뉴 + (임원진일 때) EXEC 섹션 구분 라벨과 관리 메뉴. */
 function NavList({
   isExec,
+  showInvest,
   pathname,
   onNavigate,
 }: {
   isExec: boolean
+  showInvest: boolean
   pathname: string
   onNavigate?: () => void
 }) {
+  const items = showInvest
+    ? [MEMBER_ITEMS[0]!, INVEST_ITEM, ...MEMBER_ITEMS.slice(1)]
+    : MEMBER_ITEMS
   return (
     <>
-      {MEMBER_ITEMS.map((item) => (
+      {items.map((item) => (
         <NavLink
           key={item.href}
           item={item}
