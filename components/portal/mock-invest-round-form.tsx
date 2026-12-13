@@ -37,7 +37,7 @@ export function MockInvestRoundForm() {
         name="teams"
         required
         rows={9}
-        placeholder={'팀 이름을 한 줄에 하나씩\n예:\n쉘로그\n고요'}
+        placeholder={'팀 이름을 한 줄에 하나씩\n예:\n임장메이트\nTICKER'}
         className={INPUT_CLASS}
       />
       <div className="flex flex-wrap items-center justify-between gap-4">
