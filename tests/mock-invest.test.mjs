@@ -52,8 +52,32 @@ test('미투자 이유 팀은 0칩이고 자기 팀이 아니며 이유가 있�
 })
 
 test('내 팀은 목록에 있어야 하고 목록 밖 팀에 칩을 줄 수 없다', () => {
-  assert.match(err({ ...ok(), ownTeam: '' }), /내 팀을 골라/)
+  assert.match(err({ ...ok(), ownTeam: 'Z' }), /목록에 없는/)
   assert.match(err({ ...ok(), chips: { ...ok().chips, Z: 1 } }), /목록에 없는/)
+})
+
+test('소속 팀 없음이면 어느 팀에나 투자하고, 0칩 팀이 없으면 막힌다', () => {
+  const r = validateBallot(TEAMS, { ...ok(), ownTeam: '', chips: { A: 5, B: 3, C: 2 }, reasons: { A: 'a', B: 'b', C: 'c' } })
+  assert.equal(r.ok, true)
+  assert.equal(r.value.ownTeam, '')
+  const all = { A: 2, B: 2, C: 2, D: 2, E: 2 }
+  const reasons = { A: 'a', B: 'b', C: 'c', D: 'd', E: 'e' }
+  assert.match(err({ ...ok(), ownTeam: '', chips: all, reasons, passTeam: '' }), /적을 팀이 없습니다/)
+  // 팀이 있는 사람도 나머지 팀 전부에 주면 같은 안내
+  assert.match(err({ ...ok(), chips: { B: 4, C: 2, D: 2, E: 2 }, reasons, passTeam: '' }), /적을 팀이 없습니다/)
+})
+
+test('팀 이름이 constructor 같은 내장 속성 이름이어도 통과한다', () => {
+  const teams = ['constructor', 'toString', 'A', 'B']
+  const r = validateBallot(teams, {
+    ownTeam: 'A',
+    chips: { constructor: 5, toString: 5 },
+    reasons: { constructor: 'c', toString: 't' },
+    passTeam: 'B',
+    passReason: 'b',
+  })
+  assert.equal(r.ok, true)
+  assert.deepEqual(validateBallot(teams, { ownTeam: 'A', chips: { B: 5 }, reasons: { B: 'b' }, passTeam: 'constructor', passReason: 'x' }).error, '칩 10개를 모두 나눠야 합니다. 지금 5개입니다.')
 })
 
 test('금액 표기', () => {

@@ -18,7 +18,10 @@ export const MAX_TEAM_NAME = 40
 
 export type BallotPick = { team: string; chips: number; reason: string }
 
-/** 폼이 보내는 값. 팀 이름을 키로 칩과 이유를 받는다. */
+/**
+ * 폼이 보내는 값. 팀 이름을 키로 칩과 이유를 받는다.
+ * ownTeam이 빈 문자열이면 소속 팀 없음(창업팀에 속하지 않은 운영진 등)이다.
+ */
 export type BallotInput = {
   ownTeam: string
   chips: Record<string, number>
@@ -41,9 +44,17 @@ export function chipsUsed(chips: Record<string, number>): number {
   return Object.values(chips).reduce((sum, n) => sum + (n || 0), 0)
 }
 
+/**
+ * 팀 이름 키 조회. rec[team]을 그대로 쓰면 'constructor' 같은 이름이
+ * Object.prototype의 속성을 집어 와 칩 수가 함수가 된다.
+ */
+export function ownValue<T>(rec: Record<string, T> | undefined, key: string): T | undefined {
+  return rec && Object.hasOwn(rec, key) ? rec[key] : undefined
+}
+
 export function validateBallot(teams: string[], input: BallotInput): Result<Ballot> {
   const ownTeam = String(input.ownTeam ?? '')
-  if (!teams.includes(ownTeam)) return { ok: false, error: '내 팀을 골라주세요.' }
+  if (ownTeam && !teams.includes(ownTeam)) return { ok: false, error: '목록에 없는 팀이 있습니다.' }
 
   for (const [team, n] of Object.entries(input.chips ?? {})) {
     if (n && !teams.includes(team)) return { ok: false, error: '목록에 없는 팀이 있습니다.' }
@@ -52,12 +63,12 @@ export function validateBallot(teams: string[], input: BallotInput): Result<Ball
   const picks: BallotPick[] = []
   let total = 0
   for (const team of teams) {
-    const chips = input.chips?.[team] ?? 0
+    const chips = ownValue(input.chips, team) ?? 0
     if (!Number.isInteger(chips) || chips < 0 || chips > MAX_CHIPS_PER_TEAM)
       return { ok: false, error: `한 팀에는 칩을 0~${MAX_CHIPS_PER_TEAM}개 줄 수 있습니다.` }
     if (chips === 0) continue
     if (team === ownTeam) return { ok: false, error: '내 팀에는 투자할 수 없습니다.' }
-    const reason = String(input.reasons?.[team] ?? '').trim()
+    const reason = String(ownValue(input.reasons, team) ?? '').trim()
     if (!reason) return { ok: false, error: `${team}에 투자한 이유를 적어주세요.` }
     if (reason.length > MAX_REASON)
       return { ok: false, error: `이유는 ${MAX_REASON}자 이하로 적어주세요.` }
@@ -70,7 +81,14 @@ export function validateBallot(teams: string[], input: BallotInput): Result<Ball
       error: `칩 ${TOTAL_CHIPS}개를 모두 나눠야 합니다. 지금 ${total}개입니다.`,
     }
 
+  // 0칩 팀이 하나도 없으면 미투자 이유를 적을 곳이 없다. 이유를 생략하게 두지
+  // 않고 한 팀을 비우게 한다(모든 표가 같은 모양이라 집계와 DB가 단순하다).
   const passTeam = String(input.passTeam ?? '')
+  if (!teams.some((t) => t !== ownTeam && !picks.some((p) => p.team === t)))
+    return {
+      ok: false,
+      error: '투자하지 않은 이유를 적을 팀이 없습니다. 한 팀은 칩을 주지 말아 주세요.',
+    }
   if (!passTeam) return { ok: false, error: '투자하지 않은 팀 하나를 골라 이유를 적어주세요.' }
   if (!teams.includes(passTeam)) return { ok: false, error: '목록에 없는 팀이 있습니다.' }
   if (passTeam === ownTeam)

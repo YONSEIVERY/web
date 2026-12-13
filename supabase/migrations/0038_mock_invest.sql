@@ -11,7 +11,8 @@
 --
 -- 검증은 서버 액션(lib/portal/mock-invest.ts validateBallot)이 먼저 하고,
 -- 아래 CHECK가 같은 규칙 중 행 하나로 판정할 수 있는 것을 다시 막는다:
--- 칩 합계 10, 팀당 1~5, 이유 필수, 자기 팀과 미투자 이유 팀은 picks에 없음.
+-- 칩 합계 10, 팀당 1~5(chips 키 누락 포함 거절), 이유 필수, 자기 팀과 미투자
+-- 이유 팀은 picks에 없음. own_team이 빈 문자열이면 소속 팀 없음이다.
 -- 팀 이름이 라운드 목록에 있는지는 테이블을 건너야 해서 서버 액션만 본다.
 --
 -- 열린 라운드는 하나뿐이다(부분 유니크 인덱스).
@@ -30,7 +31,7 @@ create table if not exists public.mock_invest_rounds (id uuid primary key defaul
 
 create unique index if not exists mock_invest_rounds_one_open on public.mock_invest_rounds (is_open) where is_open;
 
-create or replace function public.mock_invest_ballot_valid(picks jsonb, own_team text, pass_team text) returns boolean language sql immutable set search_path = '' as $$ select case when jsonb_typeof(picks) <> 'array' or own_team = pass_team then false else coalesce((select sum((e->>'chips')::int) = 10 and bool_and((e->>'chips')::int between 1 and 5 and char_length(btrim(coalesce(e->>'reason', ''))) between 1 and 300 and e->>'team' is not null and e->>'team' not in (own_team, pass_team)) and count(distinct e->>'team') = count(*) from jsonb_array_elements(picks) e), false) end $$;
+create or replace function public.mock_invest_ballot_valid(picks jsonb, own_team text, pass_team text) returns boolean language sql immutable set search_path = '' as $$ select case when jsonb_typeof(picks) <> 'array' or pass_team = '' or own_team = pass_team then false else coalesce((select sum((e->>'chips')::int) = 10 and bool_and(coalesce((e->>'chips')::int between 1 and 5, false) and char_length(btrim(coalesce(e->>'reason', ''))) between 1 and 300 and e->>'team' is not null and e->>'team' not in (own_team, pass_team)) and count(distinct e->>'team') = count(*) from jsonb_array_elements(picks) e), false) end $$;
 
 revoke all on function public.mock_invest_ballot_valid(jsonb, text, text) from public, anon, authenticated;
 grant execute on function public.mock_invest_ballot_valid(jsonb, text, text) to service_role;

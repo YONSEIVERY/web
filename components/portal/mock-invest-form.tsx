@@ -8,12 +8,17 @@ import {
   TOTAL_CHIPS,
   chipsUsed,
   formatWon,
+  ownValue,
   validateBallot,
   type BallotPick,
 } from '@/lib/portal/mock-invest'
 
 const INPUT_CLASS =
   'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
+
+// select의 "소속 팀 없음" 값. 저장할 때는 빈 문자열이 된다. 아직 고르지 않은
+// 상태(null)와 갈라야 내 팀을 깜빡한 사람이 소속 없음으로 처리되지 않는다.
+const NO_TEAM = '__none__'
 
 const STEP_CLASS =
   'flex h-11 w-11 items-center justify-center border border-border font-mono text-lg text-fg-primary transition-colors hover:border-fg-primary disabled:cursor-not-allowed disabled:opacity-30'
@@ -40,7 +45,8 @@ export function MockInvestForm({
   initial: MockInvestInitial
 }) {
   const router = useRouter()
-  const [ownTeam, setOwnTeam] = useState(initial?.ownTeam ?? '')
+  const [ownChoice, setOwnChoice] = useState<string | null>(initial ? initial.ownTeam : null)
+  const ownTeam = ownChoice ?? ''
   const [chips, setChips] = useState<Record<string, number>>(() =>
     Object.fromEntries((initial?.picks ?? []).map((p) => [p.team, p.chips])),
   )
@@ -55,17 +61,21 @@ export function MockInvestForm({
 
   const used = chipsUsed(chips)
   const left = TOTAL_CHIPS - used
-  const passOptions = teams.filter((t) => t !== ownTeam && !(chips[t] ?? 0))
+  const chipsOf = (team: string) => ownValue(chips, team) ?? 0
+  const passOptions = teams.filter((t) => t !== ownTeam && !chipsOf(t))
 
-  const changeOwnTeam = (team: string) => {
-    setOwnTeam(team)
-    setChips((c) => ({ ...c, [team]: 0 }))
-    if (passTeam === team) setPassTeam('')
+  const changeOwnTeam = (value: string) => {
+    const team = value === NO_TEAM ? '' : value
+    setOwnChoice(value ? team : null)
+    if (team) {
+      setChips((c) => ({ ...c, [team]: 0 }))
+      if (passTeam === team) setPassTeam('')
+    }
     setSaved(false)
   }
 
   const step = (team: string, delta: number) => {
-    const next = Math.min(MAX_CHIPS_PER_TEAM, Math.max(0, (chips[team] ?? 0) + delta))
+    const next = Math.min(MAX_CHIPS_PER_TEAM, Math.max(0, chipsOf(team) + delta))
     if (delta > 0 && left <= 0) return
     setChips((c) => ({ ...c, [team]: next }))
     if (next > 0 && passTeam === team) setPassTeam('')
@@ -74,6 +84,10 @@ export function MockInvestForm({
 
   const submit = async () => {
     if (pending) return
+    if (ownChoice === null) {
+      setError('내 팀을 골라주세요. 창업팀에 속하지 않았다면 소속 팀 없음을 고르세요.')
+      return
+    }
     const input = { ownTeam, chips, reasons, passTeam, passReason }
     const checked = validateBallot(teams, input)
     if (!checked.ok) {
@@ -99,10 +113,10 @@ export function MockInvestForm({
       <section className="border border-border p-6">
         <h2 className="font-display text-lg text-fg-primary">1. 내 팀</h2>
         <p className="mt-1 font-display text-sm text-fg-subtle">
-          내 팀에는 투자할 수 없습니다.
+          내 팀에는 투자할 수 없습니다. 창업팀에 속하지 않았다면 소속 팀 없음을 고르세요.
         </p>
         <select
-          value={ownTeam}
+          value={ownChoice === null ? '' : ownChoice || NO_TEAM}
           onChange={(e) => changeOwnTeam(e.target.value)}
           aria-label="내 팀"
           className={`${INPUT_CLASS} mt-4`}
@@ -113,6 +127,7 @@ export function MockInvestForm({
               {t}
             </option>
           ))}
+          <option value={NO_TEAM}>소속 팀 없음</option>
         </select>
       </section>
 
@@ -132,10 +147,11 @@ export function MockInvestForm({
         <p className="px-6 pt-4 font-display text-sm text-fg-subtle">
           칩 1개는 1,000만 원입니다. {TOTAL_CHIPS}개(1억 원)를 모두 나누고, 한 팀에는{' '}
           {MAX_CHIPS_PER_TEAM}개까지 줄 수 있습니다. 칩을 준 팀마다 이유를 한 문장 적어주세요.
+          아래 미투자 이유를 적을 팀이 필요하니 내 팀 말고 한 팀은 칩을 주지 마세요.
         </p>
         <ul className="divide-y divide-border">
           {teams.map((team) => {
-            const n = chips[team] ?? 0
+            const n = chipsOf(team)
             const own = team === ownTeam
             return (
               <li key={team} className="p-6">
@@ -171,7 +187,7 @@ export function MockInvestForm({
                 {n > 0 && (
                   <input
                     type="text"
-                    value={reasons[team] ?? ''}
+                    value={ownValue(reasons, team) ?? ''}
                     onChange={(e) => {
                       setReasons((r) => ({ ...r, [team]: e.target.value }))
                       setSaved(false)

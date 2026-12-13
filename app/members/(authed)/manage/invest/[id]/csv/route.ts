@@ -16,7 +16,7 @@ const HEADERS = ['순위', '팀', '모금액(원)', '받은 칩', '구분', '칩
 function csvCell(value: string) {
   // 수식 주입 방어: 엑셀은 =, +, -, @ 로 시작하는 셀을 수식으로 해석한다.
   const guarded = /^[=+\-@]/.test(value) ? `'${value}` : value
-  if (/[",\n]/.test(guarded)) {
+  if (/[",\r\n]/.test(guarded)) {
     return `"${guarded.replace(/"/g, '""')}"`
   }
   return guarded
