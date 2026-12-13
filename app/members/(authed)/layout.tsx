@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { getPortalIdentity } from '@/lib/portal/auth'
+import { getOpenMockInvestRound } from '@/lib/portal/queries'
 import { PortalNav } from '@/components/portal/portal-nav'
 
 export const metadata: Metadata = {
@@ -17,12 +18,19 @@ export default async function MembersLayout({
 }: {
   children: React.ReactNode
 }) {
-  const identity = await getPortalIdentity()
+  const [identity, investRound] = await Promise.all([
+    getPortalIdentity(),
+    getOpenMockInvestRound(),
+  ])
   if (!identity) redirect('/members/login')
 
   return (
     <div className="min-h-dvh bg-bg-base">
-      <PortalNav isExec={identity.role === 'exec'} email={identity.email} />
+      <PortalNav
+        isExec={identity.role === 'exec'}
+        email={identity.email}
+        showInvest={investRound !== null}
+      />
       <main className="px-4 pb-16 pt-20 md:ml-56 md:p-10">{children}</main>
     </div>
   )
