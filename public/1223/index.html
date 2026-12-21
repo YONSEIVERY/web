@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>VERY 44기 연말 세션 · 모의 투자 라운드</title>
+<meta name="description" content="2026년 12월 23일 VERY 44기 연말 세션 진행 화면">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* 흰 화면은 설명, 검은 화면은 진행 중. 배경 지형은 데모데이 포스터의 와이어프레임을 따른다. */
+:root {
+  --paper: #ffffff; --ink: #161616; --cobalt: #3340c8; --sky: #8f9af2; --grey: #6d727d;
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+  --kr: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  --lat: 'Archivo', 'Pretendard Variable', Pretendard, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--kr); overflow: hidden;
+  word-break: keep-all; -webkit-font-smoothing: antialiased;
+}
+#land { position: fixed; inset: 0; width: 100%; height: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: calc(var(--u) * 4) solid var(--cobalt); outline-offset: calc(var(--u) * 4); }
+
+.slide {
+  position: fixed; inset: 0; padding: calc(var(--u) * 100) calc(var(--u) * 120);
+  display: flex; flex-direction: column; opacity: 0; visibility: hidden;
+  transition: opacity .28s ease, visibility 0s .28s;
+}
+.slide.on { opacity: 1; visibility: visible; transition: opacity .5s ease .16s, visibility 0s; }
+.live { color: #fff; }
+.live :focus-visible { outline-color: var(--sky); }
+
+h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
+h1 { font-size: calc(var(--u) * 210); line-height: 1.02; }
+h2 { font-size: calc(var(--u) * 116); }
+.lead { font-size: calc(var(--u) * 54); line-height: 1.42; font-weight: 600; letter-spacing: -.02em; margin-top: calc(var(--u) * 36); }
+.rules { list-style: none; padding: 0; margin-top: auto; max-width: calc(var(--u) * 1080); }
+.rules li {
+  font-size: calc(var(--u) * 40); line-height: 1.45; font-weight: 500; letter-spacing: -.015em;
+  padding: calc(var(--u) * 22) 0; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.wide { font-family: var(--lat); font-stretch: 125%; font-weight: 900; letter-spacing: -.02em; }
+.thin { font-family: var(--lat); font-stretch: 62%; font-weight: 800; letter-spacing: -.005em; }
+
+/* 표지 */
+#cover .mark { width: calc(var(--u) * 250); margin-left: calc(var(--u) * -14); }
+#cover h1 { margin-top: auto; }
+#cover .when { display: flex; align-items: baseline; gap: calc(var(--u) * 56); margin-top: calc(var(--u) * 44); font-size: calc(var(--u) * 50); font-weight: 600; letter-spacing: -.02em; }
+#cover .when .thin { font-size: calc(var(--u) * 92); }
+
+/* 목표 */
+.goals { margin-top: auto; }
+.goals p { font-size: calc(var(--u) * 78); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; padding: calc(var(--u) * 34) 0; border-top: 1px solid rgb(22 22 22 / .2); }
+.goals span { display: block; font-size: calc(var(--u) * 38); font-weight: 500; letter-spacing: -.015em; color: var(--grey); margin-top: calc(var(--u) * 10); }
+
+/* 타임테이블 */
+.table { margin-top: auto; }
+.row { display: grid; grid-template-columns: calc(var(--u) * 330) 1fr auto; align-items: center; padding: calc(var(--u) * 19) calc(var(--u) * 28); margin: 0 calc(var(--u) * -28); border-top: 1px solid rgb(22 22 22 / .2); font-size: calc(var(--u) * 58); font-weight: 700; letter-spacing: -.03em; }
+.row .thin { font-size: calc(var(--u) * 78); line-height: 1; }
+.row .min { font-size: calc(var(--u) * 40); font-weight: 500; color: var(--grey); letter-spacing: -.01em; }
+.row.now { background: var(--cobalt); color: #fff; border-color: transparent; }
+.row.now .min { color: #fff; }
+.row.done { color: rgb(22 22 22 / .36); }
+.row.done .min { color: inherit; }
+
+/* 시계 */
+.clock { font-family: var(--lat); font-stretch: 62%; font-weight: 800; line-height: .8; display: flex; font-size: calc(var(--u) * 460); margin-left: calc(var(--u) * -16); }
+.clock i { font-style: normal; width: .46em; text-align: center; }
+.clock i.c { width: .23em; }
+.timer.last .clock { color: var(--sky); }
+.timer.over .clock { color: var(--sky); }
+.timer .state { font-size: calc(var(--u) * 44); font-weight: 650; min-height: 1.4em; letter-spacing: -.02em; }
+.btns { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 14); margin-top: calc(var(--u) * 26); }
+.btns button, .btns a {
+  font-size: calc(var(--u) * 32); font-weight: 650; letter-spacing: -.015em; line-height: 1; text-decoration: none;
+  padding: calc(var(--u) * 24) calc(var(--u) * 34); border: 0; border-radius: calc(var(--u) * 12);
+  background: rgb(255 255 255 / .13); color: #fff; transition: background .15s;
+}
+.btns button:hover, .btns a:hover { background: rgb(255 255 255 / .24); }
+.btns .go { background: #fff; color: var(--ink); }
+.btns .go:hover { background: #dfe2ff; }
+
+/* 가라오케 */
+.split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 110); align-items: end; }
+.pairs { display: grid; align-self: start; }
+.pair { border: 0; background: none; text-align: left; color: rgb(255 255 255 / .5); border-top: 1px solid rgb(255 255 255 / .2); padding: calc(var(--u) * 24) 0; font-size: calc(var(--u) * 56); font-weight: 750; letter-spacing: -.03em; line-height: 1.15; transition: color .2s; }
+.pair small { display: block; font-size: calc(var(--u) * 34); font-weight: 500; letter-spacing: -.01em; margin-top: calc(var(--u) * 6); }
+.pair.sel { color: #fff; }
+.pair.used { color: rgb(255 255 255 / .28); }
+
+/* 세 단계 길이 */
+.span { display: grid; grid-template-columns: 20fr 5fr 4fr; gap: calc(var(--u) * 12); margin-top: calc(var(--u) * 64); width: calc(var(--u) * 1080); }
+.span div { background: var(--ink); color: #fff; padding: calc(var(--u) * 26) calc(var(--u) * 28); font-size: calc(var(--u) * 40); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; border-radius: calc(var(--u) * 6); white-space: nowrap; }
+.span div:nth-child(2) { background: var(--cobalt); }
+.span div:nth-child(3) { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 calc(var(--u) * 3) var(--ink); }
+
+/* 대진 */
+#ring { padding: 0; }
+#ring .stage { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 1560); height: calc(var(--u) * 860); transform: translate(-50%, -52%); }
+#ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#ring .node { position: absolute; transform: translate(-50%, -50%); font-size: calc(var(--u) * 54); font-weight: 800; letter-spacing: -.03em; white-space: nowrap; background: var(--ink); padding: calc(var(--u) * 8) calc(var(--u) * 22); transition: left .5s cubic-bezier(.2,.9,.2,1), top .5s cubic-bezier(.2,.9,.2,1); }
+#ring .mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; justify-items: center; text-align: center; }
+#ring .clock { font-size: calc(var(--u) * 270); margin: calc(var(--u) * 44) 0 0; justify-content: center; }
+#ring .btns { justify-content: center; }
+#ring .mid p { font-size: calc(var(--u) * 38); font-weight: 600; letter-spacing: -.02em; }
+#ring .state:empty { display: none; }
+
+/* 공격과 반론 */
+.sides { display: grid; gap: calc(var(--u) * 6); }
+.side { font-size: calc(var(--u) * 150); font-weight: 850; letter-spacing: -.045em; line-height: 1.1; color: rgb(255 255 255 / .26); transition: color .3s; display: flex; align-items: baseline; gap: calc(var(--u) * 40); }
+.side small { font-size: calc(var(--u) * 44); font-weight: 650; letter-spacing: -.02em; width: calc(var(--u) * 110); }
+.side.sel { color: #fff; }
+.bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: calc(var(--u) * 60); }
+.bottom .clock { font-size: calc(var(--u) * 420); }
+
+/* IR */
+.teams { max-width: calc(var(--u) * 1080); display: flex; flex-wrap: wrap; gap: calc(var(--u) * 6) calc(var(--u) * 44); }
+.teams button { border: 0; background: none; padding: calc(var(--u) * 6) 0; font-size: calc(var(--u) * 46); font-weight: 700; letter-spacing: -.03em; color: rgb(255 255 255 / .5); }
+.teams button:hover { color: #fff; }
+.teams .used { color: rgb(255 255 255 / .26); text-decoration: line-through; text-decoration-thickness: calc(var(--u) * 3); }
+.teams .sel { color: #fff; }
+#ir .name { font-size: calc(var(--u) * 210); font-weight: 850; letter-spacing: -.05em; line-height: 1.1; margin-top: calc(var(--u) * 24); }
+
+/* 칩 */
+.chips { display: flex; align-items: flex-end; gap: calc(var(--u) * 44); margin-top: calc(var(--u) * 44); }
+.stack { display: grid; gap: calc(var(--u) * 6); justify-items: start; }
+.stack b { display: block; width: calc(var(--u) * 190); height: calc(var(--u) * 24); background: var(--cobalt); border-radius: calc(var(--u) * 4); }
+.stack span { font-size: calc(var(--u) * 36); font-weight: 650; letter-spacing: -.02em; margin-top: calc(var(--u) * 12); }
+#money.on .stack b { animation: drop .5s cubic-bezier(.2,.9,.2,1) backwards; animation-delay: calc(var(--i) * 70ms + .3s); }
+@keyframes drop { from { opacity: 0; transform: translateY(calc(var(--u) * -120)); } }
+
+/* 투자 */
+#invest .split { grid-template-columns: auto 1fr; align-items: center; gap: calc(var(--u) * 110); }
+#invest h2 { font-size: calc(var(--u) * 104); }
+#invest .lead { font-size: calc(var(--u) * 44); }
+.qr { width: calc(var(--u) * 660); height: calc(var(--u) * 660); background: #fff; padding: calc(var(--u) * 16); border-radius: calc(var(--u) * 12); display: block; }
+.url { font-size: calc(var(--u) * 47); font-weight: 700; letter-spacing: -.025em; margin-top: calc(var(--u) * 30); }
+#invest .clock { font-size: calc(var(--u) * 300); }
+
+/* 시리즈 A, 어워즈 */
+.huge { font-size: calc(var(--u) * 250); line-height: .96; }
+.award h2 { font-size: calc(var(--u) * 190); letter-spacing: -.05em; line-height: 1.05; }
+.award input { margin-top: auto; width: 100%; border: 0; border-bottom: calc(var(--u) * 3) solid rgb(255 255 255 / .3); background: none; font-size: calc(var(--u) * 120); font-weight: 800; letter-spacing: -.04em; padding: 0 0 calc(var(--u) * 14); border-radius: 0; }
+.award input::placeholder { color: rgb(255 255 255 / .34); font-size: calc(var(--u) * 54); font-weight: 600; letter-spacing: -.02em; }
+.award input:focus { outline: 0; border-color: var(--sky); }
+.list { margin-top: auto; }
+.list p { font-size: calc(var(--u) * 84); font-weight: 780; letter-spacing: -.04em; line-height: 1.32; }
+
+/* 마무리 */
+.dates { margin-top: auto; }
+.dates div { display: grid; grid-template-columns: calc(var(--u) * 330) 1fr; align-items: baseline; padding: calc(var(--u) * 24) 0; border-top: 1px solid rgb(22 22 22 / .2); font-size: calc(var(--u) * 52); font-weight: 700; letter-spacing: -.03em; }
+.dates .thin { font-size: calc(var(--u) * 84); line-height: 1; }
+.dates span { display: block; font-size: calc(var(--u) * 36); font-weight: 500; color: var(--grey); letter-spacing: -.015em; margin-top: calc(var(--u) * 6); }
+.dates a { color: inherit; text-underline-offset: .2em; }
+
+/* 진행 보조 */
+#hud { position: fixed; right: calc(var(--u) * 36); bottom: calc(var(--u) * 30); display: flex; gap: calc(var(--u) * 20); align-items: center; font-size: calc(var(--u) * 26); font-weight: 600; color: #8a8f9a; opacity: 0; transition: opacity .3s; z-index: 5; }
+body.awake #hud { opacity: 1; }
+#hud button { border: 0; background: rgb(138 143 154 / .2); border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 12) calc(var(--u) * 18); line-height: 1; }
+#pill { position: fixed; left: calc(var(--u) * 36); bottom: calc(var(--u) * 30); font-size: calc(var(--u) * 34); font-weight: 700; background: var(--cobalt); color: #fff; border: 0; border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 14) calc(var(--u) * 22); line-height: 1; z-index: 5; }
+#pill[hidden] { display: none; }
+#help { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; border: 0; padding: calc(var(--u) * 56) calc(var(--u) * 64); border-radius: calc(var(--u) * 16); background: #fff; color: var(--ink); font-size: calc(var(--u) * 34); line-height: 1.7; }
+#help::backdrop { background: rgb(0 0 0 / .6); }
+#help kbd { font: inherit; font-weight: 750; display: inline-block; min-width: calc(var(--u) * 250); }
+
+/* 휴대폰 세로: 넘기는 대신 아래로 읽는다 */
+@media (max-width: 760px) and (orientation: portrait) {
+  :root { --u: calc(100vw / 900); }
+  body { overflow: auto; height: auto; }
+  .slide { position: relative; inset: auto; min-height: 100svh; opacity: 1; visibility: visible; padding: calc(var(--u) * 110) calc(var(--u) * 60); }
+  h1 { font-size: calc(var(--u) * 180); } h2, .award h2 { font-size: calc(var(--u) * 108); }
+  .lead { font-size: calc(var(--u) * 48); }
+  .rules, .goals, .table, .dates, .list { padding-top: calc(var(--u) * 80); }
+  .split, #invest .split { grid-template-columns: 1fr; gap: calc(var(--u) * 70); align-items: start; }
+  .span { width: 100%; grid-template-columns: 1fr; }
+  .row { grid-template-columns: calc(var(--u) * 210) 1fr auto; font-size: calc(var(--u) * 46); }
+  #cover .when { flex-wrap: wrap; gap: calc(var(--u) * 20) calc(var(--u) * 40); }
+  .bottom { flex-direction: column; align-items: flex-start; }
+  .side, #ir .name, .huge { font-size: calc(var(--u) * 124); }
+  .side { gap: calc(var(--u) * 24); }
+  #ring { padding: 0; min-height: 100svh; }
+  #ring .stage { width: calc(var(--u) * 640); height: calc(var(--u) * 1240); }
+  #ring .node { font-size: calc(var(--u) * 42); padding: 0 calc(var(--u) * 10); }
+  #ring .clock { font-size: calc(var(--u) * 170); }
+  #ring .mid { width: calc(var(--u) * 460); }
+  .dates div { grid-template-columns: calc(var(--u) * 230) 1fr; }
+  .slide.live { background: rgb(22 22 22 / .86); } .slide:not(.live) { background: rgb(255 255 255 / .82); }
+  #hud { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { transition-duration: .01s !important; animation-duration: .01s !important; animation-delay: 0s !important; } }
+</style>
+</head>
+<body>
+<canvas id="land" aria-hidden="true"></canvas>
+
+<section class="slide" id="cover" data-land="cover">
+  <img class="mark" src="/1223/mark.png" alt="VERY">
+  <h1>모의 투자<br>라운드</h1>
+  <div class="when"><span class="thin">12.23</span><span>VERY 44기 연말 세션</span><span>제4공학관 D405호</span></div>
+</section>
+
+<section class="slide" id="goal" data-land="side">
+  <h2>데모데이 D-31</h2>
+  <div class="goals">
+    <p>투자자 32명의 반응을 확인합니다<span>모금액과 함께 투자한 이유, 투자하지 않은 이유를 받습니다.</span></p>
+    <p data-long>경쟁사에게 먼저 공격받습니다<span>데모데이 질의응답을 미리 연습합니다.</span></p>
+    <p>44기 한 학기를 마무리합니다<span>마지막 순서는 VERY 어워즈입니다.</span></p>
+  </div>
+</section>
+
+<section class="slide" id="table" data-land="far">
+  <h2>타임테이블</h2>
+  <div class="table"></div>
+</section>
+
+<section class="slide" id="karaoke-rule" data-land="soft">
+  <h2>피치 가라오케</h2>
+  <p class="lead">처음 보는 다른 팀 덱으로 3분 동안 발표합니다.</p>
+  <ul class="rules">
+    <li>장표는 순서대로 넘기고, 건너뛸 수 없습니다.</li>
+    <li>모르는 내용은 상상해서 말합니다.</li>
+    <li>덱 주인 팀은 발표자가 막힌 장표를 기록합니다.<br>그 장표는 데모데이 청중도 이해하지 못합니다.</li>
+  </ul>
+</section>
+
+<section class="slide live" id="karaoke" data-land="clock">
+  <div class="split">
+    <div class="pairs"></div>
+    <div class="timer" data-id="karaoke" data-min="3"></div>
+  </div>
+</section>
+
+<section class="slide" id="killer-rule" data-long data-land="rough">
+  <h2>킬러 경쟁사 피칭</h2>
+  <p class="lead">상대 팀을 시장에서 밀어낼 경쟁 스타트업을 설계합니다.</p>
+  <div class="span"><div>설계<br>20분</div><div>피칭<br>3분</div><div>반론<br>1분</div></div>
+  <ul class="rules">
+    <li>실존 기업을 참고해도 됩니다.</li>
+    <li>공격 근거는 상대 팀 덱과 지금까지 받은 피드백에서 찾습니다.</li>
+    <li>막지 못한 공격은 데모데이 예상 질문으로 정리해 팀별로 전달합니다.</li>
+  </ul>
+</section>
+
+<section class="slide live" id="ring" data-long data-land="under">
+  <div class="stage">
+    <svg aria-hidden="true"></svg>
+    <div class="nodes"></div>
+    <div class="mid"><p>화살표가 향하는 팀의 경쟁사를 설계합니다</p><div class="timer" data-id="design" data-min="20"></div></div>
+  </div>
+</section>
+
+<section class="slide live" id="duel" data-long data-land="clock">
+  <div class="sides">
+    <div class="side" data-side="attack"><small>공격</small><span></span></div>
+    <div class="side" data-side="defend"><small>반론</small><span></span></div>
+  </div>
+  <div class="bottom"><div class="timer" data-id="duel" data-min="3"></div></div>
+</section>
+
+<section class="slide live" id="rest" data-land="clock">
+  <h2>휴식</h2>
+  <p class="lead">다음 순서는 실전 IR 피칭입니다. 발표 자료를 준비해 주세요.</p>
+  <div class="bottom"><div class="timer" data-id="rest" data-min="10"></div></div>
+</section>
+
+<section class="slide" id="ir-rule" data-land="soft">
+  <h2>실전 IR 피칭</h2>
+  <p class="lead">데모데이와 같은 형식으로 팀당 5분 발표합니다.</p>
+  <ul class="rules">
+    <li>5분이 지나면 발표를 끊습니다.</li>
+    <li>발표 순서는 덱 제출의 역순입니다.</li>
+    <li data-long>앞에서 받은 공격을 반영해 발표합니다.</li>
+  </ul>
+</section>
+
+<section class="slide live" id="ir" data-land="clock">
+  <div class="teams"></div>
+  <div class="name"></div>
+  <div class="bottom"><div class="timer" data-id="ir" data-min="5"></div></div>
+</section>
+
+<section class="slide" id="money" data-land="towers0">
+  <h2>1인당 1억 원을 투자합니다</h2>
+  <p class="lead">1,000만 원 칩 10개를 팀에 나눠 투자합니다.</p>
+  <div class="chips"></div>
+  <ul class="rules">
+    <li>자기 팀에는 투자할 수 없고, 한 팀에 최대 5,000만 원까지 가능합니다.</li>
+    <li>투자한 팀마다 이유를 한 문장씩 적습니다.</li>
+    <li>투자하지 않은 팀 중 한 곳을 골라 그 이유도 적습니다.</li>
+  </ul>
+</section>
+
+<section class="slide live" id="invest" data-land="towers">
+  <div class="split">
+    <div><img class="qr" src="/1223/qr.svg" alt="모의 투자 화면 QR 코드"><p class="url">yonseivery.com/members/invest</p></div>
+    <div>
+      <h2>지금 투자해 주세요</h2>
+      <p class="lead">포털에 로그인하면 투자 화면이 나옵니다.<br>마감 전까지 수정할 수 있습니다.</p>
+      <div class="timer" data-id="invest" data-min="10"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide live" id="seriesa" data-land="winner">
+  <h2 class="huge"><span class="wide">VERY</span><br>시리즈 A</h2>
+  <p class="lead">모금액 1위 팀에 드리는 칭호입니다.</p>
+  <div class="btns" style="margin-top:auto"><a class="go" href="https://yonseivery.com/members/manage/invest" target="_blank" rel="noopener">순위 화면 열기</a></div>
+</section>
+
+<section class="slide" id="awards" data-land="side">
+  <h2>VERY 어워즈 2026</h2>
+  <p class="lead">상품 없이 명예와 상장으로 시상합니다.</p>
+  <div class="list"></div>
+</section>
+
+<section class="slide" id="end" data-land="cover2">
+  <h2>데모데이에서 만나겠습니다</h2>
+  <div class="dates">
+    <div><b class="thin">1월 초</b><p>ZUZU 방문, 법인 설립 세션<span>날짜는 추후 공지합니다. 시작 시각을 18시로 당길지 지금 의견을 받습니다.</span></p></div>
+    <div><b class="thin">1.21</b><p>데모데이 사전 심사<span>목요일. 시간과 장소는 추후 공지합니다.</span></p></div>
+    <div><b class="thin">1.23</b><p>데모데이 VERY:ATION<span>토요일 13시, 네이버 D2SF. 참관 신청은 1월 17일까지 <a href="https://yonseivery.com/demoday/register">yonseivery.com/demoday/register</a></span></p></div>
+  </div>
+</section>
+
+<button id="pill" hidden></button>
+<div id="hud"><span id="page"></span><button data-act="help">조작법</button><button data-act="full">전체 화면</button></div>
+<dialog id="help">
+  <div><kbd>← →</kbd>이전, 다음 화면</div>
+  <div><kbd>Space</kbd>타이머 시작, 일시정지</div>
+  <div><kbd>R</kbd>타이머 초기화</div>
+  <div><kbd>↑ ↓</kbd>30초 더하기, 빼기</div>
+  <div><kbd>N</kbd>다음 팀, 반론으로 넘기기</div>
+  <div><kbd>F</kbd>전체 화면</div>
+  <div><kbd>Home, End</kbd>첫 화면, 마지막 화면</div>
+</dialog>
+
+<script type="module">
+import { TEAMS, PROGRAM, PROGRAM_2H, START, clock, currentRow, drawKaraoke, duel, shuffle, timetable } from '/1223/logic.js'
+
+const $ = (s, el = document) => el.querySelector(s)
+const $$ = (s, el = document) => [...el.querySelectorAll(s)]
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const phone = matchMedia('(max-width: 760px) and (orientation: portrait)')
+
+/* 새로고침해도 추첨과 진행 상황이 유지되게 이 브라우저에만 저장한다. */
+const KEY = 'very-1223' + location.search
+const mem = (() => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {} } catch { return {} } })()
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)) } catch {} }
+
+/* 주소 뒤에 ?v=2h를 붙이면 킬러 경쟁사 피칭을 뺀 2시간 버전이 된다. */
+const short = new URLSearchParams(location.search).get('v') === '2h'
+const SPEAKERS = short ? 3 : 5
+if (short) $$('[data-long]').forEach((el) => (el.matches('.slide') ? (el.className = '', el.hidden = true) : el.remove()))
+
+/* ---------- 어워즈 화면은 부문마다 한 장 ---------- */
+const AWARDS = ['올해의 피벗', '최다 고객 인터뷰', '최고의 삽질', '가장 아팠던 피드백', '최고의 팀워크']
+$('#awards .list').innerHTML = AWARDS.map((a) => `<p>${a}</p>`).join('')
+$('#end').insertAdjacentHTML('beforebegin', AWARDS.map((a, i) => `
+  <section class="slide live award" id="award${i}" data-land="winner">
+    <h2>${a}</h2>
+    <input aria-label="${a} 수상자" placeholder="수상자를 입력하고 Enter" autocomplete="off" spellcheck="false">
+  </section>`).join(''))
+mem.winners ??= {}
+$$('.award input').forEach((el, i) => {
+  el.value = mem.winners[i] ?? ''
+  el.addEventListener('input', () => { mem.winners[i] = el.value; save() })
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { el.blur(); quake = 1 } })
+})
+
+/* ---------- 타임테이블 ---------- */
+const rows = timetable(START, short ? PROGRAM_2H : PROGRAM)
+function drawTable() {
+  const now = currentRow(rows)
+  $('#table .table').innerHTML = rows.map((r, i) => {
+    const cls = i === now ? 'now' : Date.now() >= r.to ? 'done' : ''
+    return `<div class="row ${cls}"><b class="thin">${r.label}</b><span>${r.name}</span><span class="min">${r.min}분</span></div>`
+  }).join('')
+}
+drawTable()
+setInterval(drawTable, 20_000)
+
+/* ---------- 칩 예시 ---------- */
+let chip = 0
+$('#money .chips').innerHTML = [[5, '5,000만 원'], [3, '3,000만 원'], [2, '2,000만 원']]
+  .map(([n, t]) => `<div class="stack">${Array.from({ length: n }, () => `<b style="--i:${chip++}"></b>`).join('')}<span>${t}</span></div>`).join('')
+
+/* ---------- 소리와 화면 꺼짐 방지 ---------- */
+let audio
+function beep() {
+  try {
+    audio ??= new AudioContext()
+    ;[0, 0.28, 0.56].forEach((d, i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + d
+      o.frequency.value = i === 2 ? 1175 : 880
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + (i === 2 ? 0.7 : 0.2))
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.8)
+    })
+  } catch {}
+}
+let lock
+async function awake() { try { lock ??= await navigator.wakeLock.request('screen'); lock.onrelease = () => { lock = null } } catch {} }
+
+/* ---------- 타이머 ---------- */
+const timers = {}
+class Timer {
+  constructor(el) {
+    this.el = el; this.id = el.dataset.id; this.total = el.dataset.min * 60_000; this.left = this.total; this.end = 0
+    el.innerHTML = `<div class="state" role="status"></div><div class="clock" role="timer"></div>
+      <div class="btns"><button class="go" data-t="toggle"></button><button data-t="minus">30초 빼기</button><button data-t="plus">30초 더하기</button><button data-t="reset">초기화</button></div>`
+    el.addEventListener('click', (e) => { const k = e.target.dataset?.t; if (k) this[k](); e.target.blur?.() })
+    timers[this.id] = this; this.paint()
+  }
+  get ms() { return this.end ? Math.max(0, this.end - Date.now()) : this.left }
+  get running() { return this.end > 0 }
+  toggle() {
+    if (this.running) { this.left = this.ms; this.end = 0 }
+    else { if (this.left <= 0) this.left = this.total; this.end = Date.now() + this.left; audio ??= new AudioContext(); awake() }
+    this.paint()
+  }
+  add(ms) { const v = Math.max(0, this.ms + ms); this.left = v; if (this.running) this.end = Date.now() + v; this.total = Math.max(this.total, v); this.paint() }
+  minus() { this.add(-30_000) }
+  plus() { this.add(30_000) }
+  reset(total = this.el.dataset.min * 60_000) { this.total = this.left = total; this.end = 0; this.paint() }
+  tick() { if (this.running && this.ms <= 0) { this.left = 0; this.end = 0; beep(); this.paint() } else if (this.running) this.paint() }
+  paint() {
+    const ms = this.ms, text = clock(ms)
+    if (text !== this.text) {
+      this.text = text
+      $('.clock', this.el).innerHTML = [...text].map((c) => `<i class="${c === ':' ? 'c' : ''}">${c}</i>`).join('')
+    }
+    this.el.classList.toggle('over', ms <= 0)
+    this.el.classList.toggle('last', ms > 0 && ms <= 30_000 && this.total > 60_000)
+    $('.state', this.el).textContent = ms <= 0 ? '시간 종료' : ''
+    $('[data-t=toggle]', this.el).textContent = this.running ? '일시정지' : ms <= 0 ? '다시 시작' : ms < this.total ? '이어서 시작' : '시작'
+  }
+}
+$$('.timer').forEach((el) => new Timer(el))
+
+/** 두 번 눌러야 다시 뽑는다. 진행 중에 잘못 눌러 대진이 바뀌는 것을 막는다. */
+function sure(btn, fn, label) {
+  if (btn.dataset.ask) { delete btn.dataset.ask; btn.textContent = label; return fn() }
+  btn.dataset.ask = 1; btn.textContent = '한 번 더 누르면 바뀝니다'
+  setTimeout(() => { delete btn.dataset.ask; btn.textContent = label }, 2500)
+}
+const button = (box, text, fn, cls = '') => {
+  const b = Object.assign(document.createElement('button'), { textContent: text, className: cls, onclick: () => { fn(b); b.blur() } })
+  box.append(b); return b
+}
+/** 뽑는 동안 이름을 섞어 보여 주고 마지막 결과에서 멈춘다. */
+async function roll(show, final) {
+  if (!still) for (let i = 0; i < 16; i++) { show(shuffle(TEAMS)); await new Promise((r) => setTimeout(r, 50 + i * 9)) }
+  final(); quake = 1
+}
+
+/* ---------- 가라오케 ---------- */
+mem.kUsed ??= []
+const kBtns = $('.btns', timers.karaoke.el)
+function paintPairs(pairs = mem.pairs) {
+  $('#karaoke .pairs').innerHTML = (pairs ?? Array(SPEAKERS).fill(null)).map((p, i) =>
+    `<button class="pair ${mem.pairs && i === mem.kNow ? 'sel' : ''} ${mem.kUsed.includes(i) ? 'used' : ''}" data-i="${i}">${p ? `${p.team}<small>${p.deck} 덱으로 발표</small>` : `발표 팀<small>덱 추첨 전</small>`}</button>`).join('')
+}
+$('#karaoke .pairs').addEventListener('click', (e) => {
+  const b = e.target.closest('.pair'); if (!b || !mem.pairs) return
+  pickPair(+b.dataset.i); b.blur()
+})
+function pickPair(i) {
+  if (mem.kNow != null && mem.kNow !== i && !mem.kUsed.includes(mem.kNow)) mem.kUsed.push(mem.kNow)
+  mem.kUsed = mem.kUsed.filter((x) => x !== i); mem.kNow = i; save(); timers.karaoke.reset(); paintPairs()
+}
+function drawPairs() {
+  const next = drawKaraoke(TEAMS, SPEAKERS)
+  roll((s) => paintPairs(s.slice(0, SPEAKERS).map((team, i) => ({ team, deck: s[i + 4] }))), () => {
+    Object.assign(mem, { pairs: next, kNow: 0, kUsed: [] }); save(); timers.karaoke.reset(); paintPairs(); kBtn.textContent = '다시 추첨'
+  })
+}
+const kBtn = button(kBtns, mem.pairs ? '다시 추첨' : '추첨', (b) => (mem.pairs ? sure(b, drawPairs, '다시 추첨') : drawPairs()))
+paintPairs()
+
+/* ---------- 대진 ---------- */
+function paintRing(order = mem.ring ?? TEAMS) {
+  const box = $('#ring .nodes'), n = order.length
+  if (!box.children.length) box.innerHTML = TEAMS.map((t) => `<div class="node" data-t="${t}">${t}</div>`).join('')
+  order.forEach((t, i) => {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2, el = $$('.node', box).find((x) => x.dataset.t === t)
+    el.style.left = 50 + Math.cos(a) * 46 + '%'; el.style.top = 50 + Math.sin(a) * 47 + '%'
+  })
+}
+function paintArcs() {
+  const svg = $('#ring svg'), { clientWidth: w, clientHeight: h } = $('#ring .stage')
+  if (!w) return
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
+  const n = TEAMS.length, rx = w * 0.46, ry = h * 0.47, p = (a) => [w / 2 + Math.cos(a) * rx, h / 2 + Math.sin(a) * ry]
+  let d = '', heads = ''
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * Math.PI * 2 - Math.PI / 2, a = a0 + Math.PI / n, [x, y] = p(a), [x2, y2] = p(a + 0.02), r = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI, s = w * 0.011
+    heads += `<path d="M${-s} ${-s}L${s} 0L${-s} ${s}Z" transform="translate(${x} ${y}) rotate(${r})" fill="#8f9af2"/>`
+  }
+  d = `<ellipse cx="${w / 2}" cy="${h / 2}" rx="${rx}" ry="${ry}" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="${w * 0.0013}"/>`
+  svg.innerHTML = d + heads
+}
+function drawRing() {
+  const next = shuffle(TEAMS)
+  roll((s) => paintRing(s), () => { Object.assign(mem, { ring: next, dNow: 0, dSide: 'attack' }); save(); paintRing(); paintDuel(true); rBtn.textContent = '다시 추첨' })
+}
+const rBtn = button($('.btns', timers.design.el), mem.ring ? '다시 추첨' : '대진 추첨', (b) => (mem.ring ? sure(b, drawRing, '다시 추첨') : drawRing()))
+paintRing()
+
+/* ---------- 공격과 반론 ---------- */
+mem.dNow ??= 0; mem.dSide ??= 'attack'
+function paintDuel(reset) {
+  const order = mem.ring ?? TEAMS, d = duel(order, mem.dNow)
+  $$('#duel .side').forEach((el) => { $('span', el).textContent = d[el.dataset.side]; el.classList.toggle('sel', el.dataset.side === mem.dSide) })
+  if (reset) timers.duel.reset(mem.dSide === 'attack' ? 180_000 : 60_000)
+  dBtn.textContent = mem.dSide === 'attack' ? '반론으로' : mem.dNow === order.length - 1 ? '처음 팀으로' : '다음 팀'
+}
+function nextDuel() {
+  if (mem.dSide === 'attack') mem.dSide = 'defend'
+  else { mem.dSide = 'attack'; mem.dNow = (mem.dNow + 1) % TEAMS.length }
+  save(); paintDuel(true)
+}
+const dBox = $('.btns', timers.duel.el), dBtn = button(dBox, '', nextDuel)
+button(dBox, '이전', () => {
+  if (mem.dSide === 'defend') mem.dSide = 'attack'
+  else { mem.dSide = 'defend'; mem.dNow = (mem.dNow + TEAMS.length - 1) % TEAMS.length }
+  save(); paintDuel(true)
+})
+timers.duel.el.querySelector('[data-t=reset]').dataset.t = 'again'
+timers.duel.again = () => paintDuel(true)
+paintDuel(true)
+
+/* ---------- IR ---------- */
+mem.irUsed ??= []; mem.irNow ??= null
+function paintIr() {
+  $('#ir .teams').innerHTML = TEAMS.map((t) => `<button class="${t === mem.irNow ? 'sel' : mem.irUsed.includes(t) ? 'used' : ''}" data-t="${t}">${t}</button>`).join('')
+  $('#ir .name').textContent = mem.irNow ?? '발표 팀 선택'
+}
+$('#ir .teams').addEventListener('click', (e) => {
+  const t = e.target.dataset.t; if (!t) return
+  if (mem.irNow && mem.irNow !== t && !mem.irUsed.includes(mem.irNow)) mem.irUsed.push(mem.irNow)
+  mem.irUsed = mem.irUsed.filter((x) => x !== t); mem.irNow = t; save(); timers.ir.reset(); paintIr()
+})
+paintIr()
+
+/* ---------- 지형 ---------- */
+// x, y: 화면 비율 위치 / s: 크기 / gap: 층 간격 / h: 층별 높이 / a: 선 농도 / t: 기둥, w: 1위 기둥만
+// f: 화면 왼쪽부터 이 비율까지는 선을 옅게 덮어 글이 읽히게 한다
+const LAND = {
+  cover:   { x: .73, y: .47, s: .30, gap: .27, h: [.10, .26, .44], a: .62, rough: 1, t: .7, w: 0, dark: 0, f: 0 },
+  cover2:  { x: .92, y: .16, s: .20, gap: .24, h: [.10, .26, .44], a: .50, rough: 1, t: .7, w: 0, dark: 0, f: .84 },
+  side:    { x: .88, y: .50, s: .27, gap: .30, h: [.08, .20, .34], a: .52, rough: 1, t: .5, w: 0, dark: 0, f: .74 },
+  far:     { x: .84, y: .07, s: .17, gap: .12, h: [.05, .14, .22], a: .34, rough: 1, t: .4, w: 0, dark: 0, f: .62 },
+  soft:    { x: .87, y: .50, s: .30, gap: .12, h: [.05, .12, .34], a: .52, rough: .7, t: 0, w: 0, dark: 0, f: .76 },
+  rough:   { x: .88, y: .58, s: .28, gap: .22, h: [.22, .46, .70], a: .56, rough: 1.8, t: 0, w: 0, dark: 0, f: .80 },
+  clock:   { x: .78, y: .72, s: .44, gap: .02, h: [0, .04, .62], a: .38, rough: 1.1, t: 0, w: 0, dark: 1, f: .56 },
+  under:   { x: .50, y: .62, s: .60, gap: .02, h: [0, .03, .30], a: .12, rough: 1, t: 0, w: 0, dark: 1, f: 0 },
+  towers0: { x: .90, y: .56, s: .28, gap: .02, h: [.02, 0, 0], a: .55, rough: 1, t: .35, w: 0, dark: 0, f: .80 },
+  towers:  { x: .80, y: .78, s: .46, gap: .02, h: [.02, 0, 0], a: .10, rough: 1, t: 1, w: 0, dark: 1, f: 0 },
+  winner:  { x: .74, y: .68, s: .44, gap: .02, h: [.02, 0, 0], a: .46, rough: 1, t: 1, w: 1, dark: 1, f: .58 },
+}
+const cv = $('#land'), g = cv.getContext('2d'), N = 26
+const P = new Uint8Array(512); shuffle([...Array(256).keys()], Math.random).forEach((v, i) => (P[i] = P[i + 256] = v))
+const fade = (t) => t * t * (3 - 2 * t)
+function noise(x, y) {
+  const X = Math.floor(x), Y = Math.floor(y), u = fade(x - X), v = fade(y - Y), q = (i, j) => P[(P[(X + i) & 255] + Y + j) & 511] / 255
+  return (q(0, 0) * (1 - u) + q(1, 0) * u) * (1 - v) + (q(0, 1) * (1 - u) + q(1, 1) * u) * v
+}
+const HEIGHTS = [.42, .74, .30, .58, 1, .50, .26, .66, .38]
+function tower(i, j, cur) {
+  const ci = Math.floor((i / N) * 3), cj = Math.floor((j / N) * 3), fi = ((i / N) * 3) % 1, fj = ((j / N) * 3) % 1
+  if (fi < .24 || fi > .76 || fj < .24 || fj > .76) return 0
+  const k = ci * 3 + cj, top = k === 4 ? 1 : 1 - cur.w
+  return HEIGHTS[k] * .62 * cur.t * (k === 4 ? 1 + cur.w * .15 : top)
+}
+const lerp = (a, b, k) => a + (b - a) * k
+let cur = structuredClone(LAND.cover), aim = LAND.cover, quake = 0, W = 0, H = 0, clockId = null
+function size() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); paintArcs() }
+addEventListener('resize', size)
+let last = 0
+function frame(now) {
+  requestAnimationFrame(frame)
+  if (now - last < 32) return
+  const k = still ? 1 : 1 - Math.exp(-(now - last) / 240); last = now
+  for (const p of ['x', 'y', 's', 'gap', 'a', 'rough', 't', 'w', 'dark', 'f']) cur[p] = lerp(cur[p], aim[p], k)
+  // 타이머가 있는 화면은 시간이 줄어든 만큼 지형이 낮아진다.
+  const tm = clockId && timers[clockId], rest = tm ? .02 + .98 * Math.min(1, tm.ms / tm.total) : 1
+  aim.h.forEach((v, i) => (cur.h[i] = lerp(cur.h[i], v * rest, k)))
+  quake *= .93
+  const mix = (a, b) => Math.round(lerp(a, b, cur.dark)), bg = `rgb(${mix(255, 22)},${mix(255, 22)},${mix(255, 22)})`, fg = mix(22, 255)
+  document.body.style.background = bg
+  g.fillStyle = bg; g.fillRect(0, 0, W, H)
+  const wide = Math.max(W, H * 1.2), S = cur.s * wide, th = Math.PI / 4 + (still ? 0 : Math.sin(now / 9000) * .16), c = Math.cos(th), s = Math.sin(th), drift = still ? 0 : now / 14000
+  g.lineWidth = Math.max(.8, wide / 1700); g.lineJoin = 'round'
+  for (let L = 0; L < 3; L++) {
+    const amp = cur.h[L] * S, oy = cur.y * H + (1 - L) * cur.gap * S
+    if (L && cur.h[L] < .012 && cur.gap < .06) continue
+    const xs = [], ys = []
+    for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
+      const x = (i / N) * 2 - 1, y = (j / N) * 2 - 1, f = 2.1 * cur.rough
+      let z = 0
+      if (amp > .5) {
+        const e = Math.min(1, 2.2 * (1 - Math.max(Math.abs(x), Math.abs(y))) + .25)
+        z = Math.pow(noise(x * f + 20 + L * 9, y * f + 20 + drift) * .68 + noise(x * f * 2.3 + 60, y * f * 2.3 + drift * 1.6) * .32, 1.7) * amp * 1.5 * e
+      }
+      if (L === 0) z += tower(i, j, cur) * S * (aim.t > .9 ? 1 : .5)
+      if (quake > .01) z += Math.sin(i * .9 + now / 60) * Math.cos(j * .8 + now / 75) * quake * S * .05
+      xs.push(cur.x * W + (x * c - y * s) * S); ys.push(oy + (x * s + y * c) * S * .40 - z)
+    }
+    g.fillStyle = bg; g.strokeStyle = `rgba(${fg},${fg},${fg},${cur.a})`
+    for (let q = 0; q < 2 * N - 1; q++) for (let i = Math.max(0, q - N + 1); i <= Math.min(N - 1, q); i++) {
+      const j = q - i, a = i * (N + 1) + j, b = a + N + 1
+      g.beginPath(); g.moveTo(xs[a], ys[a]); g.lineTo(xs[b], ys[b]); g.lineTo(xs[b + 1], ys[b + 1]); g.lineTo(xs[a + 1], ys[a + 1]); g.closePath(); g.fill(); g.stroke()
+    }
+  }
+  if (cur.f > .02 && !phone.matches) {
+    const v = mix(255, 22), m = g.createLinearGradient((cur.f - .26) * W, 0, cur.f * W, 0)
+    m.addColorStop(0, `rgba(${v},${v},${v},1)`); m.addColorStop(1, `rgba(${v},${v},${v},0)`)
+    g.fillStyle = m; g.fillRect(0, 0, cur.f * W, H)
+  }
+}
+
+/* ---------- 화면 이동 ---------- */
+const slides = $$('.slide')
+let at = Math.max(0, slides.findIndex((s) => '#' + s.id === location.hash))
+function show(n, push = true) {
+  at = Math.max(0, Math.min(slides.length - 1, n))
+  const s = slides[at]
+  slides.forEach((x, i) => { x.classList.toggle('on', i === at); if (!phone.matches) x.inert = i !== at })
+  aim = LAND[s.dataset.land]; clockId = $('.timer', s)?.dataset.id ?? null
+  if (clockId === 'invest') clockId = null
+  if (push) history.replaceState(null, '', '#' + s.id)
+  $('#page').textContent = `${at + 1} / ${slides.length}`
+  if (s.id === 'ring') paintArcs()
+  if (s.id === 'table') drawTable()
+  document.activeElement?.blur?.()
+}
+addEventListener('hashchange', () => { const i = slides.findIndex((s) => '#' + s.id === location.hash); if (i >= 0) show(i, false) })
+const timerHere = () => timers[$('.timer', slides[at])?.dataset.id]
+function full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() }
+function nextTeam() {
+  const id = slides[at].id
+  if (id === 'duel') nextDuel()
+  if (id === 'karaoke' && mem.pairs) pickPair((mem.kNow + 1) % mem.pairs.length)
+}
+addEventListener('keydown', (e) => {
+  if (e.target.matches('input') || e.ctrlKey || e.metaKey || e.altKey || $('#help').open) return
+  const t = timerHere(), map = {
+    ArrowRight: () => show(at + 1), PageDown: () => show(at + 1), ArrowLeft: () => show(at - 1), PageUp: () => show(at - 1),
+    Home: () => show(0), End: () => show(slides.length - 1), ' ': () => (t ? t.toggle() : show(at + 1)),
+    ArrowUp: () => t?.plus(), ArrowDown: () => t?.minus(), r: () => t && (t.again ?? t.reset).call(t), n: nextTeam, f: full, '?': () => $('#help').showModal(),
+  }
+  const key = { ㄱ: 'r', ㅜ: 'n', ㄹ: 'f' }[e.key] ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
+  if (e.code === 'Space' && e.target.matches('button, a')) return
+  if (map[key]) { e.preventDefault(); map[key]() }
+})
+$('#hud').addEventListener('click', (e) => { const a = e.target.dataset.act; if (a === 'help') $('#help').showModal(); if (a === 'full') full() })
+$('#help').addEventListener('click', () => $('#help').close())
+let sleep
+addEventListener('pointermove', () => { document.body.classList.add('awake'); clearTimeout(sleep); sleep = setTimeout(() => document.body.classList.remove('awake'), 2200) })
+
+/* 다른 화면에서도 돌고 있는 타이머를 왼쪽 아래에 보여 준다. */
+setInterval(() => {
+  Object.values(timers).forEach((t) => t.tick())
+  const run = Object.values(timers).find((t) => t.running && !(slides[at].contains(t.el)))
+  const pill = $('#pill'); pill.hidden = !run || phone.matches
+  if (run) { pill.textContent = clock(run.ms); pill.onclick = () => show(slides.findIndex((s) => s.contains(run.el))) }
+}, 100)
+
+if (phone.matches) {
+  new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { at = slides.indexOf(x.target); aim = LAND[x.target.dataset.land]; clockId = null } }), { threshold: .55 }).observe(slides[0])
+  const io = new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { aim = LAND[x.target.dataset.land]; clockId = null } }), { threshold: .4 })
+  slides.forEach((s) => io.observe(s))
+}
+size(); show(at, false); requestAnimationFrame(frame)
+</script>
+</body>
+</html>
