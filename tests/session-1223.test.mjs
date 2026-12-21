@@ -1,15 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  PROGRAM,
   PROGRAM_2H,
-  START,
   TEAMS,
   clock,
-  currentRow,
   drawKaraoke,
   duel,
   shuffle,
-  timetable,
 } from '../public/1223/logic.js'
 
 test('가라오케 추첨은 자기 팀 덱을 주지 않고 겹치지 않는다', () => {
@@ -38,12 +36,8 @@ test('시계는 종료 순간에만 0:00이 된다', () => {
   assert.equal(clock(-50), '0:00')
 })
 
-test('타임테이블은 기획안대로 3시간 30분이고 현재 순서를 찾는다', () => {
-  const rows = timetable()
-  assert.equal(rows[0].label, '19:00')
-  assert.equal(rows.at(-1).end, '22:30')
-  assert.equal(timetable(START, PROGRAM_2H).at(-1).end, '21:00')
-  assert.equal(currentRow(rows, rows[2].from), 2)
-  assert.equal(currentRow(rows, rows[0].from - 1), -1)
-  assert.equal(currentRow(rows, rows.at(-1).to), -1)
+test('2시간 버전은 킬러 경쟁사 피칭만 빠지고 순서가 어워즈로 끝난다', () => {
+  assert.deepEqual([...PROGRAM_2H].sort(), PROGRAM.filter((p) => p !== '킬러 경쟁사 피칭').sort())
+  assert.equal(PROGRAM.at(-1), 'VERY 어워즈')
+  assert.equal(PROGRAM_2H.at(-1), 'VERY 어워즈')
 })
