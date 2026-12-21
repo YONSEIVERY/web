@@ -44,7 +44,7 @@ export default async function AdminDemodayAttendeesPage({
       </div>
 
       <div className="mt-10 overflow-x-auto">
-      <table className="w-full min-w-[1560px] text-sm">
+      <table className="w-full min-w-[1640px] text-sm">
         <thead className="border-b border-border">
           <tr className="text-left">
             <Th>접수</Th>
@@ -60,6 +60,7 @@ export default async function AdminDemodayAttendeesPage({
             <Th>한 줄 소개</Th>
             <Th>네트워킹</Th>
             <Th>촬영 동의</Th>
+            <Th>소식 수신</Th>
             <Th>문의</Th>
           </tr>
         </thead>
@@ -97,12 +98,13 @@ export default async function AdminDemodayAttendeesPage({
                     : '불참'}
               </Td>
               <Td>{a.photo_consent ? '동의' : '-'}</Td>
+              <Td>{a.news_consent ? '동의' : '-'}</Td>
               <Td>{a.inquiry ?? '-'}</Td>
             </tr>
           ))}
           {attendees.length === 0 && (
             <tr>
-              <Td colSpan={14}>
+              <Td colSpan={15}>
                 <p className="py-12 text-center text-fg-muted">
                   아직 신청자가 없습니다.
                 </p>

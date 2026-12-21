@@ -7,8 +7,8 @@ import type { Metadata } from 'next'
  * 레이아웃 것이 그대로 남았다. Next의 메타데이터 병합은 필드 단위 얕은
  * 병합이라, 카톡에 어느 링크를 공유해도 미리보기가 전부 홈 카드로 떴다.
  *
- * OG 이미지는 여기서 지정하지 않는다. app/opengraph-image.png 파일 규약이
- * 전 라우트에 자동 적용되고, 파일 기반 이미지가 설정 기반보다 우선한다.
+ * 이미지도 여기서 지정한다. 하위 페이지가 openGraph를 선언하면 루트의
+ * app/opengraph-image.png가 이어지지 않아 공유 카드에 그림이 빠졌다(12/21 실측).
  */
 export function pageMeta({
   title,
@@ -22,6 +22,13 @@ export function pageMeta({
   path: string
   robots?: Metadata['robots']
 }): Metadata {
+  const cardTitle = `${title} · VERY`
+  const image = {
+    url: '/opengraph-image.png',
+    width: 1080,
+    height: 1080,
+    alt: 'VERY · 연세대학교 창업학회',
+  }
   return {
     title,
     description,
@@ -29,12 +36,19 @@ export function pageMeta({
     alternates: { canonical: path },
     openGraph: {
       // 루트의 title.template은 openGraph에 적용되지 않으므로 직접 붙인다.
-      title: `${title} · VERY`,
+      title: cardTitle,
       description,
       url: path,
       siteName: 'VERY',
       locale: 'ko_KR',
       type: 'website',
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: cardTitle,
+      description,
+      images: [image.url],
     },
   }
 }

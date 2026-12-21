@@ -6,18 +6,24 @@ import { notFound } from 'next/navigation'
 import { getCurrentDemoday, isDemodayEnded } from '@/lib/demoday/queries'
 import { formatKstRange } from '@/lib/utils/format-date'
 import { SITE } from '@/lib/content/site'
+import { demodayDescription } from '@/lib/demoday/description'
 import { DemodayTimetable } from '@/components/site/demoday-timetable'
 import { DemodayAttendeeForm } from '@/components/forms/demoday-attendee-form'
 import stagePhoto from '@/public/photos/vol43-demoday.jpg'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata = pageMeta({
-  title: '데모데이 참관 신청',
-  description:
-    'VERY 데모데이 참관 신청. 한 학기 동안 다진 IR 피칭을 결산 무대에서 직접 관람하실 수 있습니다.',
-  path: '/demoday/register',
-})
+export async function generateMetadata() {
+  const current = await getCurrentDemoday()
+  return pageMeta({
+    title: current ? `${current.volume}기 데모데이 참관 신청` : '데모데이 참관 신청',
+    description: demodayDescription(
+      current,
+      'VERY 데모데이 참관 신청. 한 학기 동안 다진 IR 피칭을 결산 무대에서 직접 관람하실 수 있습니다.',
+    ),
+    path: '/demoday/register',
+  })
+}
 
 export default async function DemodayRegisterPage() {
   const current = await getCurrentDemoday()

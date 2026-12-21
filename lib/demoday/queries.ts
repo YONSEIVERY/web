@@ -159,6 +159,7 @@ export type DemodayAttendee = {
   one_liner: string | null
   attend_networking: boolean | null
   photo_consent: boolean
+  news_consent: boolean
   inquiry: string | null
   created_at: string
 }
@@ -199,6 +200,7 @@ export async function getDemodayAttendees(
     attend_networking:
       row.attend_networking == null ? null : Boolean(row.attend_networking),
     photo_consent: Boolean(row.photo_consent),
+    news_consent: Boolean(row.news_consent),
     inquiry: (row.inquiry as string | null) ?? null,
     created_at: String(row.created_at),
   }))

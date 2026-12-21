@@ -129,7 +129,9 @@ export function DemodayAttendeeForm({
           <ChoiceGroup
             name="role"
             label="현재 역할"
+            hint="여러 개 고를 수 있습니다."
             options={toOptions(roles)}
+            multiple
             required
             error={errorOf('role')}
           />
@@ -215,6 +217,10 @@ export function DemodayAttendeeForm({
         <CheckRow name="photo_consent">
           행사 중 촬영한 사진과 영상을 VERY의 기록과 홍보(웹사이트, SNS)에 사용하는 것에 동의합니다.
           선택 항목이며, 동의하지 않아도 참관할 수 있습니다.
+        </CheckRow>
+        <CheckRow name="news_consent">
+          다음 데모데이와 VERY 행사 소식을 이메일과 문자로 받는 것에 동의합니다. 선택 항목이며, 언제든
+          학회 메일로 철회할 수 있습니다.
         </CheckRow>
       </div>
 

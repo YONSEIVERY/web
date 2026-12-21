@@ -68,6 +68,7 @@ export async function sendDemodayAttendeeNotification(args: {
   oneLiner: string | null
   attendNetworking: boolean | null
   photoConsent: boolean
+  newsConsent: boolean
   inquiry: string | null
 }) {
   try {
