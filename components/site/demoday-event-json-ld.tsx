@@ -1,3 +1,4 @@
+import { DEMODAY } from '@/lib/content/demoday'
 import type { DemodayEvent } from '@/lib/demoday/queries'
 
 /** 검색 엔진이 행사 이름·일시·장소를 읽는 schema.org Event. 화면에는 보이지 않는다. */
@@ -6,7 +7,7 @@ export function DemodayEventJsonLd({ event }: { event: DemodayEvent }) {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Event',
-    name: `VERY ${event.volume}기 데모데이`,
+    name: `VERY ${event.volume}기 데모데이 ${DEMODAY.hero.eventTitle}`,
     description:
       '연세대학교 창업학회 VERY의 창업팀이 한 학기 동안 만든 사업을 발표하는 데모데이입니다.',
     startDate: event.event_date,

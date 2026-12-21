@@ -44,8 +44,13 @@ function formatVolumeMono(event: DemodayEvent) {
     : `Demoday · Vol.${event.volume} / ${event.semester}`
 }
 
+/** 학년도. 2학기 데모데이는 이듬해 1~2월에 해도 전년도 2학기로 적는다. */
 function formatVolumeYear(event: DemodayEvent): number | null {
-  return event.event_date ? Number(formatKstDateTime(event.event_date).slice(0, 4)) : null
+  if (!event.event_date) return null
+  const kst = formatKstDateTime(event.event_date)
+  const year = Number(kst.slice(0, 4))
+  const month = Number(kst.slice(5, 7))
+  return event.semester === '2학기' && month <= 2 ? year - 1 : year
 }
 
 export default async function DemodayPage() {
