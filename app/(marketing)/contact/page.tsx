@@ -36,7 +36,7 @@ async function ContactHero() {
     <section className="about-hero relative px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
       <p
         translate="no"
-        className="about-anim-eyebrow flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+        className="eyebrow about-anim-eyebrow flex items-center text-fg-muted"
       >
         <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
         {eyebrow}
@@ -51,7 +51,7 @@ async function ContactHero() {
       </h1>
       <p
         translate="no"
-        className="about-anim-subline mt-8 max-w-[58ch] font-display text-sm italic lowercase tracking-[0.12em] text-fg-subtle md:mt-10 md:text-base"
+        className="about-anim-subline mt-8 max-w-[58ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
       >
         {subline}
       </p>
@@ -91,7 +91,7 @@ function ChannelsSection() {
             >
               <span
                 translate="no"
-                className="col-span-4 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:col-span-2 md:text-xs"
+                className="eyebrow col-span-4 text-fg-primary md:col-span-2"
               >
                 {item.mono}
               </span>
@@ -101,14 +101,14 @@ function ChannelsSection() {
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
                 translate="no"
-                className="col-span-8 inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-fg-primary transition-colors hover:text-accent-text md:col-span-4 md:text-xl"
+                className="col-span-8 inline-flex items-center gap-2 font-display text-base font-bold tracking-tight text-fg-primary transition-colors hover:text-accent-text md:col-span-5 md:text-xl"
               >
                 {item.label}
                 <span aria-hidden className="text-fg-muted">
                   {item.external ? '↗' : '→'}
                 </span>
               </a>
-              <p className="col-span-12 mt-2 text-sm leading-[1.7] text-fg-subtle md:col-span-6 md:mt-0 md:text-base">
+              <p className="col-span-12 mt-2 text-sm leading-[1.7] text-fg-subtle md:col-span-5 md:mt-0 md:text-base">
                 {item.note}
               </p>
             </li>
@@ -137,7 +137,7 @@ function FaqSection() {
                   </span>
                   <span
                     aria-hidden
-                    className="font-mono text-xs text-fg-muted transition-transform group-open:rotate-45"
+                    className="ui-meta text-fg-muted transition-transform group-open:rotate-45"
                   >
                     +
                   </span>
@@ -169,17 +169,16 @@ function ClosingSection() {
           <a
             href={primary.href}
             translate="no"
-            className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary"
           >
             {primary.label}
-            <span aria-hidden>→</span>
           </a>
           <a
             href={secondary.href}
             target="_blank"
             rel="noopener noreferrer"
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
           >
             {secondary.label}
             <span aria-hidden>↗</span>

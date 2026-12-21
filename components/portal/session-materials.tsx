@@ -27,17 +27,12 @@ export async function SessionMaterials({
 
   return (
     <section className={manage ? '' : 'mt-10 border-t border-border pt-8'}>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
-      >
-        MATERIALS · {materials.length}
-      </p>
-      <h2 className="mt-3 font-display text-lg font-bold tracking-tight text-fg-primary md:text-xl">
+      <h2 className="flex items-baseline gap-2 font-display text-lg font-bold tracking-tight text-fg-primary md:text-xl">
         세션 자료
+        <span className="ui-meta font-medium text-fg-muted">{materials.length}</span>
       </h2>
 
-      <ul className="mt-5 divide-y divide-border border border-border">
+      <ul className="card overflow-hidden mt-5 divide-y divide-border">
         {materials.map((m, i) => {
           const url = urls[i]
           const ext = fileExt(m.file_name)
@@ -50,9 +45,9 @@ export async function SessionMaterials({
               <span
                 translate="no"
                 aria-hidden
-                className="w-12 shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted"
+                className="ui-meta w-12 shrink-0 text-fg-muted"
               >
-                {ext || 'FILE'}
+                {(ext || 'file').toUpperCase()}
               </span>
               <span className="min-w-0 flex-1">
                 {url ? (
@@ -68,13 +63,13 @@ export async function SessionMaterials({
                   </span>
                 )}
                 {m.label && (
-                  <span className="ml-2 font-mono text-[10px] text-fg-muted">
+                  <span className="ui-meta ml-2 text-fg-muted">
                     {m.file_name}
                   </span>
                 )}
               </span>
               {size && (
-                <span className="font-mono text-[10px] text-fg-muted">
+                <span className="ui-meta text-fg-muted">
                   {size}
                 </span>
               )}

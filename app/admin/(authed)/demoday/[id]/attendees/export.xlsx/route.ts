@@ -23,6 +23,10 @@ const COLUMNS: { header: string; width: number }[] = [
   { header: '뒷풀이', width: 8 },
   { header: '참가 목적', width: 30 },
   { header: '알게된 경로', width: 24 },
+  { header: '한 줄 소개', width: 24 },
+  { header: '네트워킹', width: 10 },
+  { header: '촬영 동의', width: 10 },
+  { header: '문의', width: 40 },
 ]
 
 export async function GET(
@@ -73,10 +77,18 @@ export async function GET(
           : '불참',
       a.purposes.join(' | '),
       a.referral_sources.join(' | '),
+      a.one_liner ?? '',
+      a.attend_networking == null
+        ? ''
+        : a.attend_networking
+          ? '참여'
+          : '불참',
+      a.photo_consent ? '동의' : '',
+      a.inquiry ?? '',
     ])
   }
 
-  ws.autoFilter = { from: 'A1', to: 'K1' }
+  ws.autoFilter = { from: 'A1', to: 'O1' }
   ws.views = [{ state: 'frozen', ySplit: 1 }]
 
   const buffer = await wb.xlsx.writeBuffer()

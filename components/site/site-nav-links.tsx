@@ -36,7 +36,7 @@ export function SiteNavLinks({
                   href={item.href as Route}
                   aria-current={active ? 'page' : undefined}
                   translate="no"
-                  className={`font-mono text-[10px] uppercase tracking-[0.32em] transition-colors md:text-xs ${
+                  className={`eyebrow transition-colors ${
                     active
                       ? 'text-fg-primary'
                       : 'text-fg-muted hover:text-fg-primary'
@@ -55,10 +55,10 @@ export function SiteNavLinks({
                 href={item.href as Route}
                 aria-current={isActive(pathname, item.href) ? 'page' : undefined}
                 translate="no"
-                className={`inline-flex items-center border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.32em] transition-colors md:text-xs ${
+                className={`eyebrow inline-flex min-h-9 items-center rounded-full px-4 transition-colors ${
                   i === 0
-                    ? 'border-fg-primary bg-fg-primary text-bg-base hover:bg-transparent hover:text-fg-primary'
-                    : 'border-border-strong text-fg-muted hover:border-fg-primary hover:text-fg-primary'
+                    ? 'bg-fg-primary text-bg-base hover:bg-fg-subtle'
+                    : 'bg-white/10 text-fg-primary hover:bg-white/20'
                 }`}
               >
                 {item.monoLabel}
@@ -71,7 +71,7 @@ export function SiteNavLinks({
   }
 
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col">
       {[...NAV_ITEMS, ...NAV_ACTIONS].map((item) => {
         const active = isActive(pathname, item.href)
         return (
@@ -81,7 +81,7 @@ export function SiteNavLinks({
               aria-current={active ? 'page' : undefined}
               onClick={closeParentDisclosure}
               translate="no"
-              className={`block font-mono text-[11px] uppercase tracking-[0.32em] hover:text-fg-primary ${
+              className={`eyebrow flex min-h-11 items-center rounded-xl px-3 hover:bg-white/5 hover:text-fg-primary ${
                 active ? 'text-fg-primary' : 'text-fg-muted'
               }`}
             >

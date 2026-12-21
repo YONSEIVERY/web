@@ -22,7 +22,7 @@ export function SectionHeader({
       )}
     >
       {eyebrow ? (
-        <span className="font-mono text-xs tracking-[0.2em] text-[var(--color-accent-2)] uppercase">
+        <span className="ui-label text-[var(--color-accent-2)]">
           {eyebrow}
         </span>
       ) : null}

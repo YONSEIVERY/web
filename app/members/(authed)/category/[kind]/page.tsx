@@ -45,13 +45,7 @@ export default async function SessionCategoryPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        VERY · VOL.{siteConfig.cohort}
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         {SESSION_KIND_LABELS[target]}
       </h1>
 

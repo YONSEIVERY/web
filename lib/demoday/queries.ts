@@ -156,6 +156,10 @@ export type DemodayAttendee = {
   role: string
   referral_sources: string[]
   privacy_consent: boolean
+  one_liner: string | null
+  attend_networking: boolean | null
+  photo_consent: boolean
+  inquiry: string | null
   created_at: string
 }
 
@@ -191,6 +195,11 @@ export async function getDemodayAttendees(
         )
       : [],
     privacy_consent: Boolean(row.privacy_consent),
+    one_liner: (row.one_liner as string | null) ?? null,
+    attend_networking:
+      row.attend_networking == null ? null : Boolean(row.attend_networking),
+    photo_consent: Boolean(row.photo_consent),
+    inquiry: (row.inquiry as string | null) ?? null,
     created_at: String(row.created_at),
   }))
 }

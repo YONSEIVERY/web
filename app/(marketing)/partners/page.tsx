@@ -44,7 +44,7 @@ async function PartnersHero() {
     <section className="about-hero relative px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
       <p
         translate="no"
-        className="about-anim-eyebrow flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+        className="eyebrow about-anim-eyebrow flex items-center text-fg-muted"
       >
         <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
         {eyebrow}
@@ -59,7 +59,7 @@ async function PartnersHero() {
       </h1>
       <p
         translate="no"
-        className="about-anim-subline mt-8 max-w-[58ch] font-display text-sm italic lowercase tracking-[0.12em] text-fg-subtle md:mt-10 md:text-base"
+        className="about-anim-subline mt-8 max-w-[58ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
       >
         {subline}
       </p>
@@ -91,7 +91,7 @@ function CategoriesSection() {
         <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
           {title}
         </h2>
-        <ol className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden border-t border-border bg-border md:grid-cols-3 md:border md:border-border">
+        <ol className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
           {items.map((item) => (
             <li key={item.num} className="bg-bg-base">
               <div className="flex h-full flex-col gap-4 px-6 py-8 md:px-8 md:py-10">
@@ -104,7 +104,7 @@ function CategoriesSection() {
                   </span>
                   <span
                     translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+                    className="eyebrow text-fg-primary"
                   >
                     {item.mono}
                   </span>
@@ -132,7 +132,7 @@ function RosterSection({ roster }: { roster: Partner[] }) {
         <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
           {title}
         </h2>
-        <p className="about-anim-body mt-6 max-w-[58ch] font-mono text-[11px] uppercase tracking-[0.24em] leading-[1.7] text-fg-muted md:text-xs">
+        <p className="ui-label about-anim-body mt-6 max-w-[58ch] text-fg-muted">
           {note}
         </p>
         {roster.length === 0 ? (
@@ -148,7 +148,7 @@ function RosterSection({ roster }: { roster: Partner[] }) {
               >
                 <span
                   translate="no"
-                  className="col-span-4 font-mono text-[10px] uppercase tracking-[0.32em] text-accent-text md:col-span-2 md:text-xs"
+                  className="eyebrow col-span-4 text-accent-text md:col-span-2"
                 >
                   {partner.category}
                 </span>
@@ -183,7 +183,7 @@ function EngageSection() {
             <li key={item.mono} className="flex flex-col gap-3">
               <span
                 translate="no"
-                className="flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+                className="eyebrow flex items-center text-fg-primary"
               >
                 <span
                   aria-hidden
@@ -239,17 +239,16 @@ function ClosingSection() {
           <Link
             href={primary.href as Route}
             translate="no"
-            className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary"
           >
             {primary.label}
-            <span aria-hidden>→</span>
           </Link>
           <a
             href={secondary.href}
             target="_blank"
             rel="noopener noreferrer"
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
           >
             {secondary.label}
             <span aria-hidden>↗</span>

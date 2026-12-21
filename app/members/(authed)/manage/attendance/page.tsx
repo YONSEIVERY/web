@@ -21,20 +21,14 @@ export default async function ManageAttendanceIndexPage() {
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MANAGE · ATTENDANCE
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         Vol.{siteConfig.cohort} 출결 관리
       </h1>
       <p className="mt-3 font-display text-sm text-fg-subtle">
         출결을 기록할 세션을 선택하세요.
       </p>
 
-      <ul className="mt-8 divide-y divide-border border border-border">
+      <ul className="card overflow-hidden mt-8 divide-y divide-border">
         {sessions.map((s) => (
           <li key={s.id}>
             <Link
@@ -43,7 +37,7 @@ export default async function ManageAttendanceIndexPage() {
             >
               <span
                 translate="no"
-                className="shrink-0 font-mono text-[10px] uppercase tracking-[0.24em] text-fg-muted"
+                className="ui-meta shrink-0 text-fg-muted"
               >
                 {s.week !== null
                   ? `W${String(s.week).padStart(2, '0')}`
@@ -53,7 +47,7 @@ export default async function ManageAttendanceIndexPage() {
                 {s.title}
               </span>
               {s.event_date && (
-                <span className="ml-auto shrink-0 font-mono text-[10px] text-fg-muted">
+                <span className="ui-meta ml-auto shrink-0 text-fg-muted">
                   {formatKstDateTime(s.event_date).slice(0, 10)}
                 </span>
               )}

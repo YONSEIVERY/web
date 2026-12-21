@@ -14,14 +14,14 @@ import {
 } from '@/lib/portal/mock-invest'
 
 const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
+  'field w-full'
 
 // select의 "소속 팀 없음" 값. 저장할 때는 빈 문자열이 된다. 아직 고르지 않은
 // 상태(null)와 갈라야 내 팀을 깜빡한 사람이 소속 없음으로 처리되지 않는다.
 const NO_TEAM = '__none__'
 
 const STEP_CLASS =
-  'flex h-11 w-11 items-center justify-center border border-border font-mono text-lg text-fg-primary transition-colors hover:border-fg-primary disabled:cursor-not-allowed disabled:opacity-30'
+  'flex h-11 w-11 items-center justify-center rounded-full bg-surface-2 text-lg text-fg-primary transition-colors hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-30'
 
 export type MockInvestInitial = {
   ownTeam: string
@@ -110,7 +110,7 @@ export function MockInvestForm({
 
   return (
     <div className="mt-8 max-w-2xl">
-      <section className="border border-border p-6">
+      <section className="card p-6">
         <h2 className="font-display text-lg text-fg-primary">1. 내 팀</h2>
         <p className="mt-1 font-display text-sm text-fg-subtle">
           내 팀에는 투자할 수 없습니다. 창업팀에 속하지 않았다면 소속 팀 없음을 고르세요.
@@ -131,13 +131,13 @@ export function MockInvestForm({
         </select>
       </section>
 
-      <section className="mt-6 border border-border">
-        <div className="sticky top-14 z-10 flex items-baseline justify-between gap-4 border-b border-border bg-bg-base p-6 md:top-0">
+      <section className="card mt-6 overflow-clip">
+        <div className="sticky top-14 z-10 flex items-baseline justify-between gap-4 border-b border-border bg-surface p-6 md:top-0">
           <h2 className="font-display text-lg text-fg-primary">2. 칩 나누기</h2>
           <p className="font-display text-sm text-fg-subtle" aria-live="polite">
             남은 칩{' '}
             <span
-              className={`font-mono text-2xl tabular-nums ${left === 0 ? 'text-fg-primary' : 'text-accent-text'}`}
+              className={`font-display text-2xl font-bold tabular-nums ${left === 0 ? 'text-fg-primary' : 'text-accent-text'}`}
             >
               {left}
             </span>
@@ -171,7 +171,7 @@ export function MockInvestForm({
                   >
                     -
                   </button>
-                  <span className="w-8 text-center font-mono text-xl tabular-nums text-fg-primary">
+                  <span className="w-8 text-center font-display text-xl font-bold tabular-nums text-fg-primary">
                     {n}
                   </span>
                   <button
@@ -204,7 +204,7 @@ export function MockInvestForm({
         </ul>
       </section>
 
-      <section className="mt-6 border border-border p-6">
+      <section className="card mt-6 p-6">
         <h2 className="font-display text-lg text-fg-primary">3. 투자하지 않은 팀</h2>
         <p className="mt-1 font-display text-sm text-fg-subtle">
           칩을 주지 않은 팀 중 하나를 골라 투자하지 않은 이유를 한 문장 적어주세요.
@@ -244,7 +244,7 @@ export function MockInvestForm({
           type="button"
           onClick={submit}
           disabled={pending}
-          className="inline-flex items-center gap-3 border border-fg-primary px-5 py-3 font-display text-sm text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn btn-primary"
         >
           {pending ? '저장 중…' : initial ? '다시 제출' : '제출'}
         </button>

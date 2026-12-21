@@ -33,20 +33,14 @@ export default async function MockInvestLivePage({
       <AutoRefresh seconds={REFRESH_SECONDS} />
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p
-            translate="no"
-            className="font-mono text-sm uppercase tracking-[0.32em] text-fg-muted"
-          >
-            VERY · MOCK INVESTMENT
-          </p>
-          <h1 className="mt-3 font-display text-5xl font-bold text-fg-primary md:text-6xl">
+          <h1 className="font-display text-5xl font-bold text-fg-primary md:text-6xl">
             {round.title}
           </h1>
         </div>
         <div className="text-right">
           <p className="font-display text-2xl text-fg-subtle">
             제출{' '}
-            <span className="font-mono text-5xl tabular-nums text-fg-primary">
+            <span className="font-display text-5xl font-bold tabular-nums text-fg-primary">
               {ballots.length}
             </span>
             명
@@ -64,7 +58,7 @@ export default async function MockInvestLivePage({
           return (
             <li key={r.team} className="grid grid-cols-[3rem_minmax(8rem,16rem)_1fr] items-center gap-6">
               <span
-                className={`font-mono text-4xl tabular-nums ${lead ? 'text-accent-text' : 'text-fg-muted'}`}
+                className={`font-display text-4xl font-bold tabular-nums ${lead ? 'text-accent-text' : 'text-fg-muted'}`}
               >
                 {i + 1}
               </span>

@@ -83,12 +83,12 @@ export default async function PersonPage({
             alt={`${profile.name} 프로필 사진`}
             width={112}
             height={112}
-            className="h-24 w-24 shrink-0 border border-border object-cover md:h-28 md:w-28"
+            className="h-24 w-24 shrink-0 object-cover md:h-28 md:w-28 rounded-xl"
           />
         ) : (
           <span
             aria-hidden
-            className="flex h-24 w-24 shrink-0 items-center justify-center border border-border bg-border/30 font-display text-3xl font-bold text-fg-muted md:h-28 md:w-28"
+            className="flex h-24 w-24 shrink-0 items-center justify-center font-display text-3xl font-bold text-fg-muted md:h-28 md:w-28 rounded-2xl bg-surface-2"
           >
             {profile.name.slice(0, 1)}
           </span>
@@ -96,7 +96,7 @@ export default async function PersonPage({
         <div className="min-w-0">
           <p
             translate="no"
-            className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
+            className="ui-meta text-fg-muted"
           >
             VOL.{profile.cohort}
             {profile.role_label ? ` · ${profile.role_label}` : ''}
@@ -123,7 +123,7 @@ export default async function PersonPage({
                 <img
                   src={introPhotoUrl}
                   alt={`${profile.name}의 대표사진`}
-                  className="max-h-[28rem] w-full max-w-md border border-border object-cover"
+                  className="max-h-[28rem] w-full max-w-md object-cover rounded-xl"
                 />
               </IntroSection>
             )}
@@ -178,10 +178,9 @@ export default async function PersonPage({
         <div className="mt-10">
           <Link
             href={'/members/profile' as Route}
-            className="inline-flex items-center gap-3 border border-fg-primary px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+            className="btn btn-sm btn-secondary"
           >
             내 소개 수정하기
-            <span aria-hidden>→</span>
           </Link>
         </div>
       )}
@@ -226,7 +225,7 @@ function IntroItemsSection({
           <li key={i} className="flex gap-4">
             <span
               aria-hidden
-              className="font-mono text-sm tabular-nums text-fg-muted"
+              className="ui-meta tabular-nums text-fg-muted"
             >
               {i + 1}.
             </span>

@@ -1,4 +1,5 @@
 import { pageMeta } from '@/lib/content/shared-metadata'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { DEMODAY } from '@/lib/content/demoday'
@@ -9,6 +10,9 @@ import {
   type DemodayEvent,
   type DemodayScheduleItem,
 } from '@/lib/demoday/queries'
+import { DemodayTimetable } from '@/components/site/demoday-timetable'
+import { formatKstDateTime, formatKstRange } from '@/lib/utils/format-date'
+import stagePhoto from '@/public/photos/vol43-pitch.jpg'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,60 +36,12 @@ function formatVolumeMono(event: DemodayEvent) {
     : `Demoday · Vol.${event.volume} / ${event.semester}`
 }
 
-// 표시는 항상 한국 시간 기준. 서버 런타임(Vercel)의 TZ는 UTC이므로
-// Date의 getHours/getFullYear가 아닌 Intl + timeZone:'Asia/Seoul'로 변환한다.
-const KST = 'Asia/Seoul'
-
-function getKSTParts(date: Date) {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: KST,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    weekday: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).formatToParts(date)
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? ''
-  return {
-    year: get('year'),
-    month: get('month'),
-    day: get('day'),
-    weekday: get('weekday').toUpperCase(),
-    hour: get('hour'),
-    minute: get('minute'),
-  }
-}
-
 function formatVolumeYear(event: DemodayEvent): number | null {
-  if (!event.event_date) return null
-  const { year } = getKSTParts(new Date(event.event_date))
-  return year ? Number(year) : null
-}
-
-function formatHM(date: Date) {
-  const { hour, minute } = getKSTParts(date)
-  return `${hour}:${minute}`
-}
-
-function formatVolumeDate(event: DemodayEvent) {
-  if (!event.event_date) return null
-  const start = new Date(event.event_date)
-  const { year, month, day, weekday } = getKSTParts(start)
-  const startTime = formatHM(start)
-  if (event.event_end_date) {
-    const end = new Date(event.event_end_date)
-    return `${year}.${month}.${day} (${weekday}) ${startTime}~${formatHM(end)}`
-  }
-  return `${year}.${month}.${day} (${weekday}) ${startTime}`
+  return event.event_date ? Number(formatKstDateTime(event.event_date).slice(0, 4)) : null
 }
 
 export default async function DemodayPage() {
-  const [current, volumes] = await Promise.all([
-    getCurrentDemoday(),
-    getDemodayVolumes(),
-  ])
+  const [current, volumes] = await Promise.all([getCurrentDemoday(), getDemodayVolumes()])
   const ended = isDemodayEnded(current)
   return (
     <main className="pt-14 md:pt-16">
@@ -102,137 +58,120 @@ export default async function DemodayPage() {
   )
 }
 
-function DemodayHero({
-  current,
-  ended,
-}: {
-  current: DemodayEvent | null
-  ended: boolean
-}) {
+function DemodayHero({ current, ended }: { current: DemodayEvent | null; ended: boolean }) {
   const { eventTitle, headlineLine1, headlineLine2, subline } = DEMODAY.hero
-  const eyebrow = current
-    ? `${formatVolumeMono(current)}${ended ? ' · ENDED' : ''}`
-    : 'Demoday'
+  const eyebrow = current ? `${formatVolumeMono(current)}${ended ? ' · ENDED' : ''}` : 'Demoday'
   const headline = current ? `VERY ${current.volume}기 데모데이` : headlineLine1
   const endedNote =
-    ended && current
-      ? DEMODAY.hero.endedNote.replace('{next}', String(current.volume + 1))
-      : null
-  const dateLine = current ? formatVolumeDate(current) : null
+    ended && current ? DEMODAY.hero.endedNote.replace('{next}', String(current.volume + 1)) : null
+  const dateLine = current?.event_date
+    ? formatKstRange(current.event_date, current.event_end_date)
+    : null
   const location = current?.location ?? null
   const locationNote = current?.location_note ?? null
   const introText = current?.intro_text ?? subline
   const showRegister = (current?.register_open ?? false) && !ended
   return (
-    <section className="about-hero relative px-6 pb-24 pt-28 md:px-10 md:pb-32 md:pt-44">
+    <section className="about-hero relative px-6 pt-28 pb-24 md:px-10 md:pt-44 md:pb-32">
       <div className="md:grid md:grid-cols-12 md:items-start md:gap-x-10 lg:gap-x-16">
         <div className="md:col-span-7">
-      <p
-        translate="no"
-        className="about-anim-eyebrow flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
-      >
-        <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
-        {eyebrow}
-      </p>
-      <h1
-        translate="no"
-        className="about-anim-headline mt-4 block font-sans font-bold tracking-tight text-fg-primary md:mt-6"
-      >
-        <span className="block text-[clamp(3.5rem,_11vw,_9rem)] leading-[0.95]">
-          {eventTitle}
-        </span>
-      </h1>
-      <p className="about-anim-subline mt-6 font-display font-bold tracking-tight text-fg-primary md:mt-8">
-        <span className="block text-[clamp(1.75rem,_4.5vw,_3rem)] leading-[1.15]">
-          {headline}
-        </span>
-        {headlineLine2 && (
-          <span className="block text-[clamp(1.75rem,_4.5vw,_3rem)] leading-[1.15] text-fg-subtle">
-            {headlineLine2}
-          </span>
-        )}
-      </p>
-      <p
-        translate="no"
-        className="about-anim-subline mt-8 max-w-[58ch] font-display text-sm italic lowercase tracking-[0.12em] text-fg-subtle md:mt-10 md:text-base"
-      >
-        {introText}
-      </p>
-      {(dateLine || location || locationNote || showRegister || endedNote) && (
-        <div className="about-anim-meta mt-10 flex flex-col gap-5 md:mt-12 md:gap-6">
-          {(dateLine || location) && (
-            <dl className="flex flex-col gap-2 md:gap-3">
-              {dateLine && (
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <dt
+          <p translate="no" className="eyebrow about-anim-eyebrow text-fg-muted flex items-center">
+            <span aria-hidden className="bg-fg-muted mr-3 inline-block h-px w-8" />
+            {eyebrow}
+          </p>
+          <h1
+            translate="no"
+            className="about-anim-headline text-fg-primary mt-4 block font-sans font-bold tracking-tight md:mt-6"
+          >
+            <span className="block text-[clamp(3.5rem,_11vw,_9rem)] leading-[0.95]">
+              {eventTitle}
+            </span>
+          </h1>
+          <p className="about-anim-subline font-display text-fg-primary mt-6 font-bold tracking-tight md:mt-8">
+            <span className="block text-[clamp(1.75rem,_4.5vw,_3rem)] leading-[1.15]">
+              {headline}
+            </span>
+            {headlineLine2 && (
+              <span className="text-fg-subtle block text-[clamp(1.75rem,_4.5vw,_3rem)] leading-[1.15]">
+                {headlineLine2}
+              </span>
+            )}
+          </p>
+          <p
+            translate="no"
+            className="about-anim-subline font-display text-fg-subtle mt-8 max-w-[58ch] text-base leading-[1.75] md:mt-10 md:text-lg"
+          >
+            {introText}
+          </p>
+          {(dateLine || location || locationNote || showRegister || endedNote) && (
+            <div className="about-anim-meta mt-10 flex flex-col gap-5 md:mt-12 md:gap-6">
+              {(dateLine || location) && (
+                <dl className="font-display grid gap-x-10 gap-y-4 sm:grid-cols-[auto_1fr]">
+                  {dateLine && (
+                    <div>
+                      <dt className="ui-meta text-fg-muted">일시</dt>
+                      <dd className="text-fg-primary mt-1 text-lg font-semibold tracking-tight tabular-nums">
+                        {dateLine}
+                      </dd>
+                    </div>
+                  )}
+                  {location && (
+                    <div>
+                      <dt className="ui-meta text-fg-muted">장소</dt>
+                      <dd className="text-fg-primary mt-1 text-lg font-semibold tracking-tight">
+                        {location}
+                        {locationNote && (
+                          <span className="text-fg-subtle mt-0.5 block text-sm font-normal">
+                            {locationNote}
+                          </span>
+                        )}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              {endedNote && (
+                <p className="border-fg-muted font-display text-fg-subtle max-w-[52ch] border-l pl-4 text-sm leading-[1.8] md:text-base">
+                  {endedNote}
+                </p>
+              )}
+              {showRegister && (
+                <div>
+                  <Link
+                    href={'/demoday/register' as Route}
                     translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+                    className="btn btn-primary min-h-13 px-9"
                   >
-                    When
-                  </dt>
-                  <dd
-                    translate="no"
-                    className="font-mono text-xs uppercase tracking-[0.28em] text-fg-primary md:text-sm"
-                  >
-                    {dateLine}
-                  </dd>
+                    참관 신청
+                  </Link>
                 </div>
               )}
-              {location && (
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <dt
-                    translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
-                  >
-                    Where
-                  </dt>
-                  <dd className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span
-                      translate="no"
-                      className="font-mono text-xs uppercase tracking-[0.28em] text-fg-primary md:text-sm"
-                    >
-                      {location}
-                    </span>
-                    {locationNote && (
-                      <span className="font-display text-xs text-fg-subtle md:text-sm">
-                        {locationNote}
-                      </span>
-                    )}
-                  </dd>
-                </div>
-              )}
-            </dl>
-          )}
-          {endedNote && (
-            <p className="max-w-[52ch] border-l border-fg-muted pl-4 font-display text-sm leading-[1.8] text-fg-subtle md:text-base">
-              {endedNote}
-            </p>
-          )}
-          {showRegister && (
-            <div>
-              <Link
-                href={'/demoday/register' as Route}
-                translate="no"
-                className="inline-flex items-center gap-3 rounded-full bg-accent px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.32em] text-fg-primary shadow-[0_8px_24px_-12px_rgba(51,64,200,0.6)] transition-[filter,transform] hover:brightness-110 active:translate-y-px md:px-8 md:py-4 md:text-sm"
-              >
-                참관 신청
-                <span aria-hidden className="text-base md:text-lg">→</span>
-              </Link>
             </div>
           )}
         </div>
-      )}
-        </div>
-        {current?.poster_url && (
-          <div className="about-anim-meta mt-12 max-w-md md:col-span-5 md:mt-0 md:justify-self-end md:max-w-none">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* 포스터가 올라오기 전에는 지난 회차 현장 사진이 자리를 맡는다. */}
+        <div className="about-anim-meta mt-12 md:col-span-5 md:mt-2">
+          {current?.poster_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={current.poster_url}
               alt={`Vol.${current.volume} 데모데이 포스터`}
-              className="w-full border border-border"
+              className="w-full rounded-2xl"
             />
-          </div>
-        )}
+          ) : (
+            <figure>
+              <Image
+                src={stagePhoto}
+                alt="43기 데모데이 무대에서 마이크를 잡은 발표자"
+                priority
+                placeholder="blur"
+                sizes="(max-width: 768px) 100vw, 42vw"
+                className="aspect-[4/3] w-full rounded-2xl object-cover"
+              />
+              <figcaption className="ui-meta text-fg-muted mt-3">지난 43기 데모데이</figcaption>
+            </figure>
+          )}
+        </div>
       </div>
     </section>
   )
@@ -243,10 +182,10 @@ function AboutSection() {
   return (
     <section className="about-section relative grid grid-cols-12 gap-x-8 px-6 py-24 md:gap-x-12 md:px-10 md:py-32">
       <div className="col-span-12 md:col-span-8 md:col-start-3">
-        <h2 className="about-anim-title font-display text-[clamp(2rem,_5vw,_3.5rem)] font-bold leading-[1.1] tracking-tight text-fg-primary">
+        <h2 className="about-anim-title font-display text-fg-primary text-[clamp(2rem,_5vw,_3.5rem)] leading-[1.1] font-bold tracking-tight">
           {title}
         </h2>
-        <p className="about-anim-body mt-6 max-w-[58ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
+        <p className="about-anim-body text-fg-subtle mt-6 max-w-[58ch] text-base leading-[1.8] md:text-lg">
           {body}
         </p>
       </div>
@@ -259,30 +198,25 @@ function FormatSection() {
   return (
     <section className="about-section relative grid grid-cols-12 gap-x-8 px-6 py-24 md:gap-x-12 md:px-10 md:py-32">
       <div className="col-span-12 md:col-span-8 md:col-start-3">
-        <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
+        <h2 className="about-anim-title font-display text-fg-primary text-[clamp(1.75rem,_4vw,_2.75rem)] leading-[1.15] font-bold tracking-tight">
           {title}
         </h2>
-        <p className="about-anim-body mt-6 max-w-[58ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
+        <p className="about-anim-body text-fg-subtle mt-6 max-w-[58ch] text-base leading-[1.8] md:text-lg">
           {body}
         </p>
-        <ul className="about-anim-meta mt-12 grid grid-cols-1 gap-x-8 gap-y-10 border-t border-border pt-10 md:grid-cols-3">
+        <ul className="about-anim-meta border-border mt-12 grid grid-cols-1 gap-x-8 gap-y-10 border-t pt-10 md:grid-cols-3">
           {stats.map((s) => (
             <li key={s.label} className="flex flex-col gap-2">
               <span
                 translate="no"
-                className="whitespace-nowrap font-display text-[clamp(2.5rem,_5vw,_4rem)] font-bold leading-[0.95] tracking-tight text-fg-primary"
+                className="font-display text-fg-primary text-[clamp(2.5rem,_5vw,_4rem)] leading-[0.95] font-bold tracking-tight whitespace-nowrap"
               >
                 {s.value}
               </span>
-              <span
-                translate="no"
-                className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
-              >
+              <span translate="no" className="eyebrow text-fg-primary">
                 {s.label}
               </span>
-              <span className="font-display text-sm leading-[1.6] text-fg-subtle">
-                {s.note}
-              </span>
+              <span className="font-display text-fg-subtle text-sm leading-[1.6]">{s.note}</span>
             </li>
           ))}
         </ul>
@@ -296,27 +230,10 @@ function ScheduleSection({ schedule }: { schedule: DemodayScheduleItem[] }) {
   return (
     <section className="about-section relative grid grid-cols-12 gap-x-8 px-6 py-24 md:gap-x-12 md:px-10 md:py-32">
       <div className="col-span-12 md:col-span-8 md:col-start-3">
-        <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
+        <h2 className="about-anim-title font-display text-fg-primary text-[clamp(1.75rem,_4vw,_2.75rem)] leading-[1.15] font-bold tracking-tight">
           {title}
         </h2>
-        <ul className="about-anim-meta mt-12 flex flex-col border-t border-border">
-          {schedule.map((s, idx) => (
-            <li
-              key={`${s.time}-${idx}`}
-              className="grid grid-cols-12 items-baseline gap-x-4 border-b border-border py-6 md:gap-x-8 md:py-8"
-            >
-              <span
-                translate="no"
-                className="col-span-4 font-mono text-sm uppercase tracking-[0.2em] text-fg-primary md:col-span-2 md:text-base"
-              >
-                {s.time}
-              </span>
-              <span className="col-span-8 font-display text-base text-fg-subtle md:col-span-10 md:text-lg">
-                {s.label}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <DemodayTimetable schedule={schedule} className="about-anim-meta mt-10" />
       </div>
     </section>
   )
@@ -328,10 +245,10 @@ function VolumesSection({ volumes }: { volumes: DemodayEvent[] }) {
   return (
     <section className="about-section relative grid grid-cols-12 gap-x-8 px-6 py-24 md:gap-x-12 md:px-10 md:py-32">
       <div className="col-span-12 md:col-span-8 md:col-start-3">
-        <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
+        <h2 className="about-anim-title font-display text-fg-primary text-[clamp(1.75rem,_4vw,_2.75rem)] leading-[1.15] font-bold tracking-tight">
           {title}
         </h2>
-        <ul className="about-anim-meta mt-12 flex flex-col border-t border-border">
+        <ul className="about-anim-meta border-border mt-12 flex flex-col border-t">
           {volumes.map((v) => {
             const status = v.is_current
               ? isDemodayEnded(v)
@@ -344,55 +261,50 @@ function VolumesSection({ volumes }: { volumes: DemodayEvent[] }) {
             return (
               <li
                 key={v.id}
-                className="grid grid-cols-12 items-baseline gap-x-4 border-b border-border py-8 md:gap-x-8 md:py-10"
+                className="border-border grid grid-cols-12 items-baseline gap-x-4 border-b py-8 md:gap-x-8 md:py-10"
               >
                 <span
                   translate="no"
-                  className="col-span-4 font-display text-2xl font-bold tracking-tight text-fg-primary md:col-span-2 md:text-3xl"
+                  className="font-display text-fg-primary col-span-4 text-2xl font-bold tracking-tight md:col-span-2 md:text-3xl"
                 >
                   VOL.{v.volume}
                 </span>
-                <span
-                  translate="no"
-                  className="col-span-3 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:col-span-1 md:text-xs"
-                >
+                <span translate="no" className="ui-meta text-fg-muted col-span-3 md:col-span-1">
                   {year ?? '-'}
                 </span>
                 <span
                   translate="no"
-                  className={`col-span-5 font-mono text-[10px] uppercase tracking-[0.32em] md:col-span-2 md:text-xs ${
-                    status === 'CLOSED' || status === 'ENDED'
-                      ? 'text-fg-muted'
-                      : 'text-accent-text'
+                  className={`eyebrow col-span-5 md:col-span-2 ${
+                    status === 'CLOSED' || status === 'ENDED' ? 'text-fg-muted' : 'text-accent-text'
                   }`}
                 >
                   {status}
                 </span>
                 <div className="col-span-12 mt-3 md:col-span-7 md:mt-0">
-                  <p className="font-display text-base font-bold tracking-tight text-fg-primary md:text-lg">
+                  <p className="font-display text-fg-primary text-base font-bold tracking-tight md:text-lg">
                     {v.semester}
                   </p>
                   {v.intro_text && (
-                    <p className="mt-1 max-w-[58ch] text-sm leading-[1.7] text-fg-subtle md:text-base">
+                    <p className="text-fg-subtle mt-1 max-w-[58ch] text-sm leading-[1.7] md:text-base">
                       {v.intro_text}
                     </p>
                   )}
                   <Link
                     href={`/cohorts/${v.volume}` as Route}
                     translate="no"
-                    className="mt-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+                    className="eyebrow text-fg-muted hover:text-fg-primary mt-3 inline-flex items-center gap-2 transition-colors"
                   >
                     Members
                     <span aria-hidden>→</span>
                   </Link>
                 </div>
                 {v.group_photo_url && (
-                  <div className="col-span-12 mt-5 md:col-start-3 md:col-span-10 md:mt-6">
+                  <div className="col-span-12 mt-5 md:col-span-10 md:col-start-3 md:mt-6">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={v.group_photo_url}
                       alt={`Vol.${v.volume} 데모데이 단체사진`}
-                      className="w-full border border-border"
+                      className="w-full rounded-xl"
                     />
                   </div>
                 )}
@@ -411,26 +323,20 @@ function AudienceSection({ ended }: { ended: boolean }) {
   return (
     <section className="about-section relative grid grid-cols-12 gap-x-8 px-6 py-24 md:gap-x-12 md:px-10 md:py-32">
       <div className="col-span-12 md:col-span-8 md:col-start-3">
-        <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
+        <h2 className="about-anim-title font-display text-fg-primary text-[clamp(1.75rem,_4vw,_2.75rem)] leading-[1.15] font-bold tracking-tight">
           {title}
         </h2>
-        <ul className="about-anim-meta mt-12 grid grid-cols-1 gap-8 border-t border-border pt-10 md:grid-cols-3 md:gap-10">
+        <ul className="about-anim-meta border-border mt-12 grid grid-cols-1 gap-8 border-t pt-10 md:grid-cols-3 md:gap-10">
           {items.map((item) => (
             <li key={item.mono} className="flex flex-col gap-3">
-              <span
-                translate="no"
-                className="flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
-              >
-                <span
-                  aria-hidden
-                  className="mr-3 inline-block h-px w-6 bg-fg-primary"
-                />
+              <span translate="no" className="eyebrow text-fg-primary flex items-center">
+                <span aria-hidden className="bg-fg-primary mr-3 inline-block h-px w-6" />
                 {item.mono}
               </span>
-              <p className="font-display text-lg font-bold tracking-tight text-fg-primary md:text-xl">
+              <p className="font-display text-fg-primary text-lg font-bold tracking-tight md:text-xl">
                 {item.title}
               </p>
-              <p className="max-w-[36ch] text-sm leading-[1.7] text-fg-subtle md:text-base">
+              <p className="text-fg-subtle max-w-[36ch] text-sm leading-[1.7] md:text-base">
                 {item.body}
               </p>
             </li>
@@ -441,22 +347,16 @@ function AudienceSection({ ended }: { ended: boolean }) {
   )
 }
 
-function ClosingSection({
-  current,
-  ended,
-}: {
-  current: DemodayEvent | null
-  ended: boolean
-}) {
+function ClosingSection({ current, ended }: { current: DemodayEvent | null; ended: boolean }) {
   const { title, body, primary, secondary } = DEMODAY.closing
   const registerOpen = (current?.register_open ?? false) && !ended
   return (
     <section className="about-section relative grid grid-cols-12 gap-x-8 px-6 py-32 md:gap-x-12 md:px-10 md:py-40">
       <div className="col-span-12 md:col-span-8 md:col-start-3">
-        <h2 className="about-anim-title font-display text-[clamp(2rem,_5vw,_3.5rem)] font-bold leading-[1.1] tracking-tight text-fg-primary">
+        <h2 className="about-anim-title font-display text-fg-primary text-[clamp(2rem,_5vw,_3.5rem)] leading-[1.1] font-bold tracking-tight">
           {title}
         </h2>
-        <p className="about-anim-body mt-6 max-w-[52ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
+        <p className="about-anim-body text-fg-subtle mt-6 max-w-[52ch] text-base leading-[1.8] md:text-lg">
           {body}
         </p>
         <div className="about-anim-meta mt-10 flex flex-wrap items-center gap-6 md:gap-8">
@@ -464,26 +364,20 @@ function ClosingSection({
             <Link
               href={'/demoday/register' as Route}
               translate="no"
-              className="inline-flex items-center gap-3 rounded-full border-2 border-fg-primary px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:px-8 md:py-4 md:text-sm"
+              className="btn btn-primary min-h-13 px-9"
             >
               참관 신청
-              <span aria-hidden className="text-base md:text-lg">→</span>
             </Link>
           )}
-          <Link
-            href={primary.href as Route}
-            translate="no"
-            className="inline-flex items-center gap-3 rounded-full border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
-          >
+          <Link href={primary.href as Route} translate="no" className="btn btn-secondary">
             {primary.label}
-            <span aria-hidden>→</span>
           </Link>
           <a
             href={secondary.href}
             target="_blank"
             rel="noopener noreferrer"
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow text-fg-muted hover:text-fg-primary inline-flex items-center gap-2 transition-colors"
           >
             {secondary.label}
             <span aria-hidden>↗</span>

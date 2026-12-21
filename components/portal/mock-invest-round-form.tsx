@@ -7,7 +7,7 @@ import {
 import { PortalSubmitButton } from '@/components/portal/submit-button'
 
 const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
+  'field w-full'
 
 const INITIAL: RoundFormState = { ok: false, error: null }
 
@@ -23,7 +23,7 @@ export function MockInvestRoundForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="mt-8 grid max-w-2xl grid-cols-1 gap-4 border border-border p-6"
+      className="card mt-8 grid max-w-2xl grid-cols-1 gap-4 p-6"
     >
       <input
         type="text"
@@ -53,7 +53,7 @@ export function MockInvestRoundForm() {
         <PortalSubmitButton
           label="라운드 만들기"
           pendingLabel="만드는 중…"
-          className="border border-fg-primary px-5 py-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+          className="btn btn-sm btn-primary"
         />
       </div>
     </form>

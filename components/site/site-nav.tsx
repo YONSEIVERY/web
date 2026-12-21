@@ -10,7 +10,7 @@ import { SiteNavLinks } from './site-nav-links'
  * on the right. Mobile collapses the link list into a <details>/<summary>
  * disclosure so we keep this a pure server component (no client JS).
  *
- * z-index: nav sits at 50 (under NoiseLayer at 60, above content at 0-40).
+ * z-index: nav sits at 50 (under the film grain at 60, above content at 0-40).
  * Background fades in via scroll-driven animation past hero (see globals.css);
  * fallback browsers see a steady, lightly translucent backdrop the whole way.
  */
@@ -37,13 +37,13 @@ export function SiteNav() {
             translate="no"
             // 모바일의 유일한 내비게이션 입구인데 히트 박스가 글자 높이
             // 13px뿐이었다. 시각 크기는 그대로 두고 여백으로 44px을 채운다.
-            className="-mx-3 flex min-h-11 cursor-pointer list-none items-center px-3 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary [&::-webkit-details-marker]:hidden"
+            className="eyebrow -mx-3 flex min-h-11 cursor-pointer list-none items-center px-3 text-fg-primary [&::-webkit-details-marker]:hidden"
           >
             MENU
           </summary>
           <nav
             aria-label="Primary mobile"
-            className="absolute right-0 top-full mt-3 min-w-[14rem] border border-border-strong bg-bg-base/95 px-5 py-4 backdrop-blur-md"
+            className="absolute right-0 top-full mt-2 min-w-[14rem] rounded-2xl border border-border-strong bg-surface/95 p-2 backdrop-blur-md"
           >
             <SiteNavLinks variant="mobile" />
           </nav>

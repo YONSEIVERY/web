@@ -110,7 +110,7 @@ function Field({
         // 폼 액션이 읽는 FormData에는 새 값이 담긴다.
         e.currentTarget.form?.requestSubmit()
       }}
-      className={`min-h-11 whitespace-nowrap border border-border bg-bg-base px-2 py-2 text-base focus:border-fg-primary focus:outline-none disabled:opacity-50 md:min-h-9 md:text-sm ${TONE[value]}`}
+      className={`field field-sm min-h-11 whitespace-nowrap disabled:opacity-50 md:min-h-9 ${TONE[value]}`}
     >
       {REGISTRATION_VALUES.map((v) => (
         <option

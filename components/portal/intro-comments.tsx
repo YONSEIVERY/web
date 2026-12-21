@@ -21,12 +21,6 @@ export async function IntroComments({
 
   return (
     <section className="mt-14 border-t border-border pt-10">
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
-      >
-        COMMENTS · {comments.length}
-      </p>
       <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-fg-primary md:text-2xl">
         댓글
       </h2>
@@ -37,12 +31,12 @@ export async function IntroComments({
             const mine =
               c.author_email.toLowerCase() === viewerEmail.toLowerCase()
             return (
-              <li key={c.id} className="border border-border p-5">
+              <li key={c.id} className="card p-5">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-display text-sm font-bold text-fg-primary">
                     {c.author_name}
                   </span>
-                  <span className="font-mono text-[10px] text-fg-muted">
+                  <span className="ui-meta text-fg-muted">
                     {formatKstDateTime(c.created_at)}
                   </span>
                   {(mine || viewerIsExec) && (

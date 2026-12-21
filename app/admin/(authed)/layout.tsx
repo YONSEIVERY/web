@@ -16,9 +16,9 @@ export default async function AdminLayout({
   // 고장으로 읽는다 (0032).
   const tier = await getAdminTier()
   return (
-    <div className="min-h-screen bg-bg-base">
+    <div className="app-shell min-h-dvh bg-bg-base">
       <AdminNav tier={tier} />
-      <main className="px-4 pb-16 pt-20 md:ml-56 md:p-10">{children}</main>
+      <main className="px-4 pb-16 pt-20 md:ml-60 md:px-12 md:py-12">{children}</main>
     </div>
   )
 }

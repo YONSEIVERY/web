@@ -17,13 +17,7 @@ export default async function AdminSponsorsPage() {
   const sponsors = await getSponsors()
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        HALL OF HONOR
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">후원자 명단</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">후원자 명단</h1>
       <p className="mt-2 text-sm text-fg-subtle">
         <Link
           href={'/admin/sponsors/new' as Route}
@@ -33,8 +27,8 @@ export default async function AdminSponsorsPage() {
         </Link>
       </p>
 
-      <section className="mt-10 max-w-5xl border border-border">
-        <div className="grid grid-cols-12 gap-x-4 border-b border-border px-4 py-3 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+      <section className="card mt-10 max-w-5xl">
+        <div className="ui-meta grid grid-cols-12 gap-x-4 border-b border-border px-4 py-3 text-fg-muted">
           <span className="col-span-3">이름</span>
           <span className="col-span-2">종류</span>
           <span className="col-span-2">카테고리</span>
@@ -55,26 +49,26 @@ export default async function AdminSponsorsPage() {
               </span>
               <span
                 translate="no"
-                className="col-span-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-subtle"
+                className="ui-label col-span-2 text-fg-subtle"
               >
                 {KIND_LABEL[s.kind]}
               </span>
               <span
                 translate="no"
-                className="col-span-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-subtle"
+                className="ui-label col-span-2 text-fg-subtle"
               >
                 {CATEGORY_LABEL[s.category]}
               </span>
               <span className="col-span-3 text-xs text-fg-subtle">
                 {s.cohort_label ?? '-'}
               </span>
-              <span className="col-span-1 font-mono text-xs text-fg-muted">
+              <span className="ui-meta col-span-1 text-fg-muted">
                 {s.order_index}
               </span>
               <span className="col-span-1 text-right">
                 <Link
                   href={`/admin/sponsors/${s.id}` as Route}
-                  className="font-mono text-[10px] uppercase tracking-[0.28em] underline"
+                  className="ui-label underline"
                 >
                   편집
                 </Link>

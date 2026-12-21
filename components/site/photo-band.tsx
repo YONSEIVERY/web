@@ -54,7 +54,7 @@ function PhotoCell({
   // 자리 표시: 사진 교체 전까지 의도된 빈 패널로 보이게 한다.
   return (
     <div
-      className={`relative flex items-end overflow-hidden border border-border bg-bg-elev p-5 ${ratio} ${mdRatio}`}
+      className={`relative flex items-end overflow-hidden rounded-2xl bg-surface p-5 ${ratio} ${mdRatio}`}
     >
       <span
         aria-hidden

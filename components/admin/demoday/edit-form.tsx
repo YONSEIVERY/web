@@ -28,86 +28,86 @@ export function EditDemodayForm({ id, initial }: { id: string; initial: Initial 
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <label className="grid gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+          <span className="ui-meta text-fg-muted">
             행사 시작 (선택)
           </span>
           <input
             type="datetime-local"
             name="event_date"
             defaultValue={initial.event_date}
-            className="w-full border border-border bg-bg-base px-3 py-2 text-sm text-fg-primary focus:border-fg-primary focus:outline-none"
+            className="field field-sm w-full"
           />
         </label>
         <label className="grid gap-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+          <span className="ui-meta text-fg-muted">
             행사 종료 (선택)
           </span>
           <input
             type="datetime-local"
             name="event_end_date"
             defaultValue={initial.event_end_date}
-            className="w-full border border-border bg-bg-base px-3 py-2 text-sm text-fg-primary focus:border-fg-primary focus:outline-none"
+            className="field field-sm w-full"
           />
         </label>
       </div>
 
       <label className="grid gap-1">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+        <span className="ui-meta text-fg-muted">
           장소 (예: 티오더 사옥)
         </span>
         <input
           type="text"
           name="location"
           defaultValue={initial.location}
-          className="w-full border border-border bg-bg-base px-3 py-2 text-sm text-fg-primary focus:border-fg-primary focus:outline-none"
+          className="field field-sm w-full"
         />
       </label>
 
       <label className="grid gap-1">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+        <span className="ui-meta text-fg-muted">
           장소 안내 (선택)
         </span>
         <textarea
           name="location_note"
           rows={2}
           defaultValue={initial.location_note}
-          className="w-full border border-border bg-bg-base px-3 py-2 text-sm text-fg-primary focus:border-fg-primary focus:outline-none"
+          className="field field-sm w-full"
         />
       </label>
 
       <label className="grid gap-1">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+        <span className="ui-meta text-fg-muted">
           한 줄 안내 (히어로 서브라인)
         </span>
         <textarea
           name="intro_text"
           rows={3}
           defaultValue={initial.intro_text}
-          className="w-full border border-border bg-bg-base px-3 py-2 text-sm text-fg-primary focus:border-fg-primary focus:outline-none"
+          className="field field-sm w-full"
         />
       </label>
 
       <label className="grid gap-1">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+        <span className="ui-meta text-fg-muted">
           일정 (JSON · [{`{time, label}`}])
         </span>
         <textarea
           name="schedule"
           rows={8}
           defaultValue={initial.schedule}
-          className="w-full border border-border bg-bg-base px-3 py-2 font-mono text-xs text-fg-primary focus:border-fg-primary focus:outline-none"
+          className="field field-sm font-mono w-full"
         />
       </label>
 
       <label className="grid gap-1">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+        <span className="ui-meta text-fg-muted">
           폼 옵션 (JSON · {`{purposes, roles, sources}`})
         </span>
         <textarea
           name="form_choices"
           rows={12}
           defaultValue={initial.form_choices}
-          className="w-full border border-border bg-bg-base px-3 py-2 font-mono text-xs text-fg-primary focus:border-fg-primary focus:outline-none"
+          className="field field-sm font-mono w-full"
         />
       </label>
 
@@ -130,7 +130,7 @@ function Submit() {
     <button
       type="submit"
       disabled={pending}
-      className="border border-fg-primary px-4 py-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary hover:bg-fg-primary hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary"
     >
       {pending ? '저장 중…' : '저장'}
     </button>

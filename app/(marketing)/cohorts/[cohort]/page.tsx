@@ -50,7 +50,7 @@ export default async function CohortDetailPage({
       <section className="about-hero relative px-6 pb-16 pt-24 md:px-10 md:pb-24 md:pt-32">
         <p
           translate="no"
-          className="about-anim-eyebrow flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+          className="eyebrow about-anim-eyebrow flex items-center text-fg-muted"
         >
           <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
           Members · Vol.{n}
@@ -62,7 +62,7 @@ export default async function CohortDetailPage({
         </h1>
         <p
           translate="no"
-          className="about-anim-subline mt-8 max-w-[58ch] font-display text-sm italic lowercase tracking-[0.12em] text-fg-subtle md:mt-10 md:text-base"
+          className="about-anim-subline mt-8 max-w-[58ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
         >
           이번 학기 지반을 함께 다지는 사람들.
         </p>
@@ -85,7 +85,7 @@ export default async function CohortDetailPage({
           <Link
             href={'/cohorts' as Route}
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
           >
             <span aria-hidden>←</span>
             기수 아카이브
@@ -102,7 +102,7 @@ function EmptyCohort({ cohort }: { cohort: number }) {
       <section className="relative px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
         <p
           translate="no"
-          className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+          className="eyebrow flex items-center text-fg-muted"
         >
           <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
           Members · Vol.{cohort}
@@ -117,7 +117,7 @@ function EmptyCohort({ cohort }: { cohort: number }) {
           <Link
             href={'/cohorts' as Route}
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
           >
             <span aria-hidden>←</span>
             기수 아카이브
@@ -184,7 +184,7 @@ function MemberCard({
         {member.role_label && (
           <p
             translate="no"
-            className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted md:text-xs"
+            className="ui-meta text-fg-muted"
           >
             {member.role_label}
           </p>
@@ -214,7 +214,7 @@ function PhotoFrame({
   size: 'lg' | 'md' | 'sm'
 }) {
   const sizeClass = 'aspect-[2/3] w-full'
-  const container = `relative overflow-hidden border border-border bg-bg-elev ${sizeClass}`
+  const container = `relative overflow-hidden rounded-2xl bg-surface ${sizeClass}`
   if (member.photo_url) {
     return (
       <div className={container}>

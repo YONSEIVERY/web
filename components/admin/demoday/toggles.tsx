@@ -44,7 +44,7 @@ function CurrentRow({ id, isCurrent }: { id: string; isCurrent: boolean }) {
     <form action={action} className="flex items-center justify-between gap-3">
       <input type="hidden" name="id" value={id} />
       <div className="flex flex-col">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary">
+        <span className="ui-label text-fg-primary">
           현재 회차
         </span>
         <span className="text-xs text-fg-subtle">
@@ -53,9 +53,7 @@ function CurrentRow({ id, isCurrent }: { id: string; isCurrent: boolean }) {
       </div>
       <div className="flex items-center gap-2">
         {isCurrent ? (
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent">
-            CURRENT
-          </span>
+          <span className="badge badge-accent">현재 회차</span>
         ) : (
           <SetCurrentButton />
         )}
@@ -73,7 +71,7 @@ function SetCurrentButton() {
     <button
       type="submit"
       disabled={pending}
-      className="border border-fg-primary px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary hover:bg-fg-primary hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary"
     >
       {pending ? '...' : '현재로 지정'}
     </button>
@@ -96,7 +94,7 @@ function RegisterRow({
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="value" value={String(!registerOpen)} />
       <div className="flex flex-col">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary">
+        <span className="ui-label text-fg-primary">
           신청 접수
         </span>
         <span className="text-xs text-fg-subtle">
@@ -119,13 +117,9 @@ function RegisterButton({ registerOpen }: { registerOpen: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] disabled:opacity-50 ${
-        registerOpen
-          ? 'border-green-700 text-green-500 hover:bg-green-700 hover:text-bg-base'
-          : 'border-fg-muted text-fg-muted hover:border-fg-primary hover:text-fg-primary'
-      }`}
+      className={`btn btn-sm btn-secondary ${registerOpen ? 'text-green-400' : ''}`}
     >
-      {pending ? '...' : registerOpen ? 'OPEN · 닫기' : 'CLOSED · 열기'}
+      {pending ? '...' : registerOpen ? '접수 중 · 닫기' : '닫힘 · 접수 시작'}
     </button>
   )
 }
@@ -146,7 +140,7 @@ function AfterpartyRow({
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="value" value={String(!enabled)} />
       <div className="flex flex-col">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary">
+        <span className="ui-label text-fg-primary">
           뒷풀이 필드
         </span>
         <span className="text-xs text-fg-subtle">
@@ -169,13 +163,9 @@ function AfterpartyButton({ enabled }: { enabled: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] disabled:opacity-50 ${
-        enabled
-          ? 'border-green-700 text-green-500 hover:bg-green-700 hover:text-bg-base'
-          : 'border-fg-muted text-fg-muted hover:border-fg-primary hover:text-fg-primary'
-      }`}
+      className={`btn btn-sm btn-secondary ${enabled ? 'text-green-400' : ''}`}
     >
-      {pending ? '...' : enabled ? 'ON · 끄기' : 'OFF · 켜기'}
+      {pending ? '...' : enabled ? '켜짐 · 끄기' : '꺼짐 · 켜기'}
     </button>
   )
 }

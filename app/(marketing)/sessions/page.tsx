@@ -44,7 +44,7 @@ async function SessionsHero() {
     <section className="about-hero relative px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
       <p
         translate="no"
-        className="about-anim-eyebrow flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+        className="eyebrow about-anim-eyebrow flex items-center text-fg-muted"
       >
         <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
         {eyebrow}
@@ -59,7 +59,7 @@ async function SessionsHero() {
       </h1>
       <p
         translate="no"
-        className="about-anim-subline mt-8 max-w-[58ch] font-display text-sm italic lowercase tracking-[0.12em] text-fg-subtle md:mt-10 md:text-base"
+        className="about-anim-subline mt-8 max-w-[58ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
       >
         {subline}
       </p>
@@ -91,7 +91,7 @@ function TracksSection() {
               <div className="flex shrink-0 items-baseline gap-2">
                 <span
                   translate="no"
-                  className="font-mono text-xs tracking-[0.16em] text-accent-text"
+                  className="eyebrow text-accent-text"
                 >
                   {item.num}
                 </span>
@@ -110,7 +110,7 @@ function TracksSection() {
           ))}
         </ol>
 
-        <ol className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden border-t border-border bg-border md:mt-10 md:grid-cols-2 md:border md:border-border">
+        <ol className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:mt-10 md:grid-cols-2">
           {items.map((item) => (
             <li key={item.num} className="bg-bg-base">
               <div className="flex h-full flex-col gap-4 px-6 py-8 md:px-8 md:py-10">
@@ -123,7 +123,7 @@ function TracksSection() {
                   </span>
                   <span
                     translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+                    className="ui-label text-fg-primary"
                   >
                     {item.mono}
                   </span>
@@ -133,7 +133,7 @@ function TracksSection() {
                 </p>
                 <ul
                   translate="no"
-                  className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.24em] text-accent-text md:text-xs"
+                  className="ui-label flex flex-wrap gap-x-3 gap-y-1 text-accent-text"
                 >
                   {item.tags.map((t) => (
                     <li key={t}>{t}</li>
@@ -171,7 +171,7 @@ function SessionsListSection() {
               <div className="col-span-12 flex flex-col gap-2 md:col-span-4">
                 <span
                   translate="no"
-                  className="flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-accent-text md:text-xs"
+                  className="ui-label flex items-center text-accent-text"
                 >
                   <span
                     aria-hidden
@@ -184,7 +184,7 @@ function SessionsListSection() {
                 </p>
                 <p
                   translate="no"
-                  className="font-display text-sm italic lowercase tracking-[0.06em] text-fg-subtle md:text-base"
+                  className="font-display text-sm text-fg-subtle md:text-base"
                 >
                   {item.summary}
                 </p>
@@ -198,7 +198,7 @@ function SessionsListSection() {
                     <span
                       aria-hidden
                       translate="no"
-                      className="mt-[0.3em] inline-block font-mono text-xs text-fg-muted"
+                      className="ui-meta mt-[0.3em] inline-block text-fg-muted"
                     >
                       &gt;
                     </span>
@@ -229,17 +229,16 @@ function ClosingSection() {
           <Link
             href={primary.href as Route}
             translate="no"
-            className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary"
           >
             {primary.label}
-            <span aria-hidden>→</span>
           </Link>
           <a
             href={secondary.href}
             target="_blank"
             rel="noopener noreferrer"
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
           >
             {secondary.label}
             <span aria-hidden>↗</span>

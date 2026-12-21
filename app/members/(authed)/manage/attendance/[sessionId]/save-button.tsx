@@ -39,11 +39,7 @@ export function SaveButton({
           await setAttendance(data)
         })
       }}
-      className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${DISABLED_CLASS} ${
-        recorded
-          ? 'border-border text-fg-subtle hover:border-fg-primary hover:text-fg-primary'
-          : 'border-fg-primary text-fg-primary hover:bg-fg-primary hover:text-bg-base'
-      } ${className}`}
+      className={`btn btn-sm ${recorded ? 'btn-secondary' : 'btn-primary'} ${DISABLED_CLASS} ${className}`}
     >
       {pending ? '저장 중…' : label}
     </button>

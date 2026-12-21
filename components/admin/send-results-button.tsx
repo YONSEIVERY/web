@@ -76,11 +76,7 @@ function SubmitButton({
     <button
       type="submit"
       disabled={disabled}
-      className={`border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.32em] transition-colors ${
-        disabled
-          ? 'cursor-not-allowed border-border text-fg-muted opacity-60'
-          : 'border-fg-primary text-fg-primary hover:bg-fg-primary hover:text-bg-base'
-      }`}
+      className="btn btn-sm btn-primary"
     >
       {pending
         ? '발송 중…'

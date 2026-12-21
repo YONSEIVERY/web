@@ -20,7 +20,7 @@ export function GroupPhotoUploadForm({ id }: { id: string }) {
         name="group_photo"
         accept="image/png,image/jpeg,image/webp"
         required
-        className="text-xs text-fg-subtle file:mr-3 file:border-0 file:bg-transparent file:font-mono file:text-[10px] file:uppercase file:tracking-[0.28em] file:text-fg-primary"
+        className="file-pick"
       />
       <div className="flex items-center gap-3">
         <Submit />
@@ -42,7 +42,7 @@ function Submit() {
     <button
       type="submit"
       disabled={pending}
-      className="w-fit border border-fg-primary px-4 py-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary hover:bg-fg-primary hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary"
     >
       {pending ? '업로드 중…' : '단체사진 업로드'}
     </button>

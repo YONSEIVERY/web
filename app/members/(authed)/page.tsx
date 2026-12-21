@@ -11,8 +11,8 @@ import {
   type ClubSession,
 } from '@/lib/portal/queries'
 import { SessionList } from '@/components/portal/session-list'
-import { isPastDue } from '@/lib/portal/deadline'
-import { formatKstDateTime } from '@/lib/utils/format-date'
+import { dDayLabel, isPastDue } from '@/lib/portal/deadline'
+import { formatKstDateTime, formatKstDay } from '@/lib/utils/format-date'
 
 export const dynamic = 'force-dynamic'
 
@@ -75,85 +75,75 @@ export default async function MembersHomePage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        VERY · VOL.{cohort}
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
-        {isArchive ? `${cohort}기 아카이브` : `${cohort}기 학회원 페이지`}
-      </h1>
-      <div className="mt-4 flex flex-wrap gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
+          {isArchive ? `${cohort}기 아카이브` : `${cohort}기 학회원 페이지`}
+        </h1>
         {isArchive ? (
           <Link
             href={'/members' as Route}
-            className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+            className="btn btn-sm btn-secondary"
           >
-            ← {currentCohort}기로 돌아가기
+            {currentCohort}기로 돌아가기
           </Link>
         ) : (
           isExec && (
             <Link
               href={`/members?cohort=${currentCohort - 1}` as Route}
-              className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+              className="btn btn-sm btn-secondary"
             >
-              {currentCohort - 1}기 아카이브 보기
+              {currentCohort - 1}기 아카이브
             </Link>
           )
         )}
       </div>
 
-      {notices.length > 0 && (
+      {pending.length > 0 && (
         <section className="mt-10">
-          <SectionLabel>공지사항</SectionLabel>
-          <ul className="mt-4 divide-y divide-border border border-border">
-            {notices.map((n) => (
-              <li key={n.id} className="p-4">
-                <div className="flex items-baseline gap-3">
-                  {n.pinned && (
-                    <span
-                      translate="no"
-                      className="font-mono text-[10px] uppercase tracking-[0.24em] text-fg-primary"
-                    >
-                      PIN
+          <SectionLabel>마감이 남은 제출</SectionLabel>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {pending.map(({ session: s, due }) => (
+              <li key={s.id}>
+                <Link
+                  href={`/members/sessions/${s.id}` as Route}
+                  className="flex h-full flex-col gap-3 rounded-2xl border border-accent-text/30 bg-accent/15 p-5 transition-colors hover:border-accent-text/60 hover:bg-accent/25"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="badge badge-accent">{dDayLabel(due)}</span>
+                    <span className="ui-meta text-fg-subtle">
+                      {formatKstDateTime(due).slice(5)}
                     </span>
-                  )}
-                  <span className="font-display text-sm font-bold text-fg-primary md:text-base">
-                    {n.title}
                   </span>
-                  <span className="ml-auto shrink-0 font-mono text-[10px] text-fg-muted">
-                    {formatKstDateTime(n.created_at).slice(0, 10)}
+                  <span className="font-display text-base font-bold tracking-tight text-fg-primary">
+                    {s.title}
                   </span>
-                </div>
-                {n.content_md && (
-                  <p className="mt-2 whitespace-pre-wrap font-display text-sm leading-relaxed text-fg-subtle">
-                    {n.content_md}
-                  </p>
-                )}
+                </Link>
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      {pending.length > 0 && (
+      {notices.length > 0 && (
         <section className="mt-10">
-          <SectionLabel>마감이 남은 제출</SectionLabel>
-          <ul className="mt-4 divide-y divide-border border border-fg-primary">
-            {pending.map(({ session: s, due }) => (
-              <li key={s.id}>
-                <Link
-                  href={`/members/sessions/${s.id}` as Route}
-                  className="flex flex-col items-start gap-1 p-4 transition-colors hover:bg-border/30 sm:flex-row sm:items-baseline sm:gap-3"
-                >
-                  <span className="font-display text-sm font-bold text-fg-primary md:text-base">
-                    {s.title}
+          <SectionLabel>공지사항</SectionLabel>
+          <ul className="card mt-3 divide-y divide-border overflow-hidden">
+            {notices.map((n) => (
+              <li key={n.id} className="px-5 py-4">
+                <div className="flex items-baseline gap-2.5">
+                  {n.pinned && <span className="badge">고정</span>}
+                  <span className="min-w-0 font-display text-base font-bold tracking-tight text-fg-primary">
+                    {n.title}
                   </span>
-                  <span className="shrink-0 font-mono text-[10px] tracking-[0.16em] text-fg-primary sm:ml-auto">
-                    {formatKstDateTime(due)} 마감
+                  <span className="ui-meta ml-auto shrink-0 text-fg-muted">
+                    {formatKstDay(n.created_at)}
                   </span>
-                </Link>
+                </div>
+                {n.content_md && (
+                  <p className="mt-1.5 max-w-[68ch] whitespace-pre-wrap font-display text-[0.9375rem] leading-relaxed text-fg-subtle">
+                    {n.content_md}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -190,11 +180,8 @@ export default async function MembersHomePage({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p
-      translate="no"
-      className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
-    >
+    <h2 className="font-display text-lg font-bold tracking-tight text-fg-primary">
       {children}
-    </p>
+    </h2>
   )
 }

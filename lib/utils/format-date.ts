@@ -23,3 +23,20 @@ export function formatKstDatetimeLocal(iso: string): string {
   )
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`
 }
+
+const KST_WEEKDAY = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul',
+  weekday: 'short',
+})
+
+/** 목록용 짧은 날짜 `MM.DD (요일)`. 한 기수 안에서는 연도가 군더더기다. */
+export function formatKstDay(iso: string): string {
+  return `${formatKstDateTime(iso).slice(5, 10)} (${KST_WEEKDAY.format(new Date(iso))})`
+}
+
+/** 행사 일시 `YYYY.MM.DD (요일) HH:mm~HH:mm`. 종료가 없으면 시작만 적는다. */
+export function formatKstRange(start: string, end: string | null): string {
+  const [date, time] = formatKstDateTime(start).split(' ')
+  const until = end ? `~${formatKstDateTime(end).slice(11)}` : ''
+  return `${date} (${KST_WEEKDAY.format(new Date(start))}) ${time}${until}`
+}

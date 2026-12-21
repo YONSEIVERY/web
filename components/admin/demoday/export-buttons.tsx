@@ -57,7 +57,7 @@ export function ExportAttendeesButtons({ eventId }: { eventId: string }) {
   }
 
   const btn =
-    'border border-fg-primary px-4 py-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary hover:bg-fg-primary hover:text-bg-base disabled:opacity-50'
+    'btn btn-sm btn-secondary'
 
   return (
     <div className="flex flex-wrap items-center gap-3">

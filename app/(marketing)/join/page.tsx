@@ -31,11 +31,11 @@ export default async function JoinPage() {
       <div className="mx-auto max-w-2xl py-24 md:py-32">
         <p
           translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+          className="eyebrow text-fg-primary"
         >
           MEMBER · SIGNUP
         </p>
-        <h1 className="mt-4 font-display text-4xl text-fg-primary md:text-5xl">
+        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-fg-primary md:text-5xl">
           학회원 등록 신청
         </h1>
         <p className="mt-4 font-display text-base leading-[1.8] text-fg-subtle">
@@ -43,7 +43,7 @@ export default async function JoinPage() {
           신청서입니다.
         </p>
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 border border-border-strong px-5 py-5">
+        <ul className="mt-10 grid grid-cols-1 gap-4 rounded-2xl bg-surface px-5 py-5">
           <Point label="01">
             여기 적는 이메일이 그대로 포털 로그인 계정이 됩니다.{' '}
             <strong className="font-semibold text-fg-primary">
@@ -82,7 +82,7 @@ function Point({
       <span
         translate="no"
         aria-hidden
-        className="mt-1 shrink-0 font-mono text-[10px] tracking-[0.32em] text-fg-muted"
+        className="ui-meta mt-1 shrink-0 text-fg-muted"
       >
         {label}
       </span>

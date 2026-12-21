@@ -17,7 +17,7 @@ export default function NotFound() {
           <div className="col-span-12 md:col-span-8 md:col-start-3">
             <p
               translate="no"
-              className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+              className="eyebrow flex items-center text-fg-muted"
             >
               <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
               404 · Page Not Found
@@ -32,15 +32,14 @@ export default function NotFound() {
               <Link
                 href="/"
                 translate="no"
-                className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+                className="btn btn-secondary"
               >
                 HOME
-                <span aria-hidden>→</span>
               </Link>
               <Link
                 href="/recruit"
                 translate="no"
-                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+                className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
               >
                 RECRUIT
                 <span aria-hidden>→</span>

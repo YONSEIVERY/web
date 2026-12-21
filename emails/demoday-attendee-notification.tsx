@@ -15,6 +15,10 @@ interface Props {
   purposes: string[]
   role: string
   referralSources: string[]
+  oneLiner: string | null
+  attendNetworking: boolean | null
+  photoConsent: boolean
+  inquiry: string | null
 }
 
 export default function DemodayAttendeeNotification(p: Props) {
@@ -54,6 +58,12 @@ export default function DemodayAttendeeNotification(p: Props) {
             {p.referralSources.length > 0 && (
               <Row label="알게된 경로" value={p.referralSources.join(', ')} />
             )}
+            {p.oneLiner && <Row label="한 줄 소개" value={p.oneLiner} />}
+            {p.attendNetworking !== null && (
+              <Row label="네트워킹" value={p.attendNetworking ? '참여' : '불참'} />
+            )}
+            <Row label="촬영 동의" value={p.photoConsent ? '동의' : '미동의'} />
+            {p.inquiry && <Row label="문의" value={p.inquiry} />}
           </Section>
           <Hr style={{ margin: '24px 0', borderColor: '#e7e5e4' }} />
           <Button

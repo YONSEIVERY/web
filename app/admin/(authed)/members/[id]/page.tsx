@@ -24,13 +24,7 @@ export default async function AdminMemberDetailPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        EDIT MEMBER
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         {member.name}
       </h1>
       <p className="mt-2 text-sm text-fg-subtle">
@@ -42,12 +36,10 @@ export default async function AdminMemberDetailPage({
         </Link>
       </p>
 
-      <section className="mt-10 max-w-2xl border border-border p-6">
+      <section className="card mt-10 max-w-2xl p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-        >
-          PHOTO
+          className="font-display text-lg font-bold tracking-tight text-fg-primary">
+          사진
         </h2>
         {member.photo_url ? (
           <div className="mt-4">
@@ -56,7 +48,7 @@ export default async function AdminMemberDetailPage({
               alt={member.name}
               width={200}
               height={280}
-              className="h-64 w-auto border border-border object-cover"
+              className="h-64 w-auto object-cover rounded-xl"
             />
             <DeletePhotoForm id={member.id} />
           </div>
@@ -71,12 +63,10 @@ export default async function AdminMemberDetailPage({
         <PhotoUploadForm id={member.id} />
       </section>
 
-      <section className="mt-10 max-w-2xl border border-border p-6">
+      <section className="card mt-10 max-w-2xl p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-        >
-          DETAILS
+          className="font-display text-lg font-bold tracking-tight text-fg-primary">
+          기본 정보
         </h2>
         <MemberForm
           initial={{
@@ -101,12 +91,10 @@ export default async function AdminMemberDetailPage({
         />
       </section>
 
-      <section className="mt-10 max-w-2xl border border-red-400 p-6">
+      <section className="mt-10 max-w-2xl rounded-2xl border border-red-400/30 bg-red-500/5 p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-red-400"
-        >
-          DANGER · DELETE
+          className="font-display text-lg font-bold tracking-tight text-red-400">
+          삭제
         </h2>
         <p className="mt-2 text-xs text-fg-muted">
           이 회원을 명단에서 완전히 삭제합니다. 프로필 사진도 함께 정리됩니다.

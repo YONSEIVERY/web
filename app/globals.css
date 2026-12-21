@@ -15,6 +15,10 @@
      라벨·아이브로우가 야외 밝기 폰에서 읽히지 않던 문제의 수정이다. */
   --color-accent-text: #7b87ec;
   --color-accent-2: #9098b0;
+  /* 면 두 단계. 예전에는 면 없이 1px 선 상자만 겹쳐 화면이 표처럼 보였다.
+     카드는 surface, 그 위에 다시 올리는 칩과 보조 버튼은 surface-2. */
+  --color-surface: #1e1e21;
+  --color-surface-2: #2a2a2f;
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.18);
 
@@ -34,8 +38,8 @@
  *   0-9   content
  *   10-40 sticky / overlays-within-content
  *   50    Nav
- *   60    NoiseLayer (above nav for global film-grain)
- *   70+   Modals, drawers, toasts (must beat NoiseLayer)
+ *   60    film grain (body::after)
+ *   70+   Modals, drawers, toasts (must beat the grain)
  */
 
 @layer base {
@@ -68,14 +72,18 @@
    * visual system. SVG fractalNoise is inline so no asset request, and the
    * blend mode lets the same texture sit over any background (black hero,
    * future photographic sections) without recoloring.
+   * 로그인 뒤 화면(.app-shell)은 글과 표를 읽는 자리라 그레인을 끈다.
    */
+  body:has(.app-shell)::after {
+    display: none;
+  }
   body::after {
     content: '';
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 60;
-    opacity: 0.08;
+    opacity: 0.06;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
     background-size: 200px 200px;
@@ -105,12 +113,206 @@
 }
 
 /*
+ * 공용 부품. 화면 곳곳에 같은 클래스 묶음이 300번 넘게 복사돼 있던 것을
+ * 여기로 모았다. 모서리는 세 가지만 쓴다: 버튼과 칩은 알약, 입력칸은 12px,
+ * 카드는 16px.
+ *
+ * 글자 규칙: 한글이 들어갈 수 있는 자리는 ui-label, 영문 전용 장식 라벨만
+ * eyebrow. 한글을 고정폭 글꼴에 넓은 자간으로 쓰면 낱글자가 흩어져 읽히지
+ * 않는다.
+ */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@utility ui-label {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+@utility ui-meta {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+@utility badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-fg-subtle);
+  background: var(--color-surface-2);
+}
+@utility badge-accent {
+  color: #c9ceff;
+  background: color-mix(in srgb, var(--color-accent) 42%, transparent);
+}
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-radius: 9999px;
+  padding: 0.625rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--ease-emphasized);
+  &:active {
+    transform: scale(0.98);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+@utility btn-sm {
+  min-height: 2.25rem;
+  padding: 0.375rem 1rem;
+  font-size: 0.8125rem;
+}
+@utility btn-primary {
+  color: #fff;
+  background: var(--color-accent);
+  &:hover:not(:disabled) {
+    background: #4350dc;
+  }
+}
+@utility btn-secondary {
+  color: var(--color-fg-primary);
+  background: var(--color-surface-2);
+  &:hover:not(:disabled) {
+    background: #37373d;
+  }
+}
+@utility field {
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-display);
+  /* 16px 미만이면 iOS가 입력할 때 화면을 확대한다. */
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-fg-primary);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+  &::placeholder {
+    color: var(--color-fg-muted);
+  }
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent-text);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-text) 28%, transparent);
+  }
+  &[aria-invalid='true'] {
+    border-color: #f87171;
+  }
+  & option {
+    background: var(--color-surface);
+  }
+}
+@utility field-sm {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  @media (width < 48rem) {
+    font-size: 1rem;
+  }
+}
+@utility file-pick {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: var(--color-fg-subtle);
+  &::file-selector-button {
+    margin-right: 0.75rem;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--color-surface-2);
+    padding: 0.4375rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-fg-primary);
+    cursor: pointer;
+  }
+}
+/* 체크 표시와 라디오. 운영체제 기본 회색 단추 대신 같은 모양으로 그린다. */
+@utility tick {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+  &[type='radio'] {
+    border-radius: 9999px;
+  }
+  &::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    transform: scale(0);
+    transition: transform 140ms var(--ease-emphasized);
+    background: #fff;
+    clip-path: polygon(14% 47%, 4% 58%, 39% 92%, 97% 21%, 86% 11%, 38% 70%);
+  }
+  &[type='radio']::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    clip-path: none;
+  }
+  &:checked {
+    border-color: #5c69ea;
+    background: #4350dc;
+  }
+  &:checked::before {
+    transform: scale(1);
+  }
+}
+
+/*
  * Site Nav - backdrop fade.
  *
- * Hero is full-bleed black, so the nav can sit transparent without a frame
- * over the wordmark. As the user leaves hero the backdrop fades in to a
- * blurred translucent black so the mono caps remain legible over the
- * manifesto and subsequent (eventually photographic) sections.
+ * At rest the nav sits transparent without a frame over the hero. As soon as
+ * the page moves the backdrop fades in, so content sliding under the nav
+ * (form fields, photos) never collides with the mark and the links.
  *
  * The hairline rule is a separate scroll-keyed pseudo-element so it only
  * appears once the backdrop is doing work.
@@ -133,7 +335,7 @@
   .site-nav-bg {
     animation: site-nav-bg-in linear forwards;
     animation-timeline: scroll(root);
-    animation-range: 60vh 95vh;
+    animation-range: 0 8rem;
   }
 }
 /* Fallback browsers without scroll-driven animations: keep a permanent

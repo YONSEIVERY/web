@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <section className="px-6 pb-16 pt-24 md:px-10 md:pb-20 md:pt-32">
         <p
           translate="no"
-          className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+          className="eyebrow flex items-center text-fg-muted"
         >
           <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
           Privacy
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         </p>
         <p
           translate="no"
-          className="mt-6 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+          className="ui-meta mt-6 text-fg-muted"
         >
           시행일 · {PRIVACY.effectiveDate}
         </p>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
         <h2 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
           {PRIVACY.collection.title}
         </h2>
-        <div className="mt-8 grid max-w-3xl grid-cols-1 gap-px border border-border bg-border">
+        <div className="mt-8 grid max-w-3xl grid-cols-1 gap-px border border-border bg-border overflow-hidden rounded-2xl">
           {PRIVACY.collection.channels.map((ch) => (
             <div key={ch.name} className="bg-bg-base p-6 md:p-8">
               <h3 className="font-display text-lg font-bold tracking-tight text-fg-primary md:text-xl">
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
         <p className="mt-6 max-w-[58ch] font-display text-base leading-[1.8] text-fg-subtle">
           {PRIVACY.outsourcing.body}
         </p>
-        <ul className="mt-8 max-w-3xl border border-border">
+        <ul className="card mt-8 max-w-3xl">
           {PRIVACY.outsourcing.vendors.map((v) => (
             <li
               key={v.name}
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
             >
               <span
                 translate="no"
-                className="w-28 shrink-0 font-mono text-xs uppercase tracking-[0.28em] text-fg-primary"
+                className="ui-label w-28 shrink-0 text-fg-primary"
               >
                 {v.name}
               </span>
@@ -123,14 +123,14 @@ export default function PrivacyPage() {
         <p className="mt-6 max-w-[58ch] font-display text-base leading-[1.8] text-fg-subtle">
           {PRIVACY.officer.body}
         </p>
-        <div className="mt-6 max-w-2xl border border-border p-6 md:p-8">
+        <div className="card mt-6 max-w-2xl p-6 md:p-8">
           <p className="font-display text-sm font-bold text-fg-primary md:text-base">
             {PRIVACY.officer.role}
           </p>
           <a
             href={`mailto:${PRIVACY.officer.email}`}
             translate="no"
-            className="mt-2 inline-block break-all font-mono text-xs uppercase tracking-[0.28em] text-fg-subtle transition-colors hover:text-fg-primary md:text-sm"
+            className="ui-label mt-2 inline-block break-all text-fg-subtle transition-colors hover:text-fg-primary"
           >
             {PRIVACY.officer.email}
           </a>
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
 function ChannelRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="grid grid-cols-1 gap-1 md:grid-cols-[7rem_1fr] md:gap-4">
-      <dt className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs md:pt-1">
+      <dt className="ui-meta text-fg-muted md:pt-1">
         {label}
       </dt>
       <dd className="font-display text-sm leading-[1.8] text-fg-subtle md:text-base">

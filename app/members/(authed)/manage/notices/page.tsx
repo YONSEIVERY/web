@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 
 // 모바일에서 16px 미만이면 iOS가 포커스 시 화면을 확대한다. 데스크톱 밀도는 md 분기로 유지.
 const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
+  'field w-full'
 
 export default async function ManageNoticesPage() {
   await requireExec()
@@ -19,19 +19,13 @@ export default async function ManageNoticesPage() {
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MANAGE · NOTICES
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         Vol.{siteConfig.cohort} 공지 관리
       </h1>
 
       <form
         action={createNotice}
-        className="mt-8 grid max-w-2xl grid-cols-1 gap-4 border border-border p-6"
+        className="card mt-8 grid max-w-2xl grid-cols-1 gap-4 p-6"
       >
         <input type="hidden" name="cohort" value={siteConfig.cohort} />
         <input
@@ -53,35 +47,30 @@ export default async function ManageNoticesPage() {
             <input
               type="checkbox"
               name="pinned"
-              className="h-4 w-4 border-border accent-fg-primary"
+              className="tick"
             />
             상단 고정
           </label>
           <PortalSubmitButton
             label="공지 올리기"
             pendingLabel="올리는 중…"
-            className="border border-fg-primary px-5 py-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+            className="btn btn-sm btn-primary"
           />
         </div>
       </form>
 
-      <ul className="mt-10 divide-y divide-border border border-border">
+      <ul className="card overflow-hidden mt-10 divide-y divide-border">
         {notices.map((n) => (
           <li key={n.id} className="flex items-start gap-4 p-4">
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-3">
                 {n.pinned && (
-                  <span
-                    translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.24em] text-fg-primary"
-                  >
-                    PIN
-                  </span>
+                  <span className="badge">고정</span>
                 )}
                 <span className="font-display text-sm font-bold text-fg-primary">
                   {n.title}
                 </span>
-                <span className="ml-auto shrink-0 font-mono text-[10px] text-fg-muted">
+                <span className="ui-meta ml-auto shrink-0 text-fg-muted">
                   {formatKstDateTime(n.created_at).slice(0, 10)}
                 </span>
               </div>

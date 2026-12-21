@@ -65,6 +65,10 @@ export async function sendDemodayAttendeeNotification(args: {
   purposes: string[]
   role: string
   referralSources: string[]
+  oneLiner: string | null
+  attendNetworking: boolean | null
+  photoConsent: boolean
+  inquiry: string | null
 }) {
   try {
     await resend.emails.send({

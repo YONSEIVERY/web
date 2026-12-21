@@ -1,9 +1,11 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Route } from 'next'
+import veryMark from '@/public/brand/very-mark.png'
 import type { AdminTier } from '@/lib/admin/is-admin'
 
 type NavItem = { href: Route; label: string }
@@ -37,7 +39,7 @@ export function AdminNav({ tier }: { tier: AdminTier | null }) {
   return (
     <>
       {/* Desktop: fixed left sidebar (unchanged layout) */}
-      <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col gap-1 border-r border-border p-6 md:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col gap-0.5 overflow-y-auto border-r border-border bg-white/[0.02] px-4 py-6 md:flex">
         <Brand className="mb-1" />
         <TierBadge tier={tier} className="mb-6" />
         {NAV_ITEMS.map((item) => (
@@ -46,14 +48,14 @@ export function AdminNav({ tier }: { tier: AdminTier | null }) {
       </aside>
 
       {/* Mobile: top bar with hamburger */}
-      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg-base px-4 md:hidden">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg-base/90 px-4 backdrop-blur-md md:hidden">
         <Brand />
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="메뉴 열기"
           aria-expanded={open}
-          className="-mr-2 flex h-10 w-10 items-center justify-center text-fg-primary"
+          className="-mr-2 flex h-11 w-11 items-center justify-center text-fg-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -69,7 +71,7 @@ export function AdminNav({ tier }: { tier: AdminTier | null }) {
             className="fixed inset-0 z-40 bg-black/60"
             aria-hidden="true"
           />
-          <nav className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col gap-1 border-r border-border bg-bg-base p-6">
+          <nav className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col gap-0.5 overflow-y-auto border-r border-border bg-surface px-4 py-5">
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <Brand />
@@ -79,7 +81,7 @@ export function AdminNav({ tier }: { tier: AdminTier | null }) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="메뉴 닫기"
-                className="-mr-2 flex h-10 w-10 items-center justify-center text-fg-primary"
+                className="-mr-2 flex h-11 w-11 items-center justify-center text-fg-primary"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -111,7 +113,7 @@ function TierBadge({
   if (!tier) return null
   return (
     <p
-      className={`font-mono text-[10px] uppercase tracking-[0.28em] ${
+      className={`ui-meta px-3 ${
         tier === 'lead' ? 'text-fg-subtle' : 'text-fg-muted'
       } ${className}`}
     >
@@ -122,11 +124,9 @@ function TierBadge({
 
 function Brand({ className = '' }: { className?: string }) {
   return (
-    <p
-      translate="no"
-      className={`font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary ${className}`}
-    >
-      VERY · ADMIN
+    <p className={`flex items-center gap-2.5 px-3 ${className}`}>
+      <Image src={veryMark} alt="VERY" className="h-4 w-auto" />
+      <span className="ui-meta text-fg-muted">어드민</span>
     </p>
   )
 }
@@ -145,10 +145,10 @@ function NavLink({
       href={item.href}
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
-      className={`flex min-h-11 items-center border-l-2 pl-3 pr-2 font-mono text-xs uppercase tracking-[0.28em] transition-colors ${
+      className={`flex min-h-11 items-center rounded-xl px-3 font-display text-[0.9375rem] transition-colors md:min-h-10 ${
         active
-          ? 'border-fg-primary bg-fg-primary/[0.04] text-fg-primary'
-          : 'border-transparent text-fg-subtle hover:text-fg-primary'
+          ? 'bg-surface-2 font-semibold text-fg-primary'
+          : 'text-fg-subtle hover:bg-white/5 hover:text-fg-primary'
       }`}
     >
       {item.label}

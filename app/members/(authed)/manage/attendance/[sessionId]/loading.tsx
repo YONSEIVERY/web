@@ -8,19 +8,19 @@ export default function ManageAttendanceLoading() {
     <div role="status" className="motion-safe:animate-pulse">
       <span className="sr-only">불러오는 중</span>
       <div aria-hidden>
-        <div className="h-3 w-44 border border-border bg-border/30" />
-        <div className="mt-2 h-9 w-2/3 border border-border bg-border/30 md:h-10" />
-        <div className="mt-3 h-3 w-40 bg-border/30" />
+        <div className="h-3 w-44 rounded-lg bg-surface-2/60" />
+        <div className="mt-2 h-9 w-2/3 md:h-10 rounded-lg bg-surface-2/60" />
+        <div className="mt-3 h-3 w-40 rounded-md bg-surface-2/60" />
 
         <ul className="mt-8 flex flex-col gap-3">
           {ROSTER_ROWS.map((row) => (
             <li
               key={row}
-              className="flex flex-col gap-3 border border-border p-4"
+              className="card flex flex-col gap-3 p-4"
             >
-              <div className="h-4 w-24 bg-border/30" />
+              <div className="h-4 w-24 rounded-md bg-surface-2/60" />
               <div className="flex gap-2">
-                <div className="h-9 w-28 bg-border/30" />
+                <div className="h-9 w-28 rounded-md bg-surface-2/60" />
                 <div className="h-9 flex-1 bg-border/30" />
               </div>
             </li>

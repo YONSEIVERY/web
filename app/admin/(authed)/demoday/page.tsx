@@ -13,25 +13,17 @@ export default async function AdminDemodayPage() {
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        DEMODAY
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">회차 관리</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">회차 관리</h1>
       <p className="mt-3 max-w-2xl text-sm text-fg-subtle">
         매학기 데모데이의 신청 폼·포스터·일정을 한 곳에서 관리합니다.
         한 시점에 하나의 회차만 <em>현재</em> 상태로 둘 수 있고, 신청은 그
         회차에 대해서만 받습니다.
       </p>
 
-      <section className="mt-10 max-w-2xl border border-border p-6">
+      <section className="card mt-10 max-w-2xl p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-        >
-          NEW VOLUME
+          className="font-display text-lg font-bold tracking-tight text-fg-primary">
+          새 회차
         </h2>
         <CreateDemodayForm />
       </section>
@@ -59,7 +51,7 @@ export default async function AdminDemodayPage() {
               <Td>{e.semester}</Td>
               <Td>
                 {e.is_current ? (
-                  <span className="text-accent">CURRENT</span>
+                  <span className="badge badge-accent">현재 회차</span>
                 ) : (
                   <span className="text-fg-muted">-</span>
                 )}
@@ -107,7 +99,7 @@ export default async function AdminDemodayPage() {
 
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted py-3 pr-4">
+    <th className="ui-meta text-fg-muted py-3 pr-4">
       {children}
     </th>
   )

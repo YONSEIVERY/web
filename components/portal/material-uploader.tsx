@@ -75,10 +75,10 @@ export function MaterialUploader({ sessionId }: { sessionId: string }) {
   }
 
   return (
-    <div className="border border-border p-5">
+    <div className="card p-5">
       <p
         translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
+        className="ui-label text-fg-primary"
       >
         자료 올리기
       </p>
@@ -88,7 +88,7 @@ export function MaterialUploader({ sessionId }: { sessionId: string }) {
         onChange={(e) => setLabel(e.target.value)}
         maxLength={120}
         placeholder="자료 이름 (선택). 비우면 파일명이 그대로 보입니다."
-        className="mt-4 w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm"
+        className="field mt-4 w-full"
       />
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <input
@@ -96,13 +96,13 @@ export function MaterialUploader({ sessionId }: { sessionId: string }) {
           type="file"
           accept={FILE_ACCEPT}
           onChange={(e) => pick(e.target.files)}
-          className="block flex-1 font-display text-xs text-fg-subtle file:mr-3 file:border file:border-border file:bg-transparent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.24em] file:text-fg-primary"
+          className="file-pick block flex-1"
         />
         <button
           type="button"
           onClick={submit}
           disabled={pending || !file}
-          className="border border-fg-primary px-5 py-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn btn-sm btn-secondary"
         >
           {pending ? '올리는 중…' : '올리기'}
         </button>

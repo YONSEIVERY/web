@@ -56,7 +56,7 @@ export function Markdown({ content }: { content: string }) {
           ),
           code: (props) => (
             <code
-              className="border border-border bg-bg-base px-1.5 py-0.5 font-mono text-[0.85em]"
+              className="rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em]"
               {...props}
             />
           ),
@@ -64,7 +64,7 @@ export function Markdown({ content }: { content: string }) {
           // 칩 스타일(테두리·패딩)을 되돌리고 가로 스크롤은 pre가 받는다.
           pre: (props) => (
             <pre
-              className="my-4 overflow-x-auto border border-border p-4 font-mono text-xs [&>code]:border-0 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]"
+              className="card my-4 overflow-x-auto p-4 font-mono text-xs [&>code]:border-0 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em]"
               {...props}
             />
           ),
@@ -75,13 +75,13 @@ export function Markdown({ content }: { content: string }) {
           ),
           th: (props) => (
             <th
-              className="border border-border bg-bg-base px-3 py-2 text-left font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted"
+              className="card ui-meta px-3 py-2 text-left text-fg-muted"
               {...props}
             />
           ),
           td: (props) => (
             <td
-              className="border border-border px-3 py-2 align-top"
+              className="card px-3 py-2 align-top"
               {...props}
             />
           ),

@@ -26,20 +26,14 @@ export default async function MockInvestResultPage({
 
   return (
     <div className="max-w-3xl">
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MANAGE · MOCK INVESTMENT
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">{round.title} 결과</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">{round.title} 결과</h1>
       <p className="mt-2 font-display text-sm text-fg-subtle">
         {round.is_open ? '진행 중' : '마감'} · 제출 {ballots.length}명
       </p>
       <div className="mt-4 flex flex-wrap gap-5">
         <a
           href={`/members/manage/invest/${round.id}/csv`}
-          className="border border-fg-primary px-4 py-2 font-display text-xs text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+          className="btn btn-sm btn-secondary"
         >
           CSV 내려받기
         </a>
@@ -53,9 +47,9 @@ export default async function MockInvestResultPage({
 
       <ol className="mt-10 space-y-6">
         {rows.map((r, i) => (
-          <li key={r.team} className="border border-border p-6">
+          <li key={r.team} className="card p-6">
             <div className="flex flex-wrap items-baseline gap-4">
-              <span className="font-mono text-sm tabular-nums text-fg-muted">{i + 1}위</span>
+              <span className="ui-meta tabular-nums text-fg-muted">{i + 1}위</span>
               <h2 className="font-display text-xl font-bold text-fg-primary">{r.team}</h2>
               <span className="ml-auto font-display text-lg tabular-nums text-fg-primary">
                 {formatWon(r.chips)}

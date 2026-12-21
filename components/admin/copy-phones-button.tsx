@@ -32,13 +32,7 @@ export function CopyPhonesButton({
       type="button"
       onClick={onCopy}
       disabled={disabled}
-      className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
-        disabled
-          ? 'cursor-not-allowed border-border text-fg-muted opacity-60'
-          : copied
-            ? 'border-green-600 text-green-600'
-            : 'border-border text-fg-subtle hover:border-fg-primary hover:text-fg-primary'
-      }`}
+      className={`btn btn-sm btn-secondary ${copied ? 'text-green-400' : ''}`}
     >
       {copied ? '복사됨' : `${label} 번호 (${phones.length})`}
     </button>

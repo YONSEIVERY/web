@@ -151,23 +151,19 @@ export default async function AdminRecruitPage({
   return (
     <div>
       <Header />
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         Vol.{round.cohort} 지원자 · 총 {applications.length}명
       </h1>
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <span
           translate="no"
-          className={`inline-flex items-center border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.32em] ${
-            round.apply_open
-              ? 'border-green-600 text-green-600'
-              : 'border-border text-fg-muted'
-          }`}
+          className={`badge ${round.apply_open ? 'text-green-400' : ''}`}
         >
-          {round.apply_open ? 'OPEN' : 'CLOSED'}
+          {round.apply_open ? '접수 중' : '마감'}
         </span>
         {round.apply_deadline && (
-          <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-fg-muted">
+          <span className="ui-meta text-fg-muted">
             마감 {formatKstDateTime(round.apply_deadline)}
           </span>
         )}
@@ -182,14 +178,14 @@ export default async function AdminRecruitPage({
               />
               <button
                 type="submit"
-                className="border border-fg-primary px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+                className="btn btn-sm btn-secondary"
               >
                 {round.apply_open ? '접수 닫기' : '접수 열기'}
               </button>
             </form>
             <a
               href={`/admin/recruit/export.xlsx?round=${round.id}`}
-              className="border border-border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-subtle transition-colors hover:border-fg-primary hover:text-fg-primary"
+              className="btn btn-sm btn-secondary"
             >
               엑셀 다운로드
             </a>
@@ -198,7 +194,7 @@ export default async function AdminRecruitPage({
       </div>
 
       {!isLead && (
-        <p className="mt-5 max-w-[70ch] border border-border px-5 py-4 text-xs leading-relaxed text-fg-subtle">
+        <p className="card mt-5 max-w-[70ch] px-5 py-4 text-xs leading-relaxed text-fg-subtle">
           임원진 등급입니다. 지원자 열람과 첨부 확인은 가능하지만 합불 변경,
           결과 통보, 명단 반출, 삭제는 학회장단만 할 수 있습니다.
         </p>
@@ -212,11 +208,11 @@ export default async function AdminRecruitPage({
       {isLead && (
       <form
         action={setRecruitDeadline}
-        className="mt-4 flex flex-wrap items-end gap-3 border border-border p-4"
+        className="card mt-4 flex flex-wrap items-end gap-3 p-4"
       >
         <input type="hidden" name="round_id" value={round.id} />
         <label className="flex flex-col gap-1.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+          <span className="ui-meta text-fg-muted">
             마감 시각 (KST)
           </span>
           <input
@@ -228,14 +224,14 @@ export default async function AdminRecruitPage({
                 ? formatKstDatetimeLocal(round.apply_deadline)
                 : ''
             }
-            className="border border-border bg-bg-base px-3 py-1.5 font-mono text-base text-fg-primary focus:border-fg-primary focus:outline-none md:text-xs"
+            className="field field-sm font-mono"
           />
         </label>
         <button
           type="submit"
           name="intent"
           value="set"
-          className="border border-fg-primary px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+          className="btn btn-sm btn-secondary"
         >
           마감 저장
         </button>
@@ -244,7 +240,7 @@ export default async function AdminRecruitPage({
           name="intent"
           value="clear"
           formNoValidate
-          className="border border-border px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-subtle transition-colors hover:border-fg-primary hover:text-fg-primary"
+          className="btn btn-sm btn-secondary"
         >
           마감 비우기 (시즌 종료 화면)
         </button>
@@ -260,7 +256,7 @@ export default async function AdminRecruitPage({
       {applications.length > 0 && (
         <nav
           aria-label="상태 필터"
-          className="mt-5 flex flex-wrap gap-px border border-border bg-border"
+          className="mt-5 flex flex-wrap gap-px border border-border bg-border overflow-hidden rounded-2xl"
         >
           <FilterChip
             label="전체"
@@ -282,8 +278,8 @@ export default async function AdminRecruitPage({
       {/* 문자 발송 명단. 상태별 전화번호를 하이픈 없이 쉼표로 복사한다.
           전화번호 일괄 복사도 PII 반출이라 엑셀과 같은 등급으로 묶는다. */}
       {isLead && applications.length > 0 && (
-        <div className="mt-8 border border-border p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary">
+        <div className="card mt-8 p-5">
+          <p className="ui-label text-fg-primary">
             문자 발송 명단
           </p>
           <p className="mt-2 max-w-[64ch] text-xs leading-relaxed text-fg-subtle">
@@ -311,8 +307,8 @@ export default async function AdminRecruitPage({
 
       {/* 결과 통보. 심사 상태를 저장한 뒤 단계별로 일괄 발송한다. */}
       {isLead && applications.length > 0 && (
-        <div className="mt-8 border border-border p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary">
+        <div className="card mt-8 p-5">
+          <p className="ui-label text-fg-primary">
             결과 통보
           </p>
           <p className="mt-2 max-w-[64ch] text-xs leading-relaxed text-fg-subtle">
@@ -338,7 +334,7 @@ export default async function AdminRecruitPage({
       )}
 
       {registrations === null && (
-        <p className="mt-8 border border-border px-5 py-4 text-xs leading-relaxed text-red-400">
+        <p className="card mt-8 px-5 py-4 text-xs leading-relaxed text-red-400">
           등록 회신을 읽지 못했습니다. applications.registration 컬럼
           마이그레이션이 적용됐는지 확인해주세요. 적용 전까지 등록 회신은
           표시되지 않습니다.
@@ -395,7 +391,7 @@ function Header() {
   return (
     <p
       translate="no"
-      className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
+      className="ui-label text-fg-primary"
     >
       RECRUIT · APPLICATIONS
     </p>
@@ -427,7 +423,7 @@ function FilterChip({
       }`}
     >
       <span
-        className={`font-mono text-[10px] uppercase tracking-[0.2em] ${tone}`}
+        className={`ui-meta ${tone}`}
       >
         {label}
       </span>
@@ -494,11 +490,11 @@ function ApplicationRow({
     <tr className="border-b border-border align-top transition-colors hover:bg-fg-primary/[0.03]">
       <Td sticky>
         <p className="font-display font-bold text-fg-primary">{app.name}</p>
-        <p className="mt-1 font-mono text-xs text-fg-muted">{app.email}</p>
-        <p className="mt-0.5 whitespace-nowrap font-mono text-xs text-fg-muted">
+        <p className="ui-meta mt-1 text-fg-muted">{app.email}</p>
+        <p className="ui-meta mt-0.5 whitespace-nowrap text-fg-muted">
           {app.phone}
         </p>
-        <p className="mt-1.5 whitespace-nowrap font-mono text-[10px] text-fg-muted opacity-70">
+        <p className="ui-meta mt-1.5 whitespace-nowrap text-fg-muted opacity-70">
           {formatKstDateTime(app.created_at)} 접수
         </p>
       </Td>
@@ -547,7 +543,7 @@ function ApplicationRow({
               name="status"
               defaultValue={app.status}
               aria-label={`${app.name} 심사 상태`}
-              className="min-h-9 border border-border bg-bg-base px-2 py-2 text-xs text-fg-primary focus:border-fg-primary focus:outline-none"
+              className="field min-h-9"
             >
               {APPLICATION_STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -557,7 +553,7 @@ function ApplicationRow({
             </select>
             <button
               type="submit"
-              className="min-h-9 border border-border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-fg-subtle transition-colors hover:border-fg-primary hover:text-fg-primary"
+              className="btn btn-sm btn-secondary"
             >
               저장
             </button>
@@ -569,7 +565,7 @@ function ApplicationRow({
         )}
         {((app.status.startsWith('docs') && app.docs_result_sent_at) ||
           (app.status.startsWith('final') && app.final_result_sent_at)) && (
-          <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-fg-muted">
+          <p className="ui-meta mt-1.5 text-fg-muted">
             통보됨
           </p>
         )}
@@ -616,7 +612,7 @@ function RegistrationCell({
 }) {
   if (registration === null)
     return (
-      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted">
+      <span className="ui-meta text-fg-muted">
         미적용
       </span>
     )
@@ -655,7 +651,7 @@ function Th({
 }) {
   return (
     <th
-      className={`font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted py-3 pr-4 ${
+      className={`ui-meta text-fg-muted py-3 pr-4 ${
         sticky ? STICKY_CELL : ''
       }`}
     >

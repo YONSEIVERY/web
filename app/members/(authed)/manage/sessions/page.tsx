@@ -26,33 +26,27 @@ export default async function ManageSessionsPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MANAGE · SESSIONS
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         Vol.{cohort} 세션 관리 · {sessions.length}개
       </h1>
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <Link
           href={'/members/manage/sessions/new' as Route}
-          className="border border-fg-primary px-4 py-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+          className="btn btn-sm btn-secondary"
         >
           새 세션
         </Link>
         <Link
           href={`/members/manage/sessions?cohort=${cohort - 1}` as Route}
-          className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+          className="ui-label text-fg-subtle underline hover:text-fg-primary"
         >
           {cohort - 1}기 보기
         </Link>
         {cohort !== siteConfig.cohort && (
           <Link
             href={'/members/manage/sessions' as Route}
-            className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+            className="ui-label text-fg-subtle underline hover:text-fg-primary"
           >
             현재 기수로
           </Link>
@@ -79,7 +73,7 @@ export default async function ManageSessionsPage({
                 <Fragment key={kind}>
                   <tr className="border-b border-border bg-fg-primary/[0.04]">
                     <td colSpan={4} className="py-2.5 pr-4">
-                      <span className="font-mono text-[10px] tracking-[0.24em] text-fg-primary">
+                      <span className="ui-label text-fg-primary">
                         {SESSION_KIND_LABELS[kind]} · {group.length}
                       </span>
                     </td>
@@ -97,11 +91,7 @@ export default async function ManageSessionsPage({
                       </Td>
                       <Td>
                         <span
-                          className={`inline-flex items-center gap-1.5 whitespace-nowrap border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] ${
-                            s.is_published
-                              ? 'border-fg-primary text-fg-primary'
-                              : 'border-border text-fg-muted'
-                          }`}
+                          className={`badge ${s.is_published ? 'badge-accent' : ''}`}
                         >
                           {s.is_published ? '공개' : '초안'}
                         </span>
@@ -109,7 +99,7 @@ export default async function ManageSessionsPage({
                       <Td>
                         <Link
                           href={`/members/manage/sessions/${s.id}` as Route}
-                          className="inline-block border border-border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-fg-subtle transition-colors hover:border-fg-primary hover:text-fg-primary"
+                          className="btn btn-sm btn-secondary"
                         >
                           편집
                         </Link>
@@ -139,7 +129,7 @@ export default async function ManageSessionsPage({
 /** 열 제목이 한글이라 uppercase는 무효고 0.32em 자간은 글자를 흩어놓는다. */
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="font-mono text-[10px] text-fg-muted py-3 pr-4">{children}</th>
+    <th className="ui-meta text-fg-muted py-3 pr-4">{children}</th>
   )
 }
 function Td({

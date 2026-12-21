@@ -11,13 +11,7 @@ export default async function AdminPartnersPage() {
   const rows = await getApprovedPartners()
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        PARTNERS
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">승인된 파트너</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">승인된 파트너</h1>
       <p className="mt-2 text-sm text-fg-subtle">
         <Link href={'/admin/partners/new' as Route} className="underline">
           + 파트너 추가
@@ -59,7 +53,7 @@ export default async function AdminPartnersPage() {
                 <Td>
                   <Link
                     href={`/admin/partners/${r.id}` as Route}
-                    className="font-mono text-[10px] uppercase tracking-[0.28em] underline"
+                    className="ui-label underline"
                   >
                     편집
                   </Link>
@@ -89,7 +83,7 @@ export default async function AdminPartnersPage() {
 
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="py-3 pr-4 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+    <th className="ui-meta py-3 pr-4 text-fg-muted">
       {children}
     </th>
   )

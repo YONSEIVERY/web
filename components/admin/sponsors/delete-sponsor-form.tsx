@@ -35,7 +35,7 @@ function Submit() {
     <button
       type="submit"
       disabled={pending}
-      className="border border-red-500 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.28em] text-red-500 hover:bg-red-500 hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary text-red-400"
     >
       {pending ? '삭제 중…' : '이 후원자 삭제'}
     </button>

@@ -10,9 +10,9 @@ import { formatKstDatetimeLocal } from '@/lib/utils/format-date'
 
 // 모바일에서 16px 미만이면 iOS가 포커스 시 화면을 확대한다. 데스크톱 밀도는 md 분기로 유지.
 const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
+  'field w-full'
 const LABEL_CLASS =
-  'flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary'
+  'ui-label flex items-center gap-1 text-fg-primary'
 
 /**
  * 세션 생성/편집 공용 폼 (RSC). action은 server action을 그대로 받는다.
@@ -157,22 +157,24 @@ export function SessionForm({
           type="checkbox"
           name="is_published"
           defaultChecked={session?.is_published ?? false}
-          className="h-4 w-4 border-border accent-fg-primary"
+          className="tick"
         />
         <span className="font-display text-sm text-fg-subtle">
           공개 (체크 해제 시 임원진에게만 보이는 초안)
         </span>
       </label>
 
-      <fieldset className="grid grid-cols-1 gap-4 border border-border p-5">
-        <legend className={`${LABEL_CLASS} px-2`}>학회원 기록 · 과제</legend>
+      <fieldset className="card grid grid-cols-1 gap-4 p-5">
+        <legend className="float-left w-full font-display text-lg font-bold tracking-tight text-fg-primary">
+          학회원 기록 · 과제
+        </legend>
 
         <label className="flex items-center gap-3">
           <input
             type="checkbox"
             name="allow_posts"
             defaultChecked={session?.allow_posts ?? false}
-            className="h-4 w-4 border-border accent-fg-primary"
+            className="tick"
           />
           <span className="font-display text-sm text-fg-subtle">
             기록 허용 (글로 내는 과제는 여기로 받습니다)
@@ -181,7 +183,7 @@ export function SessionForm({
 
         {/* 비정규 세션 세 종류의 설정을 한 줄로 적어 둔다. 매번 어떻게
             맞추는지 되묻지 않게 하는 것이 이 안내의 목적이다. */}
-        <p className="border border-border px-4 py-3 font-display text-xs leading-relaxed text-fg-muted">
+        <p className="card px-4 py-3 font-display text-xs leading-relaxed text-fg-muted">
           인사이트: 글만 작성 · 개인만 · 1건<br />
           스터디: 사진·파일 가능 · 조와 개인 둘 다 · 1건 · 조 목록 입력<br />
           컨벤션: 사진·파일 가능 · 개인만 · 2건 · 마감은 기수 말로
@@ -279,15 +281,17 @@ export function SessionForm({
         </label>
       </fieldset>
 
-      <fieldset className="grid grid-cols-1 gap-4 border border-border p-5">
-        <legend className={`${LABEL_CLASS} px-2`}>발표자료 제출</legend>
+      <fieldset className="card grid grid-cols-1 gap-4 p-5">
+        <legend className="float-left w-full font-display text-lg font-bold tracking-tight text-fg-primary">
+          발표자료 제출
+        </legend>
 
         <label className="flex items-center gap-3">
           <input
             type="checkbox"
             name="allow_submissions"
             defaultChecked={session?.allow_submissions ?? false}
-            className="h-4 w-4 border-border accent-fg-primary"
+            className="tick"
           />
           <span className="font-display text-sm text-fg-subtle">
             제출 받기 (켜면 세션 화면에 제출 칸이 열립니다)
@@ -328,7 +332,7 @@ export function SessionForm({
             type="checkbox"
             name="submissions_visible"
             defaultChecked={session?.submissions_visible ?? false}
-            className="h-4 w-4 border-border accent-fg-primary"
+            className="tick"
           />
           <span className="font-display text-sm text-fg-subtle">
             학회원 상호 공개 (꺼두면 임원진과 제출 본인에게만 보입니다)
@@ -338,8 +342,7 @@ export function SessionForm({
 
       <PortalSubmitButton
         label={submitLabel}
-        className="inline-flex w-fit items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
-        withArrow
+        className="btn btn-primary"
       />
     </form>
   )

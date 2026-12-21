@@ -32,7 +32,7 @@ export function LogoutButton({ email }: { email: string }) {
     <div className="mt-auto border-t border-border pt-4">
       <p
         translate="no"
-        className="break-all font-mono text-[10px] text-fg-muted"
+        className="ui-meta break-all px-3 text-fg-muted"
         title={email}
       >
         {email}
@@ -41,7 +41,7 @@ export function LogoutButton({ email }: { email: string }) {
         type="button"
         onClick={onLogout}
         disabled={pending}
-        className="mt-2 flex min-h-11 w-full items-center border-l-2 border-transparent pl-3 pr-2 font-mono text-xs uppercase tracking-[0.28em] text-fg-subtle transition-colors hover:text-fg-primary disabled:cursor-not-allowed disabled:opacity-50"
+        className="ui-label mt-1 flex min-h-11 w-full items-center rounded-xl px-3 text-fg-subtle transition-colors hover:bg-white/5 hover:text-fg-primary md:min-h-10 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {pending ? '로그아웃 중…' : '로그아웃'}
       </button>

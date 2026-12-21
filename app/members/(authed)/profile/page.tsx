@@ -41,7 +41,7 @@ export default async function MyProfilePage() {
   return (
     <div>
       <Header />
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         {member.name}님의 소개
       </h1>
       <p className="mt-3 max-w-[56ch] font-display text-sm leading-relaxed text-fg-subtle">
@@ -77,7 +77,7 @@ function Header() {
   return (
     <p
       translate="no"
-      className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
+      className="ui-label text-fg-primary"
     >
       MEMBERS · MY INTRO
     </p>

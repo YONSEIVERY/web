@@ -17,17 +17,15 @@ import { SaveButton } from './save-button'
 export const dynamic = 'force-dynamic'
 
 // 모바일에서 16px 미만이면 iOS가 포커스 시 화면을 확대한다. 표 밀도는 md 분기로 유지.
-const CONTROL_CLASS =
-  'bg-bg-base px-2 text-base text-fg-primary focus:border-fg-primary focus:outline-none md:text-xs'
 /**
  * 데스크톱 표는 행 높이를 지금 그대로 두고, 서서 손으로 찍는 모바일 카드만
  * 44px 터치 타깃을 채운다. 한 문자열에 py 유틸을 겹쳐 쓰면 어느 쪽이 이길지
  * CSS 출력 순서에 달리므로 사용처별로 상수를 나눠 둔다.
  */
-const SELECT_CLASS = `border ${CONTROL_CLASS} py-1.5`
-const SELECT_CARD_CLASS = `border ${CONTROL_CLASS} min-h-11 py-2.5`
-const NOTE_CLASS = `w-full border border-border ${CONTROL_CLASS} py-1.5`
-const NOTE_CARD_CLASS = `w-full border border-border ${CONTROL_CLASS} min-h-11 py-2.5`
+const SELECT_CLASS = 'field field-sm'
+const SELECT_CARD_CLASS = 'field field-sm min-h-11'
+const NOTE_CLASS = 'field field-sm w-full'
+const NOTE_CARD_CLASS = 'field field-sm min-h-11 w-full'
 const NOTE_PLACEHOLDER = '사유 (학회원에게 공개)'
 
 /** 미기록 행은 테두리를 세게 줘서 명단을 훑을 때 눈에 걸리게 한다. */
@@ -58,13 +56,7 @@ export default async function ManageAttendanceSessionPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MANAGE · ATTENDANCE
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         {session.week !== null ? `${session.week}주차 · ` : ''}
         {session.title}
       </h1>
@@ -92,7 +84,7 @@ export default async function ManageAttendanceSessionPage({
       ) : (
         <>
           {/* 비고가 당사자에게 보인다는 사실을 입력 전에 알린다(내부 메모 오기입 방지) */}
-          <p className="mt-8 border border-border-strong px-3 py-2 text-xs text-fg-subtle">
+          <p className="mt-8 rounded-xl bg-surface-2 px-4 py-3 text-sm text-fg-subtle">
             비고는 해당 학회원의 내 출결 화면에 그대로 표시됩니다. 내부 판단은
             적지 마세요.
           </p>
@@ -162,7 +154,7 @@ function MemberName({ member }: { member: RosterMember }) {
         {member.name}
       </span>
       {member.role_tier !== 'member' && (
-        <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.2em] text-fg-muted">
+        <span className="ui-meta ml-2 text-fg-muted">
           {member.role_tier}
         </span>
       )}
@@ -183,7 +175,7 @@ function MemberCard({
   const formId = `att-m-${member.id}`
   const recorded = Boolean(row)
   return (
-    <li className="border border-border p-4">
+    <li className="card p-4">
       <form id={formId} action={setAttendance}>
         <input type="hidden" name="session_id" value={sessionId} />
         <input type="hidden" name="member_id" value={member.id} />
@@ -223,7 +215,7 @@ function MemberCard({
             name="assignment_missing"
             form={formId}
             defaultChecked={row?.assignment_missing ?? false}
-            className="h-4 w-4 border-border accent-fg-primary"
+            className="tick"
           />
           과제 미제출
         </label>
@@ -292,7 +284,7 @@ function FormCells({
           form={formId}
           defaultChecked={row?.assignment_missing ?? false}
           aria-label={`${memberName} 과제 미제출`}
-          className="h-4 w-4 border-border accent-fg-primary"
+          className="tick"
         />
       </Td>
       <Td>
@@ -321,7 +313,7 @@ function FormCells({
 /** 열 제목이 한글이라 uppercase는 무효고 0.32em 자간은 글자를 흩어놓는다. */
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="font-mono text-[10px] text-fg-muted py-3 pr-4">{children}</th>
+    <th className="ui-meta text-fg-muted py-3 pr-4">{children}</th>
   )
 }
 function Td({ children }: { children: React.ReactNode }) {

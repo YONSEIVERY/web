@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
-import { NoiseLayer } from '@/components/ui/noise-layer'
 
 // fallback에 Pretendard를 넣는 이유: next/font가 <html>에 --font-display를
 // 레이어 밖 규칙으로 다시 선언해 globals.css의 @theme 값을 덮는다. 그래서
@@ -67,7 +66,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <NoiseLayer />
         {children}
         <Analytics />
       </body>

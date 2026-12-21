@@ -31,7 +31,7 @@ export async function PartnerMarquee() {
       className="relative overflow-hidden border-y border-border bg-bg-base py-6 md:py-10"
     >
       <div className="mb-4 flex items-center justify-between px-6 md:mb-6 md:px-10">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-fg-muted md:text-xs">
+        <p className="eyebrow text-fg-muted">
           Partners · Vol.{siteConfig.cohort}
         </p>
         <p className="text-xs text-fg-muted md:text-sm">

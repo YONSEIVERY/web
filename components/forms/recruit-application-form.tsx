@@ -2,34 +2,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { track } from '@vercel/analytics'
 import { createClient } from '@/lib/supabase/browser'
-import {
-  createRecruitUploadTickets,
-  submitRecruitApplication,
-} from '@/app/actions/recruit'
-import {
-  RECRUIT_INITIAL_STATE,
-  type RecruitFormState,
-} from '@/app/actions/recruit-state'
+import { createRecruitUploadTickets, submitRecruitApplication } from '@/app/actions/recruit'
+import { RECRUIT_INITIAL_STATE, type RecruitFormState } from '@/app/actions/recruit-state'
 import { RECRUIT } from '@/lib/content/recruit'
-
-const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
-const LABEL_CLASS =
-  'flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs'
-const FILE_INPUT_CLASS =
-  'block w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary file:mr-4 file:border-0 file:bg-transparent file:font-mono file:text-[10px] file:uppercase file:tracking-[0.32em] file:text-fg-primary focus:border-fg-primary focus:outline-none md:text-sm'
+import {
+  CheckRow,
+  Field,
+  FileField,
+  FormError,
+  FormSection,
+  SubmitButton,
+  SuccessPanel,
+  TextareaField,
+} from '@/components/forms/fields'
+import { PrivacyConsent } from '@/components/forms/privacy-consent'
 
 const MB = 1024 * 1024
 const PLAN_EXTS = ['pdf', 'doc', 'docx', 'hwp', 'hwpx', 'ppt', 'pptx']
 
 const DRAFT_KEY = 'very:recruit-draft'
 const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000
-const DRAFT_FIELDS = [
-  'name',
-  'phone',
-  'email',
-  'remote_interview_reason',
-] as const
+const DRAFT_FIELDS = ['name', 'phone', 'email', 'remote_interview_reason'] as const
 
 type Draft = Record<string, string>
 
@@ -77,9 +70,7 @@ function clearDraft() {
 /** 초안 대상 필드의 DOM 요소. 폼이 비제어라 값은 DOM에서 직접 읽고 쓴다. */
 function draftField(form: HTMLFormElement, name: string) {
   const el = form.elements.namedItem(name)
-  return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement
-    ? el
-    : null
+  return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el : null
 }
 
 /**
@@ -89,9 +80,7 @@ function draftField(form: HTMLFormElement, name: string) {
  * 브라우저에 임시 저장돼 새로고침 뒤에도 복구된다 (파일은 제외).
  */
 export function RecruitApplicationForm() {
-  const [phase, setPhase] = useState<'idle' | 'uploading' | 'submitting'>(
-    'idle',
-  )
+  const [phase, setPhase] = useState<'idle' | 'uploading' | 'submitting'>('idle')
   const [result, setResult] = useState<RecruitFormState>(RECRUIT_INITIAL_STATE)
   const [fileError, setFileError] = useState<string | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
@@ -127,16 +116,13 @@ export function RecruitApplicationForm() {
     const form = formRef.current
     if (!form) return
     const values: Draft = {}
-    for (const name of DRAFT_FIELDS)
-      values[name] = draftField(form, name)?.value ?? ''
+    for (const name of DRAFT_FIELDS) values[name] = draftField(form, name)?.value ?? ''
     const at = writeDraft(values)
     if (at === null) return
     // 표시는 분 단위다. 같은 분이면 이전 값을 그대로 둬 글자마다
     // 리렌더가 걸리지 않게 한다.
     setSavedAt((prev) =>
-      prev !== null && Math.floor(prev / 60000) === Math.floor(at / 60000)
-        ? prev
-        : at,
+      prev !== null && Math.floor(prev / 60000) === Math.floor(at / 60000) ? prev : at,
     )
   }
 
@@ -152,28 +138,27 @@ export function RecruitApplicationForm() {
     setSavedAt(null)
   }
 
-  if (result.status === 'success') return <Success />
+  if (result.status === 'success')
+    return (
+      <SuccessPanel title="지원서가 접수되었습니다.">
+        서류 결과와 면접 일정은 작성해주신 연락처로 안내드립니다. VERY 44기에 지원해주셔서
+        감사합니다.
+      </SuccessPanel>
+    )
 
   const ext = (f: File) => (f.name.split('.').pop() ?? '').toLowerCase()
 
   const validateFiles = (
     form: HTMLFormElement,
-  ):
-    | { error: string }
-    | { app: File; plan: File | undefined; zip: File | undefined } => {
-    const app = (form.elements.namedItem('application_file') as HTMLInputElement)
-      ?.files?.[0]
-    const plan = (
-      form.elements.namedItem('business_plan_file') as HTMLInputElement
-    )?.files?.[0]
-    const zip = (form.elements.namedItem('portfolio_file') as HTMLInputElement)
-      ?.files?.[0]
+  ): { error: string } | { app: File; plan: File | undefined; zip: File | undefined } => {
+    const app = (form.elements.namedItem('application_file') as HTMLInputElement)?.files?.[0]
+    const plan = (form.elements.namedItem('business_plan_file') as HTMLInputElement)?.files?.[0]
+    const zip = (form.elements.namedItem('portfolio_file') as HTMLInputElement)?.files?.[0]
 
     if (!app) return { error: '지원서 PDF를 첨부해주세요.' }
     if (ext(app) !== 'pdf' || app.type !== 'application/pdf')
       return { error: '지원서는 PDF 파일만 가능합니다.' }
-    if (app.size > 10 * MB)
-      return { error: '지원서가 10MB를 넘습니다. 용량을 줄여주세요.' }
+    if (app.size > 10 * MB) return { error: '지원서가 10MB를 넘습니다. 용량을 줄여주세요.' }
     if (plan) {
       if (!PLAN_EXTS.includes(ext(plan)))
         return {
@@ -182,8 +167,7 @@ export function RecruitApplicationForm() {
       if (plan.size > 10 * MB) return { error: '사업계획서가 10MB를 넘습니다.' }
     }
     if (zip) {
-      if (ext(zip) !== 'zip')
-        return { error: '작업물은 ZIP 파일 하나로 압축해주세요.' }
+      if (ext(zip) !== 'zip') return { error: '작업물은 ZIP 파일 하나로 압축해주세요.' }
       if (zip.size > 30 * MB) return { error: '작업물이 30MB를 넘습니다.' }
     }
     return { app, plan, zip }
@@ -207,9 +191,7 @@ export function RecruitApplicationForm() {
     let failStage = 'ticket'
     try {
       setPhase('uploading')
-      const req: { kind: string; ext: string }[] = [
-        { kind: 'application', ext: ext(app) },
-      ]
+      const req: { kind: string; ext: string }[] = [{ kind: 'application', ext: ext(app) }]
       if (plan) req.push({ kind: 'business_plan', ext: ext(plan) })
       if (zip) req.push({ kind: 'portfolio', ext: ext(zip) })
 
@@ -225,13 +207,11 @@ export function RecruitApplicationForm() {
       }
       for (const ticket of ticketRes.tickets) {
         const file = fileByKind[ticket.kind]
-        if (!file)
-          throw new Error('업로드 준비가 어긋났습니다. 다시 시도해주세요.')
+        if (!file) throw new Error('업로드 준비가 어긋났습니다. 다시 시도해주세요.')
         const { error: upErr } = await supabase.storage
           .from('recruit-applications')
           .uploadToSignedUrl(ticket.path, ticket.token, file)
-        if (upErr)
-          throw new Error('파일 업로드에 실패했습니다. 다시 시도해주세요.')
+        if (upErr) throw new Error('파일 업로드에 실패했습니다. 다시 시도해주세요.')
       }
 
       setPhase('submitting')
@@ -274,17 +254,17 @@ export function RecruitApplicationForm() {
       ref={formRef}
       onSubmit={onSubmit}
       onInput={onFormInput}
-      className="grid grid-cols-1 gap-8"
+      className="grid grid-cols-1 gap-6"
     >
       {restored && (
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border border-border px-4 py-3">
-          <p className="font-display text-xs leading-relaxed text-fg-subtle md:text-sm">
+        <div className="bg-surface-2 flex flex-wrap items-baseline justify-between gap-3 rounded-xl px-4 py-3">
+          <p className="font-display text-fg-subtle text-xs leading-relaxed md:text-sm">
             이전에 작성하던 내용을 불러왔습니다. 파일은 다시 첨부해주세요.
           </p>
           <button
             type="button"
             onClick={discardDraft}
-            className="shrink-0 font-display text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg-primary"
+            className="font-display text-fg-muted hover:text-fg-primary shrink-0 text-xs underline underline-offset-4 transition-colors"
           >
             새로 작성
           </button>
@@ -301,29 +281,29 @@ export function RecruitApplicationForm() {
         aria-hidden
       />
 
-      <Fieldset legend="지원자 정보">
+      <FormSection title="지원자 정보">
         <Field name="name" label="성함" required maxLength={80} />
         <Field
           name="phone"
-          label="연락처 (예: 010-0000-0000)"
+          label="연락처"
+          placeholder="010-0000-0000"
           required
           type="tel"
           pattern="[0-9+\-\s()]{7,20}"
           title="숫자와 하이픈(-)으로 입력해주세요"
         />
         <Field name="email" label="이메일" required type="email" />
-      </Fieldset>
+      </FormSection>
 
-      <Fieldset legend="파일 제출">
+      <FormSection title="파일 제출">
         {/* 유입 상당수가 인스타그램(모바일)인데 첨부는 폰에서 번거롭다.
             좁은 화면에서만 안내를 띄워 이탈 대신 PC 재방문으로 돌린다. */}
-        <p className="border border-border px-4 py-3 font-display text-xs leading-relaxed text-fg-subtle md:hidden">
-          휴대폰에서는 파일을 찾아 첨부하기 번거로울 수 있습니다. 가능하면
-          PC에서 제출해주세요.
+        <p className="bg-surface-2 font-display text-fg-subtle rounded-xl px-4 py-3 text-sm leading-relaxed md:hidden">
+          휴대폰에서는 파일을 찾아 첨부하기 번거로울 수 있습니다. 가능하면 PC에서 제출해주세요.
         </p>
         <FileField
           name="application_file"
-          label="지원서 PDF (필수)"
+          label="지원서 PDF"
           hint={RECRUIT.howTo.fileRules.application}
           accept="application/pdf"
           required
@@ -340,82 +320,33 @@ export function RecruitApplicationForm() {
           hint={RECRUIT.howTo.fileRules.portfolio}
           accept=".zip,application/zip,application/x-zip-compressed"
         />
-      </Fieldset>
+      </FormSection>
 
-      <Fieldset legend="비대면 면접 (선택)">
-        <label className="flex flex-col gap-2">
-          <span className={LABEL_CLASS}>
-            비대면 면접 희망 시, 사유를 작성해주세요
-          </span>
-          <textarea
-            name="remote_interview_reason"
-            rows={4}
-            maxLength={1000}
-            placeholder="특별한 사유가 있는 경우 비대면 면접을 허용합니다."
-            className={INPUT_CLASS}
-          />
-        </label>
-      </Fieldset>
+      <FormSection title="비대면 면접" hint="선택 항목입니다.">
+        <TextareaField
+          name="remote_interview_reason"
+          label="비대면 면접 희망 시, 사유를 작성해주세요"
+          maxLength={1000}
+          placeholder="특별한 사유가 있는 경우 비대면 면접을 허용합니다."
+        />
+      </FormSection>
 
-      <div className="grid grid-cols-1 gap-4 border-t border-border pt-8">
-        <label className="flex items-start gap-3 cursor-pointer">
-          <input
-            type="checkbox"
-            name="notice_ack"
-            required
-            className="mt-1 h-4 w-4 border-border accent-fg-primary"
-          />
-          <span className="font-display text-sm text-fg-subtle leading-relaxed">
-            지원 전 유의사항(활동 기간·필참 일정·출결 규정)을 모두
-            확인했습니다.
-          </span>
-        </label>
-        <div className="flex flex-col gap-2">
-          <label className="flex items-start gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              name="privacy_consent"
-              required
-              className="mt-1 h-4 w-4 border-border accent-fg-primary"
-            />
-            <span className="font-display text-sm text-fg-subtle leading-relaxed">
-              모집 전형 운영을 위해 이름, 연락처, 이메일, 제출 파일과 비대면
-              면접 사유(작성 시)를 수집·이용하는 것에 동의합니다. 자료는 모집
-              종료 후 1년이 지나면 파기됩니다. 동의를 거부할 권리가 있으며,
-              거부 시 지원서 접수가 불가합니다.
-            </span>
-          </label>
-          <a
-            href="/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ml-7 w-fit font-display text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg-primary"
-          >
-            개인정보처리방침 보기
-          </a>
-        </div>
+      <div className="grid grid-cols-1 gap-4 px-1 pt-2">
+        <CheckRow name="notice_ack" required>
+          지원 전 유의사항(활동 기간·필참 일정·출결 규정)을 모두 확인했습니다.
+        </CheckRow>
+        <PrivacyConsent text="모집 전형 운영을 위해 이름, 연락처, 이메일, 제출 파일과 비대면 면접 사유(작성 시)를 수집·이용하는 것에 동의합니다. 자료는 모집 종료 후 1년이 지나면 파기됩니다. 동의를 거부할 권리가 있으며, 거부 시 지원서 접수가 불가합니다." />
       </div>
 
-      {errorMessage && (
-        <p aria-live="polite" className="text-sm text-red-400">
-          {errorMessage}
-        </p>
-      )}
+      <FormError>{errorMessage}</FormError>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button
-          type="submit"
-          disabled={phase !== 'idle'}
-          translate="no"
-          className="inline-flex w-fit items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:opacity-60 md:text-xs"
+        <SubmitButton
+          pending={phase !== 'idle'}
+          pendingLabel={phase === 'uploading' ? '파일 업로드 중…' : '접수 중…'}
         >
-          {phase === 'uploading'
-            ? '파일 업로드 중…'
-            : phase === 'submitting'
-              ? '접수 중…'
-              : '지원서 제출하기'}
-          <span aria-hidden>→</span>
-        </button>
+          지원서 제출하기
+        </SubmitButton>
         <DraftNote savedAt={savedAt} />
       </div>
     </form>
@@ -429,12 +360,12 @@ export function RecruitApplicationForm() {
 function DraftNote({ savedAt }: { savedAt: number | null }) {
   if (savedAt === null)
     return (
-      <span className="font-display text-xs text-fg-muted">
+      <span className="font-display text-fg-muted text-xs">
         작성 내용은 이 브라우저에 자동 저장됩니다. 파일은 저장되지 않습니다.
       </span>
     )
   return (
-    <span className="font-display text-xs text-fg-muted">
+    <span className="font-display text-fg-muted text-xs">
       <span translate="no">
         {new Intl.DateTimeFormat('ko-KR', {
           hour: '2-digit',
@@ -444,149 +375,5 @@ function DraftNote({ savedAt }: { savedAt: number | null }) {
       </span>{' '}
       임시 저장됨. 창을 닫아도 이어서 작성할 수 있습니다.
     </span>
-  )
-}
-
-function Success() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }, [])
-  return (
-    <div ref={ref} className="border border-border bg-bg-base p-8">
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
-      >
-        RECEIVED
-      </p>
-      <p className="mt-4 font-display text-xl font-bold tracking-tight text-fg-primary md:text-2xl">
-        지원서가 접수되었습니다.
-      </p>
-      <p className="mt-3 font-display text-sm leading-[1.8] text-fg-subtle md:text-base">
-        서류 결과와 면접 일정은 작성해주신 연락처로 안내드립니다. VERY 44기에
-        지원해주셔서 감사합니다.
-      </p>
-    </div>
-  )
-}
-
-function Fieldset({
-  legend,
-  children,
-}: {
-  legend: string
-  children: React.ReactNode
-}) {
-  return (
-    <fieldset className="grid grid-cols-1 gap-6 border-t border-border pt-8">
-      <legend
-        translate="no"
-        className="-mt-12 mb-2 bg-bg-base pr-4 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
-      >
-        {legend}
-      </legend>
-      {children}
-    </fieldset>
-  )
-}
-
-function FileField({
-  name,
-  label,
-  hint,
-  accept,
-  required,
-}: {
-  name: string
-  label: string
-  hint: string
-  accept: string
-  required?: boolean
-}) {
-  // 네이티브 파일 입력은 한번 고르면 스스로 비울 수 없다. 잘못 고른 파일
-  // (용량 초과 등)을 빼려면 새로고침해야 했던 문제라, 제거 버튼을 단다.
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [selected, setSelected] = useState<string | null>(null)
-  const clear = () => {
-    if (inputRef.current) inputRef.current.value = ''
-    setSelected(null)
-  }
-  return (
-    <div className="flex flex-col gap-2">
-      <label className="flex flex-col gap-2">
-        <span className={LABEL_CLASS}>
-          {label}
-          {required && (
-            <span aria-hidden className="ml-1 text-accent-text">
-              *
-            </span>
-          )}
-        </span>
-        <input
-          ref={inputRef}
-          type="file"
-          name={name}
-          accept={accept}
-          required={required}
-          onChange={(e) => setSelected(e.target.files?.[0]?.name ?? null)}
-          className={FILE_INPUT_CLASS}
-        />
-      </label>
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-display text-xs leading-relaxed text-fg-muted">
-          {hint}
-        </span>
-        {selected && (
-          <button
-            type="button"
-            onClick={clear}
-            className="shrink-0 font-display text-xs text-fg-muted underline underline-offset-4 transition-colors hover:text-fg-primary"
-          >
-            파일 제거
-          </button>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function Field({
-  name,
-  label,
-  type = 'text',
-  required,
-  maxLength,
-  pattern,
-  title,
-}: {
-  name: string
-  label: string
-  type?: 'text' | 'email' | 'tel'
-  required?: boolean
-  maxLength?: number
-  pattern?: string
-  title?: string
-}) {
-  return (
-    <label className="flex flex-col gap-2">
-      <span className={LABEL_CLASS}>
-        {label}
-        {required && (
-          <span aria-hidden className="ml-1 text-accent-text">
-            *
-          </span>
-        )}
-      </span>
-      <input
-        type={type}
-        name={name}
-        required={required}
-        maxLength={maxLength}
-        pattern={pattern}
-        title={title}
-        className={INPUT_CLASS}
-      />
-    </label>
   )
 }
