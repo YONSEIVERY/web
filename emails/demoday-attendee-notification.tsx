@@ -18,6 +18,7 @@ interface Props {
   oneLiner: string | null
   attendNetworking: boolean | null
   photoConsent: boolean
+  newsConsent: boolean
   inquiry: string | null
 }
 
@@ -63,6 +64,7 @@ export default function DemodayAttendeeNotification(p: Props) {
               <Row label="네트워킹" value={p.attendNetworking ? '참여' : '불참'} />
             )}
             <Row label="촬영 동의" value={p.photoConsent ? '동의' : '미동의'} />
+            <Row label="소식 수신" value={p.newsConsent ? '동의' : '미동의'} />
             {p.inquiry && <Row label="문의" value={p.inquiry} />}
           </Section>
           <Hr style={{ margin: '24px 0', borderColor: '#e7e5e4' }} />

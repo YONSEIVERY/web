@@ -90,6 +90,7 @@ export async function submitDemodayAttendee(
   const attendAfterparty = yesNo(formData, 'attend_afterparty')
   const attendNetworking = yesNo(formData, 'attend_networking')
   const photoConsent = formData.get('photo_consent') === 'on'
+  const newsConsent = formData.get('news_consent') === 'on'
   const oneLiner = String(formData.get('one_liner') ?? '').trim() || null
   if (oneLiner && oneLiner.length > 20)
     return fail('한 줄 소개는 20자 이내로 적어주세요.', 'one_liner')
@@ -140,16 +141,17 @@ export async function submitDemodayAttendee(
     role,
     referral_sources: referralSources,
     privacy_consent: true,
-  }
-  let { error } = await supabaseService.from('demoday_attendees').insert({
-    ...row,
     one_liner: oneLiner,
     attend_networking: attendNetworking,
     photo_consent: photoConsent,
     inquiry,
+  }
+  let { error } = await supabaseService.from('demoday_attendees').insert({
+    ...row,
+    news_consent: newsConsent,
   })
-  // 0039가 아직 적용되지 않은 DB. 새 칸 때문에 신청 자체를 잃지 않도록
-  // 기존 칸만으로 다시 저장한다. 새 칸의 값은 알림 메일에 실린다.
+  // 0040이 아직 적용되지 않은 DB. 새 칸 때문에 신청 자체를 잃지 않도록
+  // 기존 칸만으로 다시 저장한다. 동의 여부는 알림 메일에 실린다.
   if (error?.code === 'PGRST204') {
     ;({ error } = await supabaseService.from('demoday_attendees').insert(row))
   }
@@ -176,6 +178,7 @@ export async function submitDemodayAttendee(
     oneLiner,
     attendNetworking,
     photoConsent,
+    newsConsent,
     inquiry,
   })
 

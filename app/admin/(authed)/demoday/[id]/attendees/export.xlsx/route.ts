@@ -26,6 +26,7 @@ const COLUMNS: { header: string; width: number }[] = [
   { header: '한 줄 소개', width: 24 },
   { header: '네트워킹', width: 10 },
   { header: '촬영 동의', width: 10 },
+  { header: '소식 수신', width: 10 },
   { header: '문의', width: 40 },
 ]
 
@@ -84,11 +85,12 @@ export async function GET(
           ? '참여'
           : '불참',
       a.photo_consent ? '동의' : '',
+      a.news_consent ? '동의' : '',
       a.inquiry ?? '',
     ])
   }
 
-  ws.autoFilter = { from: 'A1', to: 'O1' }
+  ws.autoFilter = { from: 'A1', to: { row: 1, column: COLUMNS.length } }
   ws.views = [{ state: 'frozen', ySplit: 1 }]
 
   const buffer = await wb.xlsx.writeBuffer()

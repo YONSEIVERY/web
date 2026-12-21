@@ -23,6 +23,7 @@ const HEADERS = [
   '한 줄 소개',
   '네트워킹',
   '촬영 동의',
+  '소식 수신',
   '문의',
 ]
 
@@ -73,6 +74,7 @@ export async function GET(
           ? '참여'
           : '불참',
       a.photo_consent ? '동의' : '',
+      a.news_consent ? '동의' : '',
       a.inquiry ?? '',
     ].map(csvCell),
   )

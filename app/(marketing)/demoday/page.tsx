@@ -10,18 +10,25 @@ import {
   type DemodayEvent,
   type DemodayScheduleItem,
 } from '@/lib/demoday/queries'
+import { DemodayEventJsonLd } from '@/components/site/demoday-event-json-ld'
 import { DemodayTimetable } from '@/components/site/demoday-timetable'
+import { demodayDescription } from '@/lib/demoday/description'
 import { formatKstDateTime, formatKstRange } from '@/lib/utils/format-date'
 import stagePhoto from '@/public/photos/vol43-pitch.jpg'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata = pageMeta({
-  title: '데모데이',
-  description:
-    'VERY의 학기 말 데모데이. 학회의 모든 창업팀이 한 무대에 올라 IR 피칭으로 한 학기를 결산하는 자리.',
-  path: '/demoday',
-})
+export async function generateMetadata() {
+  const current = await getCurrentDemoday()
+  return pageMeta({
+    title: current ? `${current.volume}기 데모데이` : '데모데이',
+    description: demodayDescription(
+      current,
+      'VERY의 학기 말 데모데이. 학회의 모든 창업팀이 한 무대에 올라 IR 피칭으로 한 학기를 결산하는 자리.',
+    ),
+    path: '/demoday',
+  })
+}
 
 const SEMESTER_LABEL: Record<string, string> = {
   '1학기': '1',
@@ -45,6 +52,7 @@ export default async function DemodayPage() {
   const ended = isDemodayEnded(current)
   return (
     <main className="pt-14 md:pt-16">
+      {current && !ended && <DemodayEventJsonLd event={current} />}
       <DemodayHero current={current} ended={ended} />
       <AboutSection />
       <FormatSection />
