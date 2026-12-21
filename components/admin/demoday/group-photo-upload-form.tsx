@@ -31,7 +31,7 @@ export function GroupPhotoUploadForm({ id }: { id: string }) {
           <span className="text-xs text-red-400">{state.message}</span>
         )}
       </div>
-      <p className="text-[10px] text-fg-muted">PNG·JPEG·WEBP / 5MB 이하</p>
+      <p className="text-[10px] text-fg-muted">PNG·JPEG·WEBP / 4MB 이하</p>
     </form>
   )
 }
