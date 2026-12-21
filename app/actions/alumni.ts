@@ -1,6 +1,5 @@
 'use server'
 import { headers } from 'next/headers'
-import { createClient } from '@/lib/supabase/server'
 import { supabaseService } from '@/lib/supabase/service'
 import { checkRateLimit } from '@/lib/server/rate-limit'
 import { sendAlumniRegistrationNotification } from '@/lib/email/notifications'
@@ -101,7 +100,6 @@ export async function submitAlumniRegistration(
       message: `잠시 후 다시 시도해주세요. (${rl.retryAfterSec}초)`,
     }
 
-  const supabase = await createClient()
   const alumniId = crypto.randomUUID()
   const { error: aErr } = await supabaseService
     .from('alumni')
@@ -121,7 +119,7 @@ export async function submitAlumniRegistration(
           ? 'png'
           : 'jpg'
     const path = `${crypto.randomUUID()}.${ext}`
-    const { error: upErr } = await supabase.storage
+    const { error: upErr } = await supabaseService.storage
       .from('alumni-company-logos')
       .upload(path, company.logo, {
         contentType: company.logo.type,
@@ -141,7 +139,7 @@ export async function submitAlumniRegistration(
       return { status: 'error', message: '로고 업로드에 실패했습니다.' }
     }
     uploadedLogoPath = path
-    const { data: pub } = supabase.storage
+    const { data: pub } = supabaseService.storage
       .from('alumni-company-logos')
       .getPublicUrl(path)
 

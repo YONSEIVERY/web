@@ -1,6 +1,5 @@
 'use server'
 import { headers } from 'next/headers'
-import { createClient } from '@/lib/supabase/server'
 import { supabaseService } from '@/lib/supabase/service'
 import { checkRateLimit } from '@/lib/server/rate-limit'
 import { sendPartnerApplicationNotification } from '@/lib/email/notifications'
@@ -66,7 +65,6 @@ export async function submitPartnerApplication(
       message: `잠시 후 다시 시도해주세요. (${rl.retryAfterSec}초)`,
     }
 
-  const supabase = await createClient()
 
   let logo_url: string | null = null
   let uploadedPath: string | null = null
@@ -82,7 +80,7 @@ export async function submitPartnerApplication(
           ? 'png'
           : 'jpg'
     const path = `${crypto.randomUUID()}.${ext}`
-    const { error: upErr } = await supabase.storage
+    const { error: upErr } = await supabaseService.storage
       .from('partner-logos')
       .upload(path, logo, {
         contentType: logo.type,
@@ -90,7 +88,7 @@ export async function submitPartnerApplication(
       })
     if (upErr) return { status: 'error', message: '로고 업로드에 실패했습니다.' }
     uploadedPath = path
-    const { data: pub } = supabase.storage
+    const { data: pub } = supabaseService.storage
       .from('partner-logos')
       .getPublicUrl(path)
     logo_url = pub.publicUrl

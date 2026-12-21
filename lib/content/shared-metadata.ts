@@ -15,20 +15,25 @@ export function pageMeta({
   description,
   path,
   robots,
+  imageUrl,
 }: {
   title: string
   description: string
   /** 캐노니컬과 OG url에 쓰는 절대 경로. 예: '/recruit' */
   path: string
   robots?: Metadata['robots']
+  /** 공유 카드에 쓸 그림. 없으면 학회 기본 이미지. 예: 데모데이 포스터 */
+  imageUrl?: string | null
 }): Metadata {
   const cardTitle = `${title} · VERY`
-  const image = {
-    url: '/opengraph-image.png',
-    width: 1080,
-    height: 1080,
-    alt: 'VERY · 연세대학교 창업학회',
-  }
+  const image = imageUrl
+    ? { url: imageUrl, alt: cardTitle }
+    : {
+        url: '/opengraph-image.png',
+        width: 1080,
+        height: 1080,
+        alt: 'VERY · 연세대학교 창업학회',
+      }
   return {
     title,
     description,
