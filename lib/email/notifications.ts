@@ -4,9 +4,13 @@ import InquiryNotification from '@/emails/inquiry-notification'
 import PartnerApplicationNotification from '@/emails/partner-application-notification'
 import AlumniRegistrationNotification from '@/emails/alumni-registration-notification'
 import DemodayAttendeeNotification from '@/emails/demoday-attendee-notification'
+import DemodayApplicantConfirmation from '@/emails/demoday-applicant-confirmation'
 import RecruitApplicationNotification from '@/emails/recruit-application-notification'
 import RecruitApplicantConfirmation from '@/emails/recruit-applicant-confirmation'
 import RecruitResultNotification from '@/emails/recruit-result-notification'
+import { DEMODAY } from '@/lib/content/demoday'
+import type { DemodayEvent } from '@/lib/demoday/queries'
+import { formatKstRange } from '@/lib/utils/format-date'
 
 export async function sendInquiryNotification(args: {
   id: string
@@ -80,6 +84,37 @@ export async function sendDemodayAttendeeNotification(args: {
     })
   } catch (e) {
     console.error('sendDemodayAttendeeNotification failed', e)
+  }
+}
+
+/**
+ * 참관 신청자 본인에게 보내는 접수 확인. 실패해도 신청은 이미 저장됐으므로
+ * 접수를 막지 않는다. 누구나 주소를 적을 수 있는 공개 폼이라, 폼에 적힌 이름
+ * 같은 자유 입력은 메일에 싣지 않는다(남의 주소로 임의 문구를 보내는 통로가 된다).
+ */
+export async function sendDemodayApplicantConfirmation(args: { to: string; event: DemodayEvent }) {
+  const { event } = args
+  const title = `VERY ${event.volume}기 데모데이 ${DEMODAY.hero.eventTitle}`
+  try {
+    const { error } = await resend.emails.send({
+      from: APPLICANT_FROM,
+      to: args.to,
+      replyTo: NOTIFY_TO,
+      subject: `[VERY] ${event.volume}기 데모데이 ${DEMODAY.hero.eventTitle} 참관 신청 접수 완료`,
+      react: DemodayApplicantConfirmation({
+        title,
+        when: event.event_date ? formatKstRange(event.event_date, event.event_end_date) : null,
+        location: event.location,
+        locationNote: event.location_note,
+        schedule: event.schedule,
+        deadline: event.register_deadline ? formatKstRange(event.register_deadline, null) : null,
+        posterUrl: event.poster_url,
+        contact: NOTIFY_TO,
+      }),
+    })
+    if (error) console.error('sendDemodayApplicantConfirmation rejected', error)
+  } catch (e) {
+    console.error('sendDemodayApplicantConfirmation failed', e)
   }
 }
 

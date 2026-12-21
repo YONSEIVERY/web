@@ -10,6 +10,7 @@ import {
 type Initial = {
   event_date: string
   event_end_date: string
+  register_deadline: string
   location: string
   location_note: string
   intro_text: string
@@ -46,6 +47,17 @@ export function EditDemodayForm({ id, initial }: { id: string; initial: Initial 
             type="datetime-local"
             name="event_end_date"
             defaultValue={initial.event_end_date}
+            className="field field-sm w-full"
+          />
+        </label>
+        <label className="grid gap-1">
+          <span className="ui-meta text-fg-muted">
+            신청 마감 (선택, 지나면 자동으로 닫힙니다)
+          </span>
+          <input
+            type="datetime-local"
+            name="register_deadline"
+            defaultValue={initial.register_deadline}
             className="field field-sm w-full"
           />
         </label>

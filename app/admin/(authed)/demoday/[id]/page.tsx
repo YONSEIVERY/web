@@ -26,6 +26,9 @@ export default async function AdminDemodayDetailPage({
   const eventEndDateLocal = event.event_end_date
     ? toDatetimeLocal(event.event_end_date)
     : ''
+  const registerDeadlineLocal = event.register_deadline
+    ? toDatetimeLocal(event.register_deadline)
+    : ''
   const scheduleJson = JSON.stringify(event.schedule, null, 2)
   const choicesJson = JSON.stringify(event.form_choices, null, 2)
 
@@ -121,6 +124,7 @@ export default async function AdminDemodayDetailPage({
           initial={{
             event_date: eventDateLocal,
             event_end_date: eventEndDateLocal,
+            register_deadline: registerDeadlineLocal,
             location: event.location ?? '',
             location_note: event.location_note ?? '',
             intro_text: event.intro_text ?? '',

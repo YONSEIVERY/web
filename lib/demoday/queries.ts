@@ -28,6 +28,7 @@ export type DemodayEvent = {
   semester: '1학기' | '2학기'
   is_current: boolean
   register_open: boolean
+  register_deadline: string | null
   event_date: string | null
   event_end_date: string | null
   location: string | null
@@ -42,13 +43,7 @@ export type DemodayEvent = {
   updated_at: string
 }
 
-/** 행사 종료 여부. 렌더 순수성 린트를 피해 lib에서 판정한다. */
-export function isDemodayEnded(event: DemodayEvent | null): boolean {
-  if (!event) return false
-  const end = event.event_end_date ?? event.event_date
-  if (!end) return false
-  return Date.now() > new Date(end).getTime()
-}
+export { isDemodayEnded, isRegisterOpen, isRegisterPastDeadline } from './status'
 
 const EMPTY_CHOICES: DemodayFormChoices = {
   purposes: [],
@@ -88,6 +83,7 @@ function toDemodayEvent(row: Record<string, unknown>): DemodayEvent {
     semester: row.semester === '2학기' ? '2학기' : '1학기',
     is_current: Boolean(row.is_current),
     register_open: Boolean(row.register_open),
+    register_deadline: (row.register_deadline as string | null) ?? null,
     event_date: (row.event_date as string | null) ?? null,
     event_end_date: (row.event_end_date as string | null) ?? null,
     location: (row.location as string | null) ?? null,

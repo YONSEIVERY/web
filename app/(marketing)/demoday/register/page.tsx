@@ -3,7 +3,12 @@ import type { Route } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getCurrentDemoday, isDemodayEnded } from '@/lib/demoday/queries'
+import {
+  getCurrentDemoday,
+  isDemodayEnded,
+  isRegisterOpen,
+  isRegisterPastDeadline,
+} from '@/lib/demoday/queries'
 import { formatKstRange } from '@/lib/utils/format-date'
 import { DEMODAY } from '@/lib/content/demoday'
 import { SITE } from '@/lib/content/site'
@@ -33,16 +38,20 @@ export default async function DemodayRegisterPage() {
   const current = await getCurrentDemoday()
   if (!current) notFound()
 
-  if (!current.register_open || isDemodayEnded(current)) {
+  if (!isRegisterOpen(current)) {
+    // 행사 전에 마감 시각만 지난 경우. 아직 오려는 사람이 있을 수 있어 문의처를 안내한다.
+    const closed = isRegisterPastDeadline(current) && !isDemodayEnded(current)
     return (
       <main className="pt-14 md:pt-16">
         <section className="px-6 pt-20 pb-24 md:px-10 md:pt-24 md:pb-32">
           <p className="ui-label text-fg-muted">VERY {current.volume}기 데모데이</p>
           <h1 className="font-display text-fg-primary mt-3 text-3xl font-bold tracking-tight md:text-5xl">
-            지금은 신청을 받지 않습니다
+            {closed ? '참관 신청이 마감되었습니다' : '지금은 신청을 받지 않습니다'}
           </h1>
           <p className="font-display text-fg-subtle mt-5 max-w-[52ch] text-base leading-[1.75] md:text-lg">
-            일정은 인스타그램에 가장 먼저 올라갑니다.
+            {closed
+              ? `참관 문의는 ${SITE.email}으로 보내주세요.`
+              : '일정은 인스타그램에 가장 먼저 올라갑니다.'}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link href={'/demoday' as Route} className="btn btn-primary">
@@ -115,6 +124,11 @@ export default async function DemodayRegisterPage() {
                       {current.location_note}
                     </span>
                   )}
+                </InfoRow>
+              )}
+              {current.register_deadline && (
+                <InfoRow label="마감">
+                  {formatKstRange(current.register_deadline, null)}까지
                 </InfoRow>
               )}
               <InfoRow label="문의">
