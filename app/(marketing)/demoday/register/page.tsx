@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCurrentDemoday, isDemodayEnded } from '@/lib/demoday/queries'
 import { formatKstRange } from '@/lib/utils/format-date'
+import { DEMODAY } from '@/lib/content/demoday'
 import { SITE } from '@/lib/content/site'
 import { demodayDescription } from '@/lib/demoday/description'
 import { DemodayTimetable } from '@/components/site/demoday-timetable'
@@ -16,7 +17,9 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata() {
   const current = await getCurrentDemoday()
   return pageMeta({
-    title: current ? `${current.volume}기 데모데이 참관 신청` : '데모데이 참관 신청',
+    title: current
+      ? `${current.volume}기 데모데이 ${DEMODAY.hero.eventTitle} 참관 신청`
+      : '데모데이 참관 신청',
     description: demodayDescription(
       current,
       'VERY 데모데이 참관 신청. 한 학기 동안 다진 IR 피칭을 결산 무대에서 직접 관람하실 수 있습니다.',
@@ -96,11 +99,10 @@ export default async function DemodayRegisterPage() {
             <h1 className="font-display text-fg-primary mt-7 text-[1.75rem] leading-[1.25] font-bold tracking-tight sm:text-4xl">
               VERY {current.volume}기 데모데이
               <br />
-              참관 신청
+              {DEMODAY.hero.eventTitle} 참관 신청
             </h1>
             <p className="font-display text-fg-subtle mt-4 text-base leading-[1.75]">
-              {current.volume}기 창업팀이 한 학기 동안 만든 사업을 CEO와 VC 심사역 앞에서
-              발표합니다. 스타트업에 관심 있다면 누구나 오실 수 있습니다.
+              {current.intro_text ?? DEMODAY.hero.subline}
             </p>
 
             <dl className="font-display mt-7 grid gap-4">
