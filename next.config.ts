@@ -50,6 +50,10 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  async rewrites() {
+    // 12/23 연말 세션 진행 화면. public의 정적 HTML을 짧은 주소로 보여 준다.
+    return [{ source: '/1223', destination: '/1223/index.html' }]
+  },
   async redirects() {
     // /admin/leadership · 하위 페이지는 P7에서 cohort_members로 통합되며
     // 삭제됨. 북마크·이전 세션 링크가 남아 있어도 이 리다이렉트가 처리한다.
