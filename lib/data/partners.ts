@@ -1,5 +1,5 @@
 import 'server-only'
-import { supabaseAnon } from '@/lib/supabase/anon'
+import { supabaseService } from '@/lib/supabase/service'
 
 export type PartnerCategory = 'CORPORATE' | 'CAPITAL' | 'ACADEMIC'
 
@@ -14,11 +14,14 @@ export interface Partner {
 
 export async function getPartners(): Promise<Partner[]> {
   try {
-    // 쿠키 없는 anon 클라이언트. site-config.ts와 같은 이유다. 이 함수는
-    // 레이아웃의 파트너 마퀴가 부르므로 공개 사이트 전체의 정적화를 좌우한다.
-    const { data, error } = await supabaseAnon
+    // partners에는 신청자 이름·이메일이 함께 있어 공개 읽기 정책이 없다. anon으로
+    // 읽으면 오류 없이 빈 목록이 온다. 서비스 롤로 읽되 공개 칸과 승인·노출된
+    // 행만 고른다(lib/partners/queries.ts의 마퀴 조회와 같은 조건).
+    const { data, error } = await supabaseService
       .from('partners')
       .select('id, name, category, one_liner, logo_url, sort_order')
+      .eq('status', 'approved')
+      .eq('published', true)
       .order('sort_order', { ascending: true })
       .order('name', { ascending: true })
     if (error || !data) return []
