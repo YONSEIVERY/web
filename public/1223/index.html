@@ -62,15 +62,10 @@ h2 { font-size: calc(var(--u) * 116); }
 .goals p { font-size: calc(var(--u) * 78); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; padding: calc(var(--u) * 34) 0; border-top: 1px solid rgb(22 22 22 / .2); }
 .goals span { display: block; font-size: calc(var(--u) * 38); font-weight: 500; letter-spacing: -.015em; color: var(--grey); margin-top: calc(var(--u) * 10); }
 
-/* 타임테이블 */
+/* 진행 순서 */
 .table { margin-top: auto; }
-.row { display: grid; grid-template-columns: calc(var(--u) * 330) 1fr auto; align-items: center; padding: calc(var(--u) * 19) calc(var(--u) * 28); margin: 0 calc(var(--u) * -28); border-top: 1px solid rgb(22 22 22 / .2); font-size: calc(var(--u) * 58); font-weight: 700; letter-spacing: -.03em; }
+.row { display: grid; grid-template-columns: calc(var(--u) * 170) 1fr; align-items: center; padding: calc(var(--u) * 19) 0; border-top: 1px solid rgb(22 22 22 / .2); font-size: calc(var(--u) * 58); font-weight: 700; letter-spacing: -.03em; }
 .row .thin { font-size: calc(var(--u) * 78); line-height: 1; }
-.row .min { font-size: calc(var(--u) * 40); font-weight: 500; color: var(--grey); letter-spacing: -.01em; }
-.row.now { background: var(--cobalt); color: #fff; border-color: transparent; }
-.row.now .min { color: #fff; }
-.row.done { color: rgb(22 22 22 / .36); }
-.row.done .min { color: inherit; }
 
 /* 시계 */
 .clock { font-family: var(--lat); font-stretch: 62%; font-weight: 800; line-height: .8; display: flex; font-size: calc(var(--u) * 460); margin-left: calc(var(--u) * -16); }
@@ -182,7 +177,7 @@ body.awake #hud { opacity: 1; }
   .rules, .goals, .table, .dates, .list { padding-top: calc(var(--u) * 80); }
   .split, #invest .split { grid-template-columns: 1fr; gap: calc(var(--u) * 70); align-items: start; }
   .span { width: 100%; grid-template-columns: 1fr; }
-  .row { grid-template-columns: calc(var(--u) * 210) 1fr auto; font-size: calc(var(--u) * 46); }
+  .row { grid-template-columns: calc(var(--u) * 130) 1fr; font-size: calc(var(--u) * 46); }
   #cover .when { flex-wrap: wrap; gap: calc(var(--u) * 20) calc(var(--u) * 40); }
   .bottom { flex-direction: column; align-items: flex-start; }
   .side, #ir .name, .huge { font-size: calc(var(--u) * 124); }
@@ -218,7 +213,7 @@ body.awake #hud { opacity: 1; }
 </section>
 
 <section class="slide" id="table" data-land="far">
-  <h2>타임테이블</h2>
+  <h2>진행 순서</h2>
   <div class="table"></div>
 </section>
 
@@ -344,7 +339,7 @@ body.awake #hud { opacity: 1; }
 </dialog>
 
 <script type="module">
-import { TEAMS, PROGRAM, PROGRAM_2H, START, clock, currentRow, drawKaraoke, duel, shuffle, timetable } from '/1223/logic.js'
+import { TEAMS, PROGRAM, PROGRAM_2H, clock, drawKaraoke, duel, shuffle } from '/1223/logic.js'
 
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -376,17 +371,9 @@ $$('.award input').forEach((el, i) => {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { el.blur(); quake = 1 } })
 })
 
-/* ---------- 타임테이블 ---------- */
-const rows = timetable(START, short ? PROGRAM_2H : PROGRAM)
-function drawTable() {
-  const now = currentRow(rows)
-  $('#table .table').innerHTML = rows.map((r, i) => {
-    const cls = i === now ? 'now' : Date.now() >= r.to ? 'done' : ''
-    return `<div class="row ${cls}"><b class="thin">${r.label}</b><span>${r.name}</span><span class="min">${r.min}분</span></div>`
-  }).join('')
-}
-drawTable()
-setInterval(drawTable, 20_000)
+/* ---------- 진행 순서 ---------- */
+$('#table .table').innerHTML = (short ? PROGRAM_2H : PROGRAM)
+  .map((name, i) => `<div class="row"><b class="thin">${i + 1}</b><span>${name}</span></div>`).join('')
 
 /* ---------- 칩 예시 ---------- */
 let chip = 0
@@ -639,7 +626,6 @@ function show(n, push = true) {
   if (push) history.replaceState(null, '', '#' + s.id)
   $('#page').textContent = `${at + 1} / ${slides.length}`
   if (s.id === 'ring') paintArcs()
-  if (s.id === 'table') drawTable()
   document.activeElement?.blur?.()
 }
 addEventListener('hashchange', () => { const i = slides.findIndex((s) => '#' + s.id === location.hash); if (i >= 0) show(i, false) })

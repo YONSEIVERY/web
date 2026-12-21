@@ -12,24 +12,9 @@ export const TEAMS = [
   'TICKER',
 ]
 
-// 시작 시각이 바뀌면 이 한 줄만 고친다.
-export const START = '2026-12-23T19:00:00+09:00'
-export const PROGRAM = [
-  { name: '피치 가라오케', min: 20 },
-  { name: '킬러 경쟁사 피칭', min: 70 },
-  { name: '휴식', min: 10 },
-  { name: '실전 IR 피칭', min: 60 },
-  { name: '모의 투자', min: 20 },
-  { name: 'VERY 어워즈', min: 30 },
-]
-// 포털에 공지된 19~21시 안에 마칠 때 쓴다(주소 뒤 ?v=2h).
-export const PROGRAM_2H = [
-  { name: '피치 가라오케', min: 15 },
-  { name: '실전 IR 피칭', min: 60 },
-  { name: '휴식', min: 5 },
-  { name: '모의 투자', min: 20 },
-  { name: 'VERY 어워즈', min: 20 },
-]
+export const PROGRAM = ['피치 가라오케', '킬러 경쟁사 피칭', '휴식', '실전 IR 피칭', '모의 투자', 'VERY 어워즈']
+// 2시간 안에 마칠 때 쓴다(주소 뒤 ?v=2h).
+export const PROGRAM_2H = ['피치 가라오케', '실전 IR 피칭', '휴식', '모의 투자', 'VERY 어워즈']
 
 export function random() {
   return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32
@@ -64,25 +49,4 @@ export function duel(order, k) {
 export function clock(ms) {
   const s = Math.max(0, Math.ceil(ms / 1000))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
-}
-
-const KST = new Intl.DateTimeFormat('en', {
-  timeZone: 'Asia/Seoul',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-})
-
-export function timetable(start = START, program = PROGRAM) {
-  let t = new Date(start).getTime()
-  return program.map((p) => {
-    const row = { ...p, from: t, to: t + p.min * 60_000 }
-    t = row.to
-    return { ...row, label: KST.format(row.from), end: KST.format(row.to) }
-  })
-}
-
-/** 지금 진행 중인 순서의 번호. 행사 시간 밖이면 -1. */
-export function currentRow(rows, now = Date.now()) {
-  return rows.findIndex((r) => now >= r.from && now < r.to)
 }
