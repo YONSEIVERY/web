@@ -12,7 +12,7 @@ export default function PortalNotFound() {
     <div className="max-w-2xl">
       <p
         translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+        className="ui-meta text-fg-muted"
       >
         404 · Not Found
       </p>
@@ -27,14 +27,13 @@ export default function PortalNotFound() {
       <div className="mt-10 flex flex-wrap items-center gap-6">
         <Link
           href={'/members' as Route}
-          className="inline-flex w-fit items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+          className="btn btn-secondary"
         >
           포털 홈
-          <span aria-hidden>→</span>
         </Link>
         <Link
           href={'/members/people' as Route}
-          className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+          className="ui-label text-fg-subtle underline hover:text-fg-primary"
         >
           멤버 목록
         </Link>

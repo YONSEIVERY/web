@@ -141,7 +141,7 @@ export function MemberForm({ initial }: { initial: Initial }) {
       </label>
 
       <fieldset className="grid grid-cols-1 gap-6 border-t border-border pt-6">
-        <legend className="-mt-9 mb-1 bg-bg-base px-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+        <legend className="badge">
           비공개 · 어드민 전용
         </legend>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -204,7 +204,7 @@ export function MemberForm({ initial }: { initial: Initial }) {
             defaultChecked={initial.published}
             className="h-4 w-4"
           />
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+          <span className="ui-meta text-fg-muted">
             공개 페이지에 노출
           </span>
         </label>
@@ -224,7 +224,7 @@ export function MemberForm({ initial }: { initial: Initial }) {
 }
 
 const INPUT =
-  'w-full border border-border bg-bg-base px-3 py-2 text-sm text-fg-primary focus:border-fg-primary focus:outline-none'
+  'field field-sm w-full'
 
 function Label({
   children,
@@ -234,7 +234,7 @@ function Label({
   required?: boolean
 }) {
   return (
-    <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+    <span className="ui-meta text-fg-muted">
       {children}
       {required && <span className="ml-1 text-accent">*</span>}
     </span>
@@ -247,7 +247,7 @@ function Submit({ isEdit }: { isEdit: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className="border border-fg-primary px-4 py-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary hover:bg-fg-primary hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary"
     >
       {pending ? '저장 중…' : isEdit ? '저장' : '추가'}
     </button>

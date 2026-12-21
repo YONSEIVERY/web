@@ -136,7 +136,7 @@ function CornerLabel({
   return (
     <span
       translate="no"
-      className={`hero-anim-corner absolute ${pos} z-10 font-mono text-[10px] uppercase tracking-[0.32em] ${color} md:text-xs`}
+      className={`hero-anim-corner absolute ${pos} z-10 eyebrow ${color}`}
       style={{ animationDelay: `${delayMs}ms` }}
     >
       {text}
@@ -391,7 +391,7 @@ function StatCell({
     >
       <span
         translate="no"
-        className="whitespace-nowrap font-display text-[clamp(3.5rem,_10vw,_8rem)] font-bold leading-[0.95] tracking-tight text-fg-primary"
+        className="whitespace-nowrap font-display text-[clamp(3rem,_8vw,_7rem)] font-bold leading-[0.95] tracking-tight text-fg-primary"
       >
         {value}
       </span>
@@ -423,7 +423,7 @@ async function RecruitCtaSection() {
     <section className="relative border-t border-border px-6 py-24 md:px-10 md:py-32">
       <p
         translate="no"
-        className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-accent-text md:text-xs"
+        className="eyebrow flex items-center text-accent-text"
       >
         <span aria-hidden className="mr-3 inline-block h-px w-8 bg-accent" />
         RECRUIT · VOL.{round.cohort} OPEN
@@ -439,10 +439,9 @@ async function RecruitCtaSection() {
       <div className="mt-8">
         <Link
           href="/recruit"
-          className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+          className="btn btn-primary"
         >
           지원하기
-          <span aria-hidden>→</span>
         </Link>
       </div>
     </section>

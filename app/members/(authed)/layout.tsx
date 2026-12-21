@@ -25,13 +25,15 @@ export default async function MembersLayout({
   if (!identity) redirect('/members/login')
 
   return (
-    <div className="min-h-dvh bg-bg-base">
+    <div className="app-shell min-h-dvh bg-bg-base">
       <PortalNav
         isExec={identity.role === 'exec'}
         email={identity.email}
         showInvest={investRound !== null}
       />
-      <main className="px-4 pb-16 pt-20 md:ml-56 md:p-10">{children}</main>
+      <main className="px-4 pb-20 pt-22 md:ml-60 md:px-12 md:py-12">
+        <div className="max-w-5xl">{children}</div>
+      </main>
     </div>
   )
 }

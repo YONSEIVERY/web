@@ -158,13 +158,7 @@ export default async function MemberSignupsPage() {
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MEMBERS · SIGNUPS
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         자율 등록 신청
       </h1>
       <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-fg-subtle">
@@ -191,7 +185,7 @@ export default async function MemberSignupsPage() {
       </div>
 
       {signupErr && (
-        <p className="mt-6 border border-red-400/40 p-4 text-sm text-red-400">
+        <p className="mt-6 rounded-xl bg-red-500/10 p-4 text-sm text-red-400">
           신청 목록을 불러오지 못했습니다. member_signups 테이블과 컬럼
           (status · reviewed_at · reviewed_by)이 배포되었는지 확인하십시오.
         </p>
@@ -200,7 +194,7 @@ export default async function MemberSignupsPage() {
       {/* 0건일 때 표를 그리면 min-w-[960px] 때문에 안내 문구가 화면 밖으로
           밀려 잘린 헤더만 보인다. 빈 상태는 표 없이 문구만 낸다. */}
       {pending.length === 0 ? (
-        <p className="mt-8 border border-border p-12 text-center text-sm text-fg-muted">
+        <p className="card mt-8 p-12 text-center text-sm text-fg-muted">
           대기 중인 신청이 없습니다.
         </p>
       ) : (
@@ -228,25 +222,25 @@ export default async function MemberSignupsPage() {
                   <Td sticky>
                     <p className="font-display font-bold text-fg-primary">
                       {s.name}
-                      <span className="ml-2 font-mono text-[10px] font-normal tracking-[0.2em] text-fg-muted">
+                      <span className="ui-meta ml-2 font-normal text-fg-muted">
                         {s.cohort}기
                       </span>
                     </p>
-                    <p className="mt-1 break-all font-mono text-xs text-fg-muted">
+                    <p className="ui-meta mt-1 break-all text-fg-muted">
                       {s.email}
                     </p>
-                    <p className="mt-0.5 whitespace-nowrap font-mono text-xs text-fg-muted">
+                    <p className="ui-meta mt-0.5 whitespace-nowrap text-fg-muted">
                       {s.phone ?? '-'}
                     </p>
                     {/* 0029 이전 신청 행에는 값이 없다. 빈 값은 줄을 내지 않는다. */}
                     {s.birth && (
-                      <p className="mt-0.5 whitespace-nowrap font-mono text-xs text-fg-muted">
+                      <p className="ui-meta mt-0.5 whitespace-nowrap text-fg-muted">
                         {s.birth}
                       </p>
                     )}
                   </Td>
                   <Td>
-                    <p className="font-mono text-xs">{s.student_id ?? '-'}</p>
+                    <p className="ui-meta">{s.student_id ?? '-'}</p>
                     <p className="mt-1 text-xs">
                       {s.college ? `${s.college} · ` : ''}
                       {s.major ?? '-'}
@@ -256,7 +250,7 @@ export default async function MemberSignupsPage() {
                     <MatchBadge match={match} />
                   </Td>
                   <Td>
-                    <span className="whitespace-nowrap font-mono text-[10px] text-fg-muted">
+                    <span className="ui-meta whitespace-nowrap text-fg-muted">
                       {formatKstDateTime(s.created_at)}
                     </span>
                   </Td>
@@ -285,7 +279,7 @@ export default async function MemberSignupsPage() {
 
       {reviewed.length > 0 && (
         <section className="mt-14">
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+          <h2 className="ui-meta text-fg-muted">
             처리 완료 · {reviewed.length}건
           </h2>
           <div className="mt-4 overflow-x-auto">
@@ -303,13 +297,13 @@ export default async function MemberSignupsPage() {
                   <tr key={s.id} className="border-b border-border align-top">
                     <Td>
                       <span className="text-fg-primary">{s.name}</span>
-                      <span className="ml-2 break-all font-mono text-xs text-fg-muted">
+                      <span className="ui-meta ml-2 break-all text-fg-muted">
                         {s.email}
                       </span>
                     </Td>
                     <Td>
                       <span
-                        className={`font-mono text-[10px] uppercase tracking-[0.28em] ${
+                        className={`ui-meta ${
                           s.status === 'approved'
                             ? 'text-fg-primary'
                             : 'text-fg-muted'
@@ -319,12 +313,12 @@ export default async function MemberSignupsPage() {
                       </span>
                     </Td>
                     <Td>
-                      <span className="break-all font-mono text-xs text-fg-muted">
+                      <span className="ui-meta break-all text-fg-muted">
                         {s.reviewed_by ?? '-'}
                       </span>
                     </Td>
                     <Td>
-                      <span className="whitespace-nowrap font-mono text-[10px] text-fg-muted">
+                      <span className="ui-meta whitespace-nowrap text-fg-muted">
                         {s.reviewed_at ? formatKstDateTime(s.reviewed_at) : '-'}
                       </span>
                     </Td>
@@ -352,7 +346,7 @@ function Count({
   return (
     <span className="flex items-baseline gap-2">
       <span
-        className={`font-mono text-[10px] uppercase tracking-[0.28em] ${tone}`}
+        className={`ui-meta ${tone}`}
       >
         {label}
       </span>
@@ -378,23 +372,23 @@ function Count({
 function MatchBadge({ match }: { match: Match }) {
   if (match.kind === 'email')
     return (
-      <span className="inline-block whitespace-nowrap border border-fg-primary px-2 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-fg-primary">
+      <span className="badge badge-accent">
         합격자 확인
       </span>
     )
   if (match.kind === 'identity')
     return (
       <div>
-        <span className="inline-block max-w-[22ch] border border-border-strong px-2 py-1 text-[11px] leading-snug text-fg-subtle">
+        <span className="inline-block max-w-[22ch] rounded-lg bg-surface-2 px-2 py-1 text-xs leading-snug text-fg-subtle">
           이름 · 전화 일치, 본인 확인 필요
         </span>
-        <p className="mt-1.5 break-all font-mono text-[10px] text-fg-muted">
+        <p className="ui-meta mt-1.5 break-all text-fg-muted">
           지원서 {match.applicationEmail}
         </p>
       </div>
     )
   return (
-    <span className="inline-block whitespace-nowrap border border-red-400/40 px-2 py-1 text-[11px] leading-snug text-red-400">
+    <span className="inline-block whitespace-nowrap rounded-lg bg-red-500/10 px-2 py-1 text-xs leading-snug text-red-400">
       지원서에 없음
     </span>
   )
@@ -412,7 +406,7 @@ function Th({
 }) {
   return (
     <th
-      className={`py-3 pr-4 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted ${
+      className={`py-3 pr-4 ui-meta text-fg-muted ${
         sticky ? STICKY_CELL : ''
       }`}
     >

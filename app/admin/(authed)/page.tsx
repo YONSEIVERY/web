@@ -15,8 +15,7 @@ export default async function AdminDashboard() {
 
   return (
     <div>
-      <p translate="no" className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary">DASHBOARD</p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">오늘의 처리할 일</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">오늘의 처리할 일</h1>
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-10 md:grid-cols-3 md:gap-6 max-w-4xl">
         <Card
@@ -44,8 +43,8 @@ export default async function AdminDashboard() {
 
 function Card({ href, label, count, hint }: { href: string; label: string; count: number; hint: string }) {
   return (
-    <Link href={href as Route} className="block border border-border p-5 hover:border-fg-primary transition-colors md:p-6">
-      <p translate="no" className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">{label}</p>
+    <Link href={href as Route} className="card block p-5 hover:border-fg-primary transition-colors md:p-6">
+      <p translate="no" className="ui-meta text-fg-muted">{label}</p>
       <p className="mt-4 font-display text-4xl text-fg-primary md:text-5xl">{count}</p>
       <p className="mt-4 font-display text-xs text-fg-subtle">{hint}</p>
     </Link>

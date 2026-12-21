@@ -53,11 +53,11 @@ export default async function MyAttendancePage() {
   return (
     <div>
       <Header />
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         {member.name} · Vol.{member.cohort}
       </h1>
 
-      <dl className="mt-8 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
+      <dl className="mt-8 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 lg:grid-cols-6 overflow-hidden rounded-2xl">
         <Stat label="출석" value={summary.present} />
         <Stat label="지각" value={summary.late} />
         <Stat label="결석" value={summary.absent} />
@@ -90,7 +90,7 @@ export default async function MyAttendancePage() {
           {/* 모바일: 카드 리스트 (읽기 전용이라 제목·상태·비고만 쌓는다) */}
           <ul className="mt-8 flex flex-col gap-3 md:hidden">
             {entries.map(({ session, row }) => (
-              <li key={session.id} className="border border-border p-4">
+              <li key={session.id} className="card p-4">
                 <p className="font-display text-sm font-bold text-fg-primary">
                   {sessionTitle(session)}
                 </p>
@@ -163,7 +163,7 @@ function Header() {
   return (
     <p
       translate="no"
-      className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
+      className="ui-label text-fg-primary"
     >
       MEMBERS · MY ATTENDANCE
     </p>
@@ -184,7 +184,7 @@ function Stat({ label, value }: { label: string; value: number }) {
 /** 열 제목이 한글이라 uppercase는 무효고 0.32em 자간은 글자를 흩어놓는다. */
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="font-mono text-[10px] text-fg-muted py-3 pr-4">{children}</th>
+    <th className="ui-meta text-fg-muted py-3 pr-4">{children}</th>
   )
 }
 function Td({ children }: { children: React.ReactNode }) {

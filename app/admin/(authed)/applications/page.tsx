@@ -9,8 +9,7 @@ export default async function ApplicationsPage() {
 
   return (
     <div>
-      <p translate="no" className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary">QUEUE</p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">신청 큐</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">신청 큐</h1>
 
       <div className="mt-10 overflow-x-auto">
       <table className="w-full min-w-[640px] text-sm">
@@ -47,7 +46,7 @@ export default async function ApplicationsPage() {
 }
 
 function Th({ children }: { children: React.ReactNode }) {
-  return <th className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted py-3">{children}</th>
+  return <th className="ui-meta text-fg-muted py-3">{children}</th>
 }
 function Td({ children, colSpan }: { children: React.ReactNode; colSpan?: number }) {
   return <td colSpan={colSpan} className="py-4">{children}</td>

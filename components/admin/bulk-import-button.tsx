@@ -114,7 +114,7 @@ function SubmitButton({ count, exact }: { count: number; exact: boolean }) {
     <button
       type="submit"
       disabled={submitting || count === 0}
-      className="inline-flex min-h-11 items-center border border-fg-primary px-4 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:border-border disabled:text-fg-muted disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-fg-muted"
+      className="btn btn-sm btn-secondary"
     >
       {label}
     </button>

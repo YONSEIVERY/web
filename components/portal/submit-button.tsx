@@ -13,12 +13,10 @@ export function PortalSubmitButton({
   label,
   className,
   pendingLabel = '저장 중…',
-  withArrow = false,
 }: {
   label: string
   className: string
   pendingLabel?: string
-  withArrow?: boolean
 }) {
   const { pending } = useFormStatus()
   return (
@@ -28,7 +26,6 @@ export function PortalSubmitButton({
       className={`${className} ${DISABLED_CLASS}`}
     >
       {pending ? pendingLabel : label}
-      {withArrow && <span aria-hidden>→</span>}
     </button>
   )
 }

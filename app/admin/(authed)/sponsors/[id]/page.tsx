@@ -19,25 +19,17 @@ export default async function AdminSponsorDetailPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        EDIT SPONSOR
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">{sponsor.name}</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">{sponsor.name}</h1>
       <p className="mt-2 text-sm text-fg-subtle">
         <Link href={'/admin/sponsors' as Route} className="underline">
           ← 후원자 목록
         </Link>
       </p>
 
-      <section className="mt-10 max-w-2xl border border-border p-6">
+      <section className="card mt-10 max-w-2xl p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-        >
-          DETAILS
+          className="font-display text-lg font-bold tracking-tight text-fg-primary">
+          기본 정보
         </h2>
         <SponsorForm
           initial={{
@@ -52,12 +44,10 @@ export default async function AdminSponsorDetailPage({
         />
       </section>
 
-      <section className="mt-10 max-w-2xl border border-red-400 p-6">
+      <section className="mt-10 max-w-2xl rounded-2xl border border-red-400/30 bg-red-500/5 p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-red-400"
-        >
-          DANGER · DELETE
+          className="font-display text-lg font-bold tracking-tight text-red-400">
+          삭제
         </h2>
         <p className="mt-2 text-xs text-fg-muted">
           이 후원자를 명단에서 완전히 삭제합니다.

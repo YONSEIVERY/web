@@ -24,6 +24,16 @@ async function clientKey() {
   )
 }
 
+function fail(message: string, field: string): DemodayFormState {
+  return { status: 'error', message, field }
+}
+
+/** 선택 문항의 yes/no. 고르지 않았으면 null로 남겨 불참과 구분한다. */
+function yesNo(formData: FormData, name: string): boolean | null {
+  const v = formData.get(name)
+  return v === 'yes' ? true : v === 'no' ? false : null
+}
+
 function pickArray(formData: FormData, name: string, allowed: Set<string>) {
   return formData
     .getAll(name)
@@ -56,34 +66,37 @@ export async function submitDemodayAttendee(
   const email = String(formData.get('email') ?? '').trim()
   const isVeryAlumniRaw = String(formData.get('is_very_alumni') ?? '').trim()
   const veryCohortRaw = String(formData.get('very_cohort') ?? '').trim()
-  const attendAfterpartyRaw = String(
-    formData.get('attend_afterparty') ?? '',
-  ).trim()
   const role = String(formData.get('role') ?? '').trim()
   const privacyConsent = formData.get('privacy_consent') === 'on'
 
   if (!name || name.length > 80)
-    return { status: 'error', message: '이름을 확인해주세요.' }
+    return fail('이름을 확인해주세요.', 'name')
   if (!affiliation || affiliation.length > 120)
-    return { status: 'error', message: '소속을 확인해주세요.' }
+    return fail('소속을 확인해주세요.', 'affiliation')
   if (!PHONE_RE.test(phone))
-    return { status: 'error', message: '연락처 형식을 확인해주세요.' }
+    return fail('연락처 형식을 확인해주세요.', 'phone')
   if (!EMAIL_RE.test(email))
-    return { status: 'error', message: '이메일 형식을 확인해주세요.' }
+    return fail('이메일 형식을 확인해주세요.', 'email')
   if (isVeryAlumniRaw !== 'yes' && isVeryAlumniRaw !== 'no')
-    return { status: 'error', message: 'VERY 동문 여부를 선택해주세요.' }
+    return fail('VERY 동문 여부를 선택해주세요.', 'is_very_alumni')
   const isVeryAlumni = isVeryAlumniRaw === 'yes'
 
   let veryCohort: number | null = null
   if (isVeryAlumni) {
     veryCohort = Number(veryCohortRaw)
     if (!Number.isInteger(veryCohort) || veryCohort < 1 || veryCohort > 100)
-      return { status: 'error', message: '기수를 1~100 사이로 입력해주세요.' }
+      return fail('기수를 1~100 사이로 입력해주세요.', 'very_cohort')
   }
 
-  let attendAfterparty: boolean | null = null
-  if (attendAfterpartyRaw === 'yes') attendAfterparty = true
-  else if (attendAfterpartyRaw === 'no') attendAfterparty = false
+  const attendAfterparty = yesNo(formData, 'attend_afterparty')
+  const attendNetworking = yesNo(formData, 'attend_networking')
+  const photoConsent = formData.get('photo_consent') === 'on'
+  const oneLiner = String(formData.get('one_liner') ?? '').trim() || null
+  if (oneLiner && oneLiner.length > 20)
+    return fail('한 줄 소개는 20자 이내로 적어주세요.', 'one_liner')
+  const inquiry = String(formData.get('inquiry') ?? '').trim() || null
+  if (inquiry && inquiry.length > 500)
+    return fail('문의 사항은 500자 이내로 적어주세요.', 'inquiry')
 
   const allowedPurposes = new Set(current.form_choices.purposes)
   const allowedRoles = new Set(current.form_choices.roles)
@@ -91,10 +104,10 @@ export async function submitDemodayAttendee(
 
   const purposes = pickArray(formData, 'purposes', allowedPurposes)
   if (purposes.length === 0)
-    return { status: 'error', message: '참가 목적을 최소 1개 선택해주세요.' }
+    return fail('참가 목적을 최소 1개 선택해주세요.', 'purposes')
 
   if (!allowedRoles.has(role))
-    return { status: 'error', message: '역할을 선택해주세요.' }
+    return fail('역할을 선택해주세요.', 'role')
 
   const referralSources = pickArray(formData, 'referral_sources', allowedSources)
 
@@ -112,7 +125,7 @@ export async function submitDemodayAttendee(
     }
 
   const attendeeId = crypto.randomUUID()
-  const { error } = await supabaseService.from('demoday_attendees').insert({
+  const row = {
     id: attendeeId,
     event_id: current.id,
     name,
@@ -126,7 +139,19 @@ export async function submitDemodayAttendee(
     role,
     referral_sources: referralSources,
     privacy_consent: true,
+  }
+  let { error } = await supabaseService.from('demoday_attendees').insert({
+    ...row,
+    one_liner: oneLiner,
+    attend_networking: attendNetworking,
+    photo_consent: photoConsent,
+    inquiry,
   })
+  // 0039가 아직 적용되지 않은 DB. 새 칸 때문에 신청 자체를 잃지 않도록
+  // 기존 칸만으로 다시 저장한다. 새 칸의 값은 알림 메일에 실린다.
+  if (error?.code === 'PGRST204') {
+    ;({ error } = await supabaseService.from('demoday_attendees').insert(row))
+  }
   if (error) {
     console.error('submitDemodayAttendee insert failed', error)
     return { status: 'error', message: '저장에 실패했습니다.' }
@@ -147,6 +172,10 @@ export async function submitDemodayAttendee(
     purposes,
     role,
     referralSources,
+    oneLiner,
+    attendNetworking,
+    photoConsent,
+    inquiry,
   })
 
   return { status: 'success' }

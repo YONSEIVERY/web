@@ -1,9 +1,11 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Route } from 'next'
+import veryMark from '@/public/brand/very-mark.png'
 import { LogoutButton } from '@/components/portal/logout-button'
 
 type NavItem = { href: Route; label: string }
@@ -57,21 +59,21 @@ export function PortalNav({
   return (
     <>
       {/* Desktop: fixed left sidebar */}
-      <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col gap-1 border-r border-border p-6 md:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col gap-0.5 overflow-y-auto border-r border-border bg-white/[0.02] px-4 py-6 md:flex">
         <Brand className="mb-6" />
         <NavList isExec={isExec} showInvest={showInvest} pathname={pathname} />
         <LogoutButton email={email} />
       </aside>
 
       {/* Mobile: top bar with hamburger */}
-      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg-base px-4 md:hidden">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg-base/90 px-4 backdrop-blur-md md:hidden">
         <Brand />
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="메뉴 열기"
           aria-expanded={open}
-          className="-mr-2 flex h-10 w-10 items-center justify-center text-fg-primary"
+          className="-mr-2 flex h-11 w-11 items-center justify-center text-fg-primary"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -86,14 +88,14 @@ export function PortalNav({
             className="fixed inset-0 z-40 bg-black/60"
             aria-hidden="true"
           />
-          <nav className="fixed inset-y-0 left-0 z-50 flex w-64 flex-col gap-1 border-r border-border bg-bg-base p-6">
+          <nav className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col gap-0.5 overflow-y-auto border-r border-border bg-surface px-4 py-5">
             <div className="mb-6 flex items-center justify-between">
               <Brand />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="메뉴 닫기"
-                className="-mr-2 flex h-10 w-10 items-center justify-center text-fg-primary"
+                className="-mr-2 flex h-11 w-11 items-center justify-center text-fg-primary"
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -141,13 +143,7 @@ function NavList({
       ))}
       {isExec && (
         <>
-          <p
-            translate="no"
-            className="mb-1 mt-6 flex items-center pl-3 font-mono text-[9px] uppercase tracking-[0.32em] text-fg-muted"
-          >
-            <span aria-hidden className="mr-2 inline-block h-px w-4 bg-fg-muted" />
-            EXEC
-          </p>
+          <p className="ui-meta mb-1 mt-7 px-3 text-fg-muted">임원진</p>
           {EXEC_ITEMS.map((item) => (
             <NavLink
               key={item.href}
@@ -164,11 +160,9 @@ function NavList({
 
 function Brand({ className = '' }: { className?: string }) {
   return (
-    <p
-      translate="no"
-      className={`font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary ${className}`}
-    >
-      VERY · MEMBERS
+    <p className={`flex items-center gap-2.5 px-3 ${className}`}>
+      <Image src={veryMark} alt="VERY" className="h-4 w-auto" />
+      <span className="ui-meta text-fg-muted">학회원 포털</span>
     </p>
   )
 }
@@ -195,10 +189,10 @@ function NavLink({
       onMouseEnter={() => setHovered(true)}
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
-      className={`flex min-h-11 items-center border-l-2 pl-3 pr-2 font-mono text-xs uppercase tracking-[0.28em] transition-colors ${
+      className={`flex min-h-11 items-center rounded-xl px-3 font-display text-[0.9375rem] transition-colors md:min-h-10 ${
         active
-          ? 'border-fg-primary bg-fg-primary/[0.04] text-fg-primary'
-          : 'border-transparent text-fg-subtle hover:text-fg-primary'
+          ? 'bg-surface-2 font-semibold text-fg-primary'
+          : 'text-fg-subtle hover:bg-white/5 hover:text-fg-primary'
       }`}
     >
       {item.label}

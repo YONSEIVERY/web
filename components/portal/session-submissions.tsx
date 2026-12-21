@@ -67,14 +67,9 @@ export async function SessionSubmissions({
 
   return (
     <section className="mt-14 border-t border-border pt-10">
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
-      >
-        SUBMISSIONS · {all.length}
-      </p>
-      <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-fg-primary md:text-2xl">
+      <h2 className="flex items-baseline gap-2 font-display text-xl font-bold tracking-tight text-fg-primary md:text-2xl">
         발표자료 제출
+        <span className="ui-meta font-medium text-fg-muted">{all.length}</span>
       </h2>
 
       {session.submission_due && (
@@ -93,7 +88,7 @@ export async function SessionSubmissions({
       )}
 
       {closed ? (
-        <p className="mt-6 border border-border px-5 py-4 font-display text-sm text-fg-muted">
+        <p className="card mt-6 px-5 py-4 font-display text-sm text-fg-muted">
           제출이 마감되었습니다. 늦은 제출이 필요하면 임원진에게 문의해주세요.
         </p>
       ) : (
@@ -116,7 +111,7 @@ export async function SessionSubmissions({
           const ext = fileExt(s.file_name)
           const size = formatFileSize(s.file_size)
           return (
-            <li key={s.id} className="border border-border p-5">
+            <li key={s.id} className="card p-5">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="font-display text-sm font-bold text-fg-primary">
                   {s.submitter_name}
@@ -124,12 +119,12 @@ export async function SessionSubmissions({
                 {s.team_label && (
                   <span
                     translate="no"
-                    className="border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle"
+                    className="badge"
                   >
                     {s.team_label}
                   </span>
                 )}
-                <span className="font-mono text-[10px] text-fg-muted">
+                <span className="ui-meta text-fg-muted">
                   {formatKstDateTime(s.created_at)}
                 </span>
                 {(isMine || viewerIsExec) && (
@@ -158,9 +153,9 @@ export async function SessionSubmissions({
                 <span
                   translate="no"
                   aria-hidden
-                  className="font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted"
+                  className="ui-meta text-fg-muted"
                 >
-                  {ext || 'FILE'}
+                  {(ext || 'file').toUpperCase()}
                 </span>
                 {url ? (
                   <a
@@ -175,7 +170,7 @@ export async function SessionSubmissions({
                   </span>
                 )}
                 {size && (
-                  <span className="font-mono text-[10px] text-fg-muted">
+                  <span className="ui-meta text-fg-muted">
                     {size}
                   </span>
                 )}
@@ -185,9 +180,9 @@ export async function SessionSubmissions({
                 <div className="mt-5 border-t border-border pt-4">
                   <p
                     translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
+                    className="ui-meta text-fg-muted"
                   >
-                    FEEDBACK · 학회장단
+                    학회장단 피드백
                   </p>
                   <ul className="mt-3 space-y-3">
                     {(feedback.get(s.id) ?? []).map((f) => (
@@ -196,7 +191,7 @@ export async function SessionSubmissions({
                           <span className="font-display text-xs font-bold text-fg-primary">
                             {f.author_name}
                           </span>
-                          <span className="font-mono text-[10px] text-fg-muted">
+                          <span className="ui-meta text-fg-muted">
                             {formatKstDateTime(f.created_at)}
                           </span>
                           {viewerIsLead && (
@@ -222,7 +217,7 @@ export async function SessionSubmissions({
           )
         })}
         {visible.length === 0 && (
-          <li className="border border-border p-8 text-center font-display text-sm text-fg-muted">
+          <li className="card p-8 text-center font-display text-sm text-fg-muted">
             {viewerIsExec || session.submissions_visible
               ? '아직 제출된 자료가 없습니다.'
               : '아직 제출하지 않으셨습니다.'}
@@ -231,17 +226,17 @@ export async function SessionSubmissions({
       </ul>
 
       {viewerIsExec && (
-        <div className="mt-8 border border-border p-5">
+        <div className="card mt-8 p-5">
           <p
             translate="no"
-            className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
+            className="ui-meta text-fg-muted"
           >
             미제출 · {missing.length}
           </p>
           <p className="mt-3 font-display text-sm text-fg-subtle">
             {missing.length > 0 ? missing.join(', ') : '전원 제출했습니다.'}
           </p>
-          <p className="mt-3 font-mono text-[10px] text-fg-muted">
+          <p className="ui-meta mt-3 text-fg-muted">
             임원진에게만 보입니다
           </p>
         </div>

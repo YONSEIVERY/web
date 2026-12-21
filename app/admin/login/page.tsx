@@ -14,13 +14,10 @@ export default async function LoginPage({
   const { error } = await searchParams
   return (
     <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="w-full max-w-sm border border-border p-10">
-        <p translate="no" className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs">
-          VERY · ADMIN
-        </p>
-        <h1 className="mt-4 font-display text-2xl text-fg-primary">로그인</h1>
+      <div className="card w-full max-w-sm p-10">
+        <h1 className="font-display text-2xl text-fg-primary">로그인</h1>
         {error === 'unauthorized' && (
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.24em] text-red-400">
+          <p className="ui-label mt-4 text-red-400">
             ▲ 화이트리스트에 등록되지 않은 계정입니다.
           </p>
         )}

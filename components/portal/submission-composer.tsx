@@ -16,7 +16,7 @@ import {
 } from '@/lib/portal/files'
 
 const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
+  'field w-full'
 
 /**
  * 발표자료 제출 폼 (학회원). 업로드는 세션 자료와 같은 서명 티켓 경로를
@@ -91,10 +91,10 @@ export function SubmissionComposer({ sessionId }: { sessionId: string }) {
   }
 
   return (
-    <div className="border border-border p-5">
+    <div className="card p-5">
       <p
         translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
+        className="ui-label text-fg-primary"
       >
         발표자료 제출
       </p>
@@ -133,13 +133,13 @@ export function SubmissionComposer({ sessionId }: { sessionId: string }) {
           type="file"
           accept={FILE_ACCEPT}
           onChange={(e) => pick(e.target.files)}
-          className="block flex-1 font-display text-xs text-fg-subtle file:mr-3 file:border file:border-border file:bg-transparent file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.24em] file:text-fg-primary"
+          className="file-pick block flex-1"
         />
         <button
           type="button"
           onClick={submit}
           disabled={pending}
-          className="border border-fg-primary px-5 py-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn btn-sm btn-primary"
         >
           {pending ? '제출 중…' : '제출'}
         </button>

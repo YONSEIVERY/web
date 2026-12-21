@@ -7,7 +7,7 @@ import { getSiteConfig } from '@/lib/data/site-config'
 import { getPortalIdentity } from '@/lib/portal/auth'
 import { getAdminTier } from '@/lib/admin/is-admin'
 import { getSessionById, SESSION_KIND_LABELS } from '@/lib/portal/queries'
-import { formatKstDateTime } from '@/lib/utils/format-date'
+import { formatKstRange } from '@/lib/utils/format-date'
 import { Markdown } from '@/components/portal/markdown'
 import { SessionPosts } from '@/components/portal/session-posts'
 import { SessionMaterials } from '@/components/portal/session-materials'
@@ -52,12 +52,12 @@ export default async function MemberSessionPage({
     <div className="max-w-3xl">
       <p
         translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
+        className="ui-meta text-fg-muted"
       >
-        VOL.{session.cohort} · {SESSION_KIND_LABELS[session.kind]}
-        {session.week !== null && ` · W${String(session.week).padStart(2, '0')}`}
+        {session.cohort}기 {SESSION_KIND_LABELS[session.kind]}
+        {session.week !== null && ` ${session.week}주차`}
       </p>
-      <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
+      <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         {session.title}
       </h1>
 
@@ -65,9 +65,9 @@ export default async function MemberSessionPage({
         session.location ||
         session.speaker ||
         session.location_note) && (
-        <dl className="mt-6 grid grid-cols-1 gap-2 border border-border p-5 text-sm sm:grid-cols-2">
+        <dl className="card mt-6 grid grid-cols-1 gap-2 p-5 text-sm sm:grid-cols-2">
           {session.event_date && (
-            <MetaRow label="일시" value={formatKstDateTime(session.event_date)} />
+            <MetaRow label="일시" value={formatKstRange(session.event_date, null)} />
           )}
           {session.location && (
             <MetaRow label="장소" value={session.location} />
@@ -114,17 +114,17 @@ export default async function MemberSessionPage({
         </Suspense>
       )}
 
-      <div className="mt-12 flex flex-wrap gap-6">
+      <div className="mt-12 flex flex-wrap gap-3">
         <Link
           href={`/members?cohort=${session.cohort}` as Route}
-          className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+          className="btn btn-sm btn-secondary"
         >
-          ← 목록으로
+          목록으로
         </Link>
         {isExec && (
           <Link
             href={`/members/manage/sessions/${session.id}` as Route}
-            className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+            className="btn btn-sm btn-secondary"
           >
             편집
           </Link>
@@ -147,10 +147,10 @@ function SessionPostsFallback() {
     >
       <span className="sr-only">불러오는 중</span>
       <div aria-hidden>
-        <div className="h-3 w-40 bg-border/30" />
-        <div className="mt-3 h-7 w-40 bg-border/30 md:h-8" />
-        <div className="mt-6 h-24 border border-border" />
-        <div className="mt-8 h-28 border border-border" />
+        <div className="h-3 w-40 rounded-md bg-surface-2/60" />
+        <div className="mt-3 h-7 w-40 rounded-md bg-surface-2/60 md:h-8" />
+        <div className="card mt-6 h-24" />
+        <div className="card mt-8 h-28" />
       </div>
     </div>
   )
@@ -161,7 +161,7 @@ function MetaRow({ label, value }: { label: string; value: string }) {
     <div className="flex gap-3">
       <dt
         translate="no"
-        className="w-12 shrink-0 font-mono text-[10px] uppercase tracking-[0.24em] text-fg-muted leading-6"
+        className="ui-meta w-12 shrink-0 text-fg-muted"
       >
         {label}
       </dt>

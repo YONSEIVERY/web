@@ -11,13 +11,13 @@ export default function AdminLoading() {
     <div role="status" className="motion-safe:animate-pulse">
       <span className="sr-only">불러오는 중</span>
       <div aria-hidden>
-        <div className="h-3 w-40 border border-border bg-border/30" />
-        <div className="mt-3 h-9 w-64 border border-border bg-border/30 md:h-10 md:w-80" />
-        <ul className="mt-10 flex flex-col gap-px border border-border bg-border">
+        <div className="h-3 w-40 rounded-lg bg-surface-2/60" />
+        <div className="mt-3 h-9 w-64 md:h-10 md:w-80 rounded-lg bg-surface-2/60" />
+        <ul className="mt-10 flex flex-col gap-px overflow-hidden rounded-2xl border border-border bg-border">
           {SKELETON_ROWS.map((row) => (
-            <li key={row} className="flex flex-col gap-3 bg-bg-base p-5">
-              <div className="h-2.5 w-24 bg-border/30" />
-              <div className="h-4 w-2/3 bg-border/30" />
+            <li key={row} className="flex flex-col gap-3 bg-surface p-5">
+              <div className="h-2.5 w-24 rounded-md bg-surface-2/60" />
+              <div className="h-4 w-2/3 rounded-md bg-surface-2/60" />
             </li>
           ))}
         </ul>

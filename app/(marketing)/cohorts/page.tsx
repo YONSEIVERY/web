@@ -20,7 +20,7 @@ export default async function CohortsIndexPage() {
       <section className="about-hero relative px-6 pb-16 pt-24 md:px-10 md:pb-24 md:pt-32">
         <p
           translate="no"
-          className="about-anim-eyebrow flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+          className="eyebrow about-anim-eyebrow flex items-center text-fg-muted"
         >
           <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
           Members · Archive
@@ -32,7 +32,7 @@ export default async function CohortsIndexPage() {
         </h1>
         <p
           translate="no"
-          className="about-anim-subline mt-8 max-w-[58ch] font-display text-sm italic lowercase tracking-[0.12em] text-fg-subtle md:mt-10 md:text-base"
+          className="about-anim-subline mt-8 max-w-[58ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
         >
           매 학기 지반을 함께 다진 사람들의 기록.
         </p>
@@ -60,13 +60,13 @@ export default async function CohortsIndexPage() {
                     </span>
                     <span
                       translate="no"
-                      className="col-span-4 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:col-span-2 md:text-xs"
+                      className="ui-meta col-span-4 text-fg-muted md:col-span-2"
                     >
                       {c.count}명
                     </span>
                     <span
                       translate="no"
-                      className="col-span-4 flex items-center justify-end gap-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted transition-colors group-hover:text-fg-primary md:col-span-8 md:justify-end md:text-xs"
+                      className="eyebrow col-span-4 flex items-center justify-end gap-2 text-fg-muted transition-colors group-hover:text-fg-primary md:col-span-8 md:justify-end"
                     >
                       Members
                       <span aria-hidden>→</span>

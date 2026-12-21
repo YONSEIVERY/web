@@ -40,7 +40,7 @@ export async function SiteFooter() {
           </p>
           <p
             translate="no"
-            className="mt-6 font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+            className="eyebrow mt-6 text-fg-muted"
           >
             VOL.{siteConfig.cohort} / {endYear}-{semesterDigit} · EST. {siteConfig.sinceYear}
           </p>
@@ -53,7 +53,7 @@ export async function SiteFooter() {
                 <Link
                   href={item.href as Route}
                   translate="no"
-                  className="font-mono text-[11px] uppercase tracking-[0.28em] text-fg-subtle transition-colors hover:text-fg-primary"
+                  className="eyebrow text-fg-subtle transition-colors hover:text-fg-primary"
                 >
                   {item.monoLabel}
                 </Link>
@@ -68,7 +68,7 @@ export async function SiteFooter() {
               <a
                 href={`mailto:${SITE.email}`}
                 translate="no"
-                className="break-all font-mono text-[11px] uppercase tracking-[0.28em] text-fg-subtle transition-colors hover:text-fg-primary"
+                className="ui-meta break-all text-fg-subtle transition-colors hover:text-fg-primary"
               >
                 {SITE.email}
               </a>
@@ -79,7 +79,7 @@ export async function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 translate="no"
-                className="font-mono text-[11px] uppercase tracking-[0.28em] text-fg-subtle transition-colors hover:text-fg-primary"
+                className="eyebrow text-fg-subtle transition-colors hover:text-fg-primary"
               >
                 @VERY_YONSEI
               </a>
@@ -96,7 +96,7 @@ export async function SiteFooter() {
             </p>
             <p
               translate="no"
-              className="mt-3 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+              className="eyebrow mt-3 text-fg-muted"
             >
               SEOUL, KR
             </p>
@@ -110,20 +110,20 @@ export async function SiteFooter() {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <p
             translate="no"
-            className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+            className="eyebrow text-fg-muted"
           >
             © {startYear}-{endYear} VERY · All rights reserved
           </p>
           <Link
             href="/privacy"
-            className="font-mono text-[10px] tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="ui-meta text-fg-muted transition-colors hover:text-fg-primary"
           >
             개인정보처리방침
           </Link>
         </div>
         <p
           translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+          className="eyebrow text-fg-muted"
         >
           YONSEI UNIVERSITY · ENTREPRENEURSHIP SOCIETY
         </p>
@@ -145,7 +145,7 @@ function FooterColumn({
     <div className={`col-span-6 min-w-0 ${mdSpan}`}>
       <p
         translate="no"
-        className="flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+        className="eyebrow flex items-center text-fg-primary"
       >
         <span aria-hidden className="mr-3 inline-block h-px w-6 bg-fg-primary" />
         {label}

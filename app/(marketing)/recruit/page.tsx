@@ -42,7 +42,7 @@ export default async function RecruitPage() {
           <div className="col-span-12 md:col-span-8 md:col-start-3">
             <p
               translate="no"
-              className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+              className="eyebrow flex items-center text-fg-muted"
             >
               <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
               {heroEyebrow}
@@ -59,7 +59,7 @@ export default async function RecruitPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 translate="no"
-                className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+                className="btn btn-secondary"
               >
                 @VERY_YONSEI
                 <span aria-hidden>↗</span>
@@ -67,7 +67,7 @@ export default async function RecruitPage() {
               <Link
                 href="/contact"
                 translate="no"
-                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+                className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
               >
                 CONTACT
                 <span aria-hidden>→</span>
@@ -93,7 +93,7 @@ export default async function RecruitPage() {
         <div className="col-span-12 md:col-span-8 md:col-start-3">
           <p
             translate="no"
-            className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+            className="eyebrow flex items-center text-fg-muted"
           >
             <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
             {heroEyebrow}
@@ -121,7 +121,7 @@ export default async function RecruitPage() {
               <li key={step} className="flex items-start gap-4">
                 <span
                   translate="no"
-                  className="mt-0.5 font-mono text-[11px] tracking-[0.2em] text-fg-muted"
+                  className="eyebrow mt-0.5 text-fg-muted"
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -135,7 +135,7 @@ export default async function RecruitPage() {
             href={RECRUIT.howTo.formTemplateUrl}
             download={RECRUIT.howTo.formTemplateDownloadName}
             translate="no"
-            className="mt-8 inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary mt-8"
           >
             {RECRUIT.howTo.formTemplateLabel}
             <span aria-hidden>↓</span>
@@ -149,7 +149,7 @@ export default async function RecruitPage() {
           <h2 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
             {RECRUIT.notice.title}
           </h2>
-          <ul className="mt-8 max-w-2xl border border-border p-6 md:p-8">
+          <ul className="card mt-8 max-w-2xl p-6 md:p-8">
             {RECRUIT.notice.items.map((item) => (
               <li
                 key={item}
@@ -187,12 +187,12 @@ function ScheduleSection() {
         <h2 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
           {RECRUIT.schedule.title}
         </h2>
-        <dl className="mt-8 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+        <dl className="mt-8 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-5 overflow-hidden rounded-2xl">
           {RECRUIT.schedule.items.map((item) => (
             <div key={item.mono} className="bg-bg-base p-5">
               <dt
                 translate="no"
-                className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
+                className="eyebrow text-fg-muted"
               >
                 {item.mono}
               </dt>
@@ -226,11 +226,11 @@ function Countdown({
   return (
     <a
       href="#apply"
-      className="group mt-8 inline-flex items-baseline gap-4 border border-border px-5 py-3 transition-colors hover:border-fg-primary md:mt-10"
+      className="card group mt-8 inline-flex items-baseline gap-4 px-5 py-3 transition-colors hover:border-fg-primary md:mt-10"
     >
       <span
         translate="no"
-        className={`font-mono text-xs uppercase tracking-[0.28em] ${
+        className={`ui-label font-bold ${
           urgent ? 'text-accent-text' : 'text-fg-primary'
         }`}
       >
@@ -243,7 +243,7 @@ function Countdown({
       )}
       <span
         aria-hidden
-        className="font-mono text-xs text-fg-muted transition-transform group-hover:translate-x-1"
+        className="ui-meta text-fg-muted transition-transform group-hover:translate-x-1"
       >
         →
       </span>

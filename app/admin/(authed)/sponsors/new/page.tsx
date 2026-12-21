@@ -7,13 +7,7 @@ export const dynamic = 'force-dynamic'
 export default function NewSponsorPage() {
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        NEW SPONSOR
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         후원자 추가
       </h1>
       <p className="mt-2 text-sm text-fg-subtle">

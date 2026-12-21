@@ -69,13 +69,7 @@ export default async function PeoplePage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MEMBERS · PEOPLE
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         Vol.{cohort} 멤버 · {members.length}명
       </h1>
 
@@ -83,7 +77,7 @@ export default async function PeoplePage({
         {isArchive ? (
           <Link
             href={'/members/people' as Route}
-            className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+            className="ui-label text-fg-subtle underline hover:text-fg-primary"
           >
             ← {siteConfig.cohort}기로 돌아가기
           </Link>
@@ -92,7 +86,7 @@ export default async function PeoplePage({
           cohort > 1 && (
             <Link
               href={`/members/people?cohort=${cohort - 1}` as Route}
-              className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+              className="ui-label text-fg-subtle underline hover:text-fg-primary"
             >
               {cohort - 1}기 보기
             </Link>
@@ -102,14 +96,14 @@ export default async function PeoplePage({
 
       {/* 본인 소개가 비어 있으면 작성 유도 */}
       {!isArchive && myEntry && !myEntry.hasIntro && (
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-border p-5">
+        <div className="card mt-8 flex flex-wrap items-center justify-between gap-4 p-5">
           <p className="font-display text-sm text-fg-subtle">
             아직 {myEntry.name}님의 소개가 비어 있습니다. 동기들이 가장 먼저
             읽는 페이지입니다.
           </p>
           <Link
             href={'/members/profile' as Route}
-            className="whitespace-nowrap border border-fg-primary px-4 py-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+            className="btn btn-sm btn-secondary"
           >
             내 소개 쓰기
           </Link>
@@ -154,13 +148,13 @@ function MemberSections({
     <div className="mt-10 space-y-12">
       {sections.map((s) => (
         <section key={s.label}>
-          <h2 className="flex items-baseline gap-3 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+          <h2 className="flex items-baseline gap-2 font-display text-lg font-bold tracking-tight text-fg-primary">
             {s.label}
-            <span translate="no" className="tabular-nums">
+            <span className="ui-meta font-medium text-fg-muted">
               {s.list.length}
             </span>
           </h2>
-          <ul className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {s.list.map((m) => (
               <MemberCard
                 key={m.id}
@@ -187,10 +181,10 @@ function MemberCard({
   introPhotoUrl: string | null
 }) {
   return (
-    <li className="bg-bg-base">
+    <li>
       <Link
         href={`/members/people/${m.id}` as Route}
-        className="flex h-full flex-col gap-4 p-5 transition-colors hover:bg-fg-primary/[0.03]"
+        className="card flex h-full flex-col gap-4 p-5 transition-colors hover:border-border-strong hover:bg-surface-2"
       >
         <div className="flex items-center gap-4">
           {introPhotoUrl ? (
@@ -200,7 +194,7 @@ function MemberCard({
               src={introPhotoUrl}
               alt=""
               loading="lazy"
-              className="h-14 w-14 shrink-0 border border-border object-cover"
+              className="h-14 w-14 shrink-0 object-cover rounded-full"
             />
           ) : m.photo_url ? (
             <Image
@@ -208,12 +202,12 @@ function MemberCard({
               alt=""
               width={56}
               height={56}
-              className="h-14 w-14 shrink-0 border border-border object-cover"
+              className="h-14 w-14 shrink-0 object-cover rounded-full"
             />
           ) : (
             <span
               aria-hidden
-              className="flex h-14 w-14 shrink-0 items-center justify-center border border-border bg-border/30 font-display text-lg font-bold text-fg-muted"
+              className="flex h-14 w-14 shrink-0 items-center justify-center font-display text-lg font-bold text-fg-muted rounded-full bg-surface-2"
             >
               {m.name.slice(0, 1)}
             </span>
@@ -222,7 +216,7 @@ function MemberCard({
             <p className="font-display text-base font-bold tracking-tight text-fg-primary">
               {m.name}
               {LABELED_TIERS.includes(m.role_tier) && m.role_label && (
-                <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.2em] text-fg-muted">
+                <span className="ui-meta ml-2 text-fg-muted">
                   {m.role_label}
                 </span>
               )}

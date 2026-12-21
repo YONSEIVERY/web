@@ -25,13 +25,7 @@ export default async function AdminDemodayAttendeesPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        DEMODAY · VOL.{event.volume} · ATTENDEES
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         신청자 명단 · 총 {attendees.length}명
       </h1>
       <p className="mt-2 text-sm text-fg-subtle">
@@ -50,7 +44,7 @@ export default async function AdminDemodayAttendeesPage({
       </div>
 
       <div className="mt-10 overflow-x-auto">
-      <table className="w-full min-w-[1080px] text-sm">
+      <table className="w-full min-w-[1560px] text-sm">
         <thead className="border-b border-border">
           <tr className="text-left">
             <Th>접수</Th>
@@ -63,6 +57,10 @@ export default async function AdminDemodayAttendeesPage({
             <Th>뒷풀이</Th>
             <Th>목적</Th>
             <Th>알게된 경로</Th>
+            <Th>한 줄 소개</Th>
+            <Th>네트워킹</Th>
+            <Th>촬영 동의</Th>
+            <Th>문의</Th>
           </tr>
         </thead>
         <tbody>
@@ -90,11 +88,21 @@ export default async function AdminDemodayAttendeesPage({
               </Td>
               <Td>{a.purposes.join(', ')}</Td>
               <Td>{a.referral_sources.join(', ')}</Td>
+              <Td>{a.one_liner ?? '-'}</Td>
+              <Td>
+                {a.attend_networking == null
+                  ? '-'
+                  : a.attend_networking
+                    ? '참여'
+                    : '불참'}
+              </Td>
+              <Td>{a.photo_consent ? '동의' : '-'}</Td>
+              <Td>{a.inquiry ?? '-'}</Td>
             </tr>
           ))}
           {attendees.length === 0 && (
             <tr>
-              <Td colSpan={10}>
+              <Td colSpan={14}>
                 <p className="py-12 text-center text-fg-muted">
                   아직 신청자가 없습니다.
                 </p>
@@ -110,7 +118,7 @@ export default async function AdminDemodayAttendeesPage({
 
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted py-3 pr-4">
+    <th className="ui-meta text-fg-muted py-3 pr-4">
       {children}
     </th>
   )

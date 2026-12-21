@@ -33,11 +33,11 @@ export default async function AdminDemodayDetailPage({
     <div>
       <p
         translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
+        className="ui-label text-fg-primary"
       >
         DEMODAY · VOL.{event.volume}
       </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">
+      <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">
         {event.semester} · {event.is_current ? '현재 회차' : '과거 회차'}
       </h1>
       <p className="mt-2 text-sm text-fg-subtle">
@@ -54,12 +54,10 @@ export default async function AdminDemodayDetailPage({
       </p>
 
       <section className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 max-w-5xl">
-        <div className="border border-border p-6">
+        <div className="card p-6">
           <h2
-            translate="no"
-            className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-          >
-            STATUS
+            className="font-display text-lg font-bold tracking-tight text-fg-primary">
+            상태
           </h2>
           <DemodayToggles
             id={event.id}
@@ -69,12 +67,10 @@ export default async function AdminDemodayDetailPage({
           />
         </div>
 
-        <div className="border border-border p-6">
+        <div className="card p-6">
           <h2
-            translate="no"
-            className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-          >
-            POSTER
+            className="font-display text-lg font-bold tracking-tight text-fg-primary">
+            포스터
           </h2>
           {event.poster_url ? (
             <div className="mt-4">
@@ -82,7 +78,7 @@ export default async function AdminDemodayDetailPage({
               <img
                 src={event.poster_url}
                 alt="현재 포스터"
-                className="max-h-64 border border-border"
+                className="max-h-64 rounded-xl"
               />
             </div>
           ) : (
@@ -92,12 +88,10 @@ export default async function AdminDemodayDetailPage({
         </div>
       </section>
 
-      <section className="mt-10 max-w-5xl border border-border p-6">
+      <section className="card mt-10 max-w-5xl p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-        >
-          GROUP PHOTO
+          className="font-display text-lg font-bold tracking-tight text-fg-primary">
+          단체사진
         </h2>
         <p className="mt-2 text-xs text-fg-muted">
           지난 회차 단체사진. 마케팅 페이지 회차 목록에 노출됩니다.
@@ -108,7 +102,7 @@ export default async function AdminDemodayDetailPage({
             <img
               src={event.group_photo_url}
               alt="현재 단체사진"
-              className="max-h-64 border border-border"
+              className="max-h-64 rounded-xl"
             />
           </div>
         ) : (
@@ -117,12 +111,10 @@ export default async function AdminDemodayDetailPage({
         <GroupPhotoUploadForm id={event.id} />
       </section>
 
-      <section className="mt-10 max-w-5xl border border-border p-6">
+      <section className="card mt-10 max-w-5xl p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-        >
-          DETAILS
+          className="font-display text-lg font-bold tracking-tight text-fg-primary">
+          기본 정보
         </h2>
         <EditDemodayForm
           id={event.id}
@@ -138,12 +130,10 @@ export default async function AdminDemodayDetailPage({
         />
       </section>
 
-      <section className="mt-10 max-w-5xl border border-red-400 p-6">
+      <section className="mt-10 max-w-5xl rounded-2xl border border-red-400/30 bg-red-500/5 p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-red-400"
-        >
-          DANGER · DELETE
+          className="font-display text-lg font-bold tracking-tight text-red-400">
+          삭제
         </h2>
         <p className="mt-2 text-xs text-fg-muted">
           이 회차를 삭제하면 연결된 신청자 명단도 함께 삭제됩니다.

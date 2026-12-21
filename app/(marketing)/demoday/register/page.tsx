@@ -1,10 +1,14 @@
 import { pageMeta } from '@/lib/content/shared-metadata'
 import type { Route } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getCurrentDemoday, isDemodayEnded } from '@/lib/demoday/queries'
-import { formatKstDateTime } from '@/lib/utils/format-date'
+import { formatKstRange } from '@/lib/utils/format-date'
+import { SITE } from '@/lib/content/site'
+import { DemodayTimetable } from '@/components/site/demoday-timetable'
 import { DemodayAttendeeForm } from '@/components/forms/demoday-attendee-form'
+import stagePhoto from '@/public/photos/vol43-demoday.jpg'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,38 +26,25 @@ export default async function DemodayRegisterPage() {
   if (!current.register_open || isDemodayEnded(current)) {
     return (
       <main className="pt-14 md:pt-16">
-        <section className="relative px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
-          <p
-            translate="no"
-            className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
-          >
-            <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
-            Demoday · Vol.{current.volume}
-          </p>
-          <h1 className="mt-8 font-display text-[clamp(2rem,_5vw,_3.5rem)] font-bold leading-tight tracking-tight text-fg-primary md:mt-10">
-            아직 신청을 받고 있지 않습니다.
+        <section className="px-6 pt-20 pb-24 md:px-10 md:pt-24 md:pb-32">
+          <p className="ui-label text-fg-muted">VERY {current.volume}기 데모데이</p>
+          <h1 className="font-display text-fg-primary mt-3 text-3xl font-bold tracking-tight md:text-5xl">
+            지금은 신청을 받지 않습니다
           </h1>
-          <p className="mt-6 max-w-[58ch] font-display text-base leading-[1.8] text-fg-subtle md:text-lg">
-            구체적 일정은 인스타그램에 가장 먼저 올라갑니다. 잠시 후 다시 들러 주세요.
+          <p className="font-display text-fg-subtle mt-5 max-w-[52ch] text-base leading-[1.75] md:text-lg">
+            일정은 인스타그램에 가장 먼저 올라갑니다.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-6">
-            <Link
-              href={'/demoday' as Route}
-              translate="no"
-              className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
-            >
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <Link href={'/demoday' as Route} className="btn btn-primary">
               데모데이 페이지로
-              <span aria-hidden>→</span>
             </Link>
             <a
-              href="https://instagram.com/very_yonsei"
+              href={SITE.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              translate="no"
-              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+              className="btn btn-secondary"
             >
-              @VERY_YONSEI
-              <span aria-hidden>↗</span>
+              @very_yonsei
             </a>
           </div>
         </section>
@@ -62,61 +53,95 @@ export default async function DemodayRegisterPage() {
   }
 
   // 서버 로컬 시간을 쓰면 Vercel(UTC)에서 행사 시각이 9시간 이르게 보인다.
-  // 공용 KST 포맷터로 통일한다. /demoday 본편은 처음부터 Intl+Asia/Seoul이라
-  // 두 페이지의 시각이 다르게 나오던 문제의 수정이다.
+  // 공용 KST 포맷터로 통일한다.
   const dateLine = current.event_date
-    ? formatKstDateTime(current.event_date)
+    ? formatKstRange(current.event_date, current.event_end_date)
     : null
 
   return (
     <main className="pt-14 md:pt-16">
-      <section className="relative px-6 pb-12 pt-24 md:px-10 md:pb-16 md:pt-32">
-        <p
-          translate="no"
-          className="flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
-        >
-          <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
-          Demoday · Vol.{current.volume} / 참관 신청
-        </p>
-        <h1 className="mt-8 font-display text-[clamp(2rem,_5vw,_3.75rem)] font-bold leading-tight tracking-tight text-fg-primary md:mt-10">
-          한 학기 결산의 객석으로 모십니다.
-        </h1>
-        <div className="mt-8 flex flex-wrap items-center gap-4 md:gap-6">
-          {dateLine && (
-            <span
-              translate="no"
-              className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
-            >
-              {dateLine}
-            </span>
-          )}
-          {current.location && (
-            <span
-              translate="no"
-              className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
-            >
-              @ {current.location}
-            </span>
-          )}
-        </div>
-        {current.location_note && (
-          <p className="mt-4 max-w-[58ch] font-display text-sm leading-[1.7] text-fg-subtle md:text-base">
-            {current.location_note}
-          </p>
-        )}
-      </section>
+      {/* 왼쪽은 행사 정보, 오른쪽은 신청서. 폼이 길어 스크롤하는 동안에도
+          언제 어디서 하는 행사인지 계속 보이도록 정보 쪽을 고정한다. */}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-8 pb-28 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pt-14 lg:pb-36">
+        <div>
+          <div className="lg:sticky lg:top-24">
+            <Image
+              src={stagePhoto}
+              alt="지난 43기 데모데이를 마친 학회원 단체사진"
+              priority
+              placeholder="blur"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="aspect-[16/9] w-full rounded-2xl object-cover"
+            />
+            <h1 className="font-display text-fg-primary mt-7 text-[1.75rem] leading-[1.25] font-bold tracking-tight sm:text-4xl">
+              VERY {current.volume}기 데모데이
+              <br />
+              참관 신청
+            </h1>
+            <p className="font-display text-fg-subtle mt-4 text-base leading-[1.75]">
+              {current.volume}기 창업팀이 한 학기 동안 만든 사업을 CEO와 VC 심사역 앞에서
+              발표합니다. 스타트업에 관심 있다면 누구나 오실 수 있습니다.
+            </p>
 
-      <section className="px-6 pb-32 md:px-10 md:pb-40">
-        <div className="mx-auto max-w-2xl">
-          <DemodayAttendeeForm
-            purposes={[...current.form_choices.purposes]}
-            roles={[...current.form_choices.roles]}
-            sources={[...current.form_choices.sources]}
-            afterpartyEnabled={current.afterparty_field_enabled}
-          />
+            <dl className="font-display mt-7 grid gap-4">
+              {dateLine && <InfoRow label="일시">{dateLine}</InfoRow>}
+              {current.location && (
+                <InfoRow label="장소">
+                  {current.location}
+                  {current.location_note && (
+                    <span className="text-fg-subtle mt-0.5 block text-sm font-normal">
+                      {current.location_note}
+                    </span>
+                  )}
+                </InfoRow>
+              )}
+              <InfoRow label="문의">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="hover:decoration-fg-primary underline decoration-white/30 underline-offset-4 transition-colors"
+                >
+                  {SITE.email}
+                </a>
+              </InfoRow>
+            </dl>
+
+            {current.schedule.length > 0 && (
+              <details className="card group mt-7 px-5 py-1">
+                <summary className="ui-label text-fg-primary flex min-h-12 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                  시간표
+                  <span className="ui-meta text-fg-muted group-open:hidden">펼치기</span>
+                  <span className="ui-meta text-fg-muted hidden group-open:inline">접기</span>
+                </summary>
+                <DemodayTimetable schedule={current.schedule} compact className="pb-4" />
+              </details>
+            )}
+
+            <ul className="ui-meta text-fg-muted mt-6 grid gap-1.5 leading-relaxed">
+              <li>좌석 수에 따라 신청이 일찍 마감될 수 있습니다.</li>
+              <li>행사 중 기록과 홍보를 위해 사진과 영상을 촬영합니다.</li>
+            </ul>
+          </div>
         </div>
-      </section>
+
+        <DemodayAttendeeForm
+          purposes={[...current.form_choices.purposes]}
+          roles={[...current.form_choices.roles]}
+          sources={[...current.form_choices.sources]}
+          afterpartyEnabled={current.afterparty_field_enabled}
+          dateLine={dateLine}
+        />
+      </div>
     </main>
   )
 }
 
+function InfoRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-5">
+      <dt className="text-fg-muted w-9 shrink-0 pt-0.5 text-sm">{label}</dt>
+      <dd className="text-fg-primary min-w-0 text-base font-semibold tracking-tight break-words tabular-nums">
+        {children}
+      </dd>
+    </div>
+  )
+}

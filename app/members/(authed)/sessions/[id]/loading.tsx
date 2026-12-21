@@ -8,21 +8,21 @@ export default function SessionLoading() {
     <div role="status" className="max-w-3xl motion-safe:animate-pulse">
       <span className="sr-only">불러오는 중</span>
       <div aria-hidden>
-        <div className="h-3 w-48 border border-border bg-border/30" />
-        <div className="mt-3 h-9 w-3/4 border border-border bg-border/30 md:h-10" />
+        <div className="h-3 w-48 rounded-lg bg-surface-2/60" />
+        <div className="mt-3 h-9 w-3/4 md:h-10 rounded-lg bg-surface-2/60" />
 
-        <div className="mt-6 grid grid-cols-1 gap-3 border border-border p-5 sm:grid-cols-2">
+        <div className="card mt-6 grid grid-cols-1 gap-3 p-5 sm:grid-cols-2">
           {META_ROWS.map((row) => (
             <div key={row} className="flex gap-3">
-              <div className="h-3 w-12 shrink-0 bg-border/30" />
-              <div className="h-3 w-32 bg-border/30" />
+              <div className="h-3 w-12 shrink-0 rounded-md bg-surface-2/60" />
+              <div className="h-3 w-32 rounded-md bg-surface-2/60" />
             </div>
           ))}
         </div>
 
         <div className="mt-8 flex flex-col gap-3">
           {BODY_ROWS.map((row) => (
-            <div key={row} className="h-3.5 bg-border/30 last:w-1/2" />
+            <div key={row} className="h-3.5 rounded-md bg-surface-2/60 last:w-1/2" />
           ))}
         </div>
       </div>

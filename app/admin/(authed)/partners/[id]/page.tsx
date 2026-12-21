@@ -38,25 +38,17 @@ export default async function AdminPartnerDetailPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        EDIT PARTNER
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">{partner.name}</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">{partner.name}</h1>
       <p className="mt-2 text-sm text-fg-subtle">
         <Link href={'/admin/partners' as Route} className="underline">
           ← 파트너 목록
         </Link>
       </p>
 
-      <section className="mt-10 max-w-2xl border border-border p-6">
+      <section className="card mt-10 max-w-2xl p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-        >
-          DETAILS
+          className="font-display text-lg font-bold tracking-tight text-fg-primary">
+          기본 정보
         </h2>
         <PartnerForm
           initial={{
@@ -75,19 +67,17 @@ export default async function AdminPartnerDetailPage({
       {(partner.applicant_name !== 'ADMIN' ||
         partner.applicant_note ||
         partner.status === 'pending') && (
-        <section className="mt-10 max-w-2xl border border-border p-6">
+        <section className="card mt-10 max-w-2xl p-6">
           <h2
-            translate="no"
-            className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
-          >
-            APPLICATION META
+            className="font-display text-lg font-bold tracking-tight text-fg-primary">
+            신청 정보
           </h2>
           <dl className="mt-4 grid grid-cols-[110px_1fr] gap-y-2 text-sm">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+            <dt className="ui-meta text-fg-muted">
               신청자
             </dt>
             <dd className="text-fg-subtle">{partner.applicant_name ?? '-'}</dd>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+            <dt className="ui-meta text-fg-muted">
               신청 이메일
             </dt>
             <dd className="text-fg-subtle">
@@ -104,7 +94,7 @@ export default async function AdminPartnerDetailPage({
             </dd>
             {partner.applicant_note && (
               <>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+                <dt className="ui-meta text-fg-muted">
                   신청 메모
                 </dt>
                 <dd className="whitespace-pre-wrap text-fg-subtle">
@@ -112,13 +102,13 @@ export default async function AdminPartnerDetailPage({
                 </dd>
               </>
             )}
-            <dt className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+            <dt className="ui-meta text-fg-muted">
               상태
             </dt>
             <dd className="text-fg-subtle">{partner.status}</dd>
             {partner.status === 'rejected' && partner.reject_reason && (
               <>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+                <dt className="ui-meta text-fg-muted">
                   거절 사유
                 </dt>
                 <dd className="text-red-500">{partner.reject_reason}</dd>
@@ -128,12 +118,10 @@ export default async function AdminPartnerDetailPage({
         </section>
       )}
 
-      <section className="mt-10 max-w-2xl border border-red-400 p-6">
+      <section className="mt-10 max-w-2xl rounded-2xl border border-red-400/30 bg-red-500/5 p-6">
         <h2
-          translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-red-400"
-        >
-          DANGER · DELETE
+          className="font-display text-lg font-bold tracking-tight text-red-400">
+          삭제
         </h2>
         <p className="mt-2 text-xs text-fg-muted">
           이 파트너를 목록에서 완전히 삭제합니다. 로고 파일도 함께 정리됩니다.

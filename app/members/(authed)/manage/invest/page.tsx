@@ -11,7 +11,7 @@ import { formatKstDateTime } from '@/lib/utils/format-date'
 export const dynamic = 'force-dynamic'
 
 const LINK_CLASS =
-  'font-mono text-[10px] uppercase tracking-[0.24em] text-fg-subtle underline-offset-4 hover:text-fg-primary hover:underline'
+  'ui-label text-fg-subtle underline-offset-4 hover:text-fg-primary hover:underline'
 
 /** 모의 투자 라운드 관리 (0038). 만들기, 열기·닫기, 삭제, 결과와 순위 화면으로 가는 길. */
 export default async function ManageMockInvestPage() {
@@ -20,17 +20,11 @@ export default async function ManageMockInvestPage() {
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MANAGE · MOCK INVESTMENT
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">모의 투자 관리</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">모의 투자 관리</h1>
 
       <MockInvestRoundForm />
 
-      <ul className="mt-10 divide-y divide-border border border-border">
+      <ul className="card overflow-hidden mt-10 divide-y divide-border">
         {rounds.map((r) => (
           <li key={r.id} className="flex flex-col gap-3 p-4 md:flex-row md:items-start">
             <div className="min-w-0 flex-1">
@@ -41,7 +35,7 @@ export default async function ManageMockInvestPage() {
                   {r.is_open ? '열림' : '닫힘'}
                 </span>
                 <span className="font-display text-sm font-bold text-fg-primary">{r.title}</span>
-                <span className="ml-auto shrink-0 font-mono text-[10px] text-fg-muted">
+                <span className="ui-meta ml-auto shrink-0 text-fg-muted">
                   {formatKstDateTime(r.created_at).slice(0, 10)}
                 </span>
               </div>
@@ -64,7 +58,7 @@ export default async function ManageMockInvestPage() {
                 <PortalSubmitButton
                   label={r.is_open ? '닫기' : '열기'}
                   pendingLabel="바꾸는 중…"
-                  className="border border-fg-primary px-4 py-2 font-display text-xs text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base"
+                  className="btn btn-sm btn-secondary"
                 />
               </form>
               <DeleteButton

@@ -9,8 +9,7 @@ export default async function InquiriesPage() {
   const rows = await getInquiries()
   return (
     <div>
-      <p translate="no" className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary">INQUIRIES</p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">문의</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">문의</h1>
 
       <div className="mt-10 overflow-x-auto">
       <table className="w-full min-w-[720px] text-sm">
@@ -31,7 +30,7 @@ export default async function InquiriesPage() {
                   'use server'
                   await updateInquiryStatus(r.id, String(fd.get('status')) as 'new' | 'in_progress' | 'done')
                 }}>
-                  <select name="status" defaultValue={r.status} className="border border-border px-2 py-1 text-xs">
+                  <select name="status" defaultValue={r.status} className="card px-2 py-1 text-xs">
                     {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                   <button className="ml-2 text-xs underline">변경</button>
@@ -51,7 +50,7 @@ export default async function InquiriesPage() {
 }
 
 function Th({ children }: { children: React.ReactNode }) {
-  return <th className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted py-3 pr-4">{children}</th>
+  return <th className="ui-meta text-fg-muted py-3 pr-4">{children}</th>
 }
 function Td({ children, colSpan }: { children: React.ReactNode; colSpan?: number }) {
   return <td colSpan={colSpan} className="py-4 pr-4 text-fg-subtle">{children}</td>

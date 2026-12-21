@@ -62,7 +62,7 @@ export function SignupReview({
             label="승인"
             pendingLabel="승인 중…"
             ariaLabel={`${label} 승인`}
-            className="border-fg-primary text-fg-primary hover:bg-fg-primary hover:text-bg-base"
+            className="btn-primary"
           />
         </form>
         <form
@@ -83,7 +83,7 @@ export function SignupReview({
             label="반려"
             pendingLabel="반려 중…"
             ariaLabel={`${label} 반려`}
-            className="border-border text-red-400 hover:border-red-400"
+            className="btn-secondary text-red-400"
           />
         </form>
       </div>
@@ -118,7 +118,7 @@ function ReviewButton({
       type="submit"
       disabled={pending}
       aria-label={ariaLabel}
-      className={`inline-flex min-h-11 items-center justify-center whitespace-nowrap border px-4 font-mono text-[10px] uppercase tracking-[0.28em] transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:min-h-9 ${className}`}
+      className={`btn btn-sm min-h-11 md:min-h-9 ${className}`}
     >
       {pending ? pendingLabel : label}
     </button>

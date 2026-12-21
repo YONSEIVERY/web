@@ -69,7 +69,7 @@ async function AboutHero() {
     <section className="about-hero relative px-6 pb-24 pt-24 md:px-10 md:pb-32 md:pt-32">
       <p
         translate="no"
-        className="about-anim-eyebrow flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+        className="eyebrow about-anim-eyebrow flex items-center text-fg-muted"
       >
         <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
         {eyebrow}
@@ -84,7 +84,7 @@ async function AboutHero() {
       </h1>
       <p
         translate="no"
-        className="about-anim-subline mt-8 max-w-[52ch] font-display text-sm italic lowercase tracking-[0.12em] text-fg-subtle md:mt-10 md:text-base"
+        className="about-anim-subline mt-8 max-w-[52ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
       >
         {subline}
       </p>
@@ -125,7 +125,7 @@ async function OriginSection() {
               </span>
               <span
                 translate="no"
-                className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+                className="eyebrow text-fg-primary"
               >
                 {m.label}
               </span>
@@ -163,7 +163,7 @@ function ManifestoSection() {
               <span
                 aria-hidden
                 translate="no"
-                className="mt-[0.3em] inline-block font-mono text-xs text-accent-text"
+                className="ui-meta mt-[0.3em] inline-block text-accent-text"
               >
                 &gt;
               </span>
@@ -187,7 +187,7 @@ function CoreValueSection() {
         <p className="about-anim-body mt-6 max-w-[58ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
           {body}
         </p>
-        <ol className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden border-t border-border bg-border md:grid-cols-3 md:border md:border-border">
+        <ol className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
           {items.map((item, index) => (
             <li key={item.mono} className="bg-bg-base">
               <div className="flex h-full flex-col gap-4 px-6 py-8 md:px-8 md:py-10">
@@ -200,7 +200,7 @@ function CoreValueSection() {
                   </span>
                   <span
                     translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent-text md:text-xs"
+                    className="eyebrow text-accent-text"
                   >
                     {item.mono}
                   </span>
@@ -240,7 +240,7 @@ function MindsetSection() {
               <div className="col-span-12 flex flex-col gap-2 md:col-span-4">
                 <span
                   translate="no"
-                  className="flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-accent-text md:text-xs"
+                  className="eyebrow flex items-center text-accent-text"
                 >
                   <span
                     aria-hidden
@@ -261,7 +261,7 @@ function MindsetSection() {
                     <span
                       aria-hidden
                       translate="no"
-                      className="mt-[0.3em] inline-block font-mono text-xs text-fg-muted"
+                      className="ui-meta mt-[0.3em] inline-block text-fg-muted"
                     >
                       &gt;
                     </span>
@@ -285,7 +285,7 @@ function WhatWeDoSection() {
         <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
           {title}
         </h2>
-        <ul className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden border-t border-border bg-border md:grid-cols-2 md:border md:border-border">
+        <ul className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
           {items.map((item) => (
             <li key={item.monoLabel} className="bg-bg-base">
               <Link
@@ -294,7 +294,7 @@ function WhatWeDoSection() {
               >
                 <span
                   translate="no"
-                  className="flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+                  className="eyebrow flex items-center text-fg-primary"
                 >
                   <span
                     aria-hidden
@@ -310,7 +310,7 @@ function WhatWeDoSection() {
                 </p>
                 <span
                   translate="no"
-                  className="mt-2 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted transition-colors group-hover:text-fg-primary md:text-xs"
+                  className="eyebrow mt-2 inline-flex items-center gap-2 text-fg-muted transition-colors group-hover:text-fg-primary"
                 >
                   Read
                   <span aria-hidden>→</span>
@@ -342,7 +342,7 @@ function LeadershipSection({ members }: { members: LeadershipMember[] }) {
               >
                 <span
                   translate="no"
-                  className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+                  className="eyebrow text-fg-muted"
                 >
                   {m.roleMono}
                 </span>
@@ -352,7 +352,7 @@ function LeadershipSection({ members }: { members: LeadershipMember[] }) {
                 {meta && (
                   <p
                     translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-subtle md:text-xs"
+                    className="ui-label text-fg-subtle"
                   >
                     {meta}
                   </p>
@@ -361,7 +361,7 @@ function LeadershipSection({ members }: { members: LeadershipMember[] }) {
                   <a
                     href={`mailto:${m.email}`}
                     translate="no"
-                    className="mt-1 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+                    className="eyebrow mt-1 inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
                   >
                     {m.email}
                     <span aria-hidden>→</span>
@@ -375,10 +375,9 @@ function LeadershipSection({ members }: { members: LeadershipMember[] }) {
           <Link
             href={'/cohorts' as Route}
             translate="no"
-            className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary"
           >
             기수별 멤버 보기
-            <span aria-hidden>→</span>
           </Link>
         </div>
       </div>
@@ -401,17 +400,16 @@ function ClosingSection() {
           <Link
             href={primary.href as Route}
             translate="no"
-            className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary"
           >
             {primary.label}
-            <span aria-hidden>→</span>
           </Link>
           <a
             href={secondary.href}
             target="_blank"
             rel="noopener noreferrer"
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
           >
             {secondary.label}
             <span aria-hidden>↗</span>

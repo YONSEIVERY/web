@@ -14,7 +14,7 @@ export function SignInButton() {
           },
         })
       }}
-      className="w-full font-mono text-xs uppercase tracking-[0.28em] border border-fg-primary px-6 py-3 hover:bg-fg-primary hover:text-bg-base transition-colors"
+      className="btn btn-primary w-full"
     >
       Google로 로그인
     </button>

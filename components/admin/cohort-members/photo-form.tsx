@@ -24,7 +24,7 @@ export function PhotoUploadForm({ id }: { id: string }) {
         name="photo"
         accept="image/png,image/jpeg,image/webp"
         required
-        className="text-xs text-fg-subtle file:mr-3 file:border file:border-border file:bg-bg-base file:px-3 file:py-1.5 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.28em] file:text-fg-primary hover:file:border-fg-primary"
+        className="file-pick"
       />
       <UploadButton />
       {state.status === 'success' && (
@@ -43,7 +43,7 @@ function UploadButton() {
     <button
       type="submit"
       disabled={pending}
-      className="border border-fg-primary px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-primary hover:bg-fg-primary hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary"
     >
       {pending ? '업로드 중…' : '업로드'}
     </button>
@@ -78,7 +78,7 @@ function DeleteBtn() {
     <button
       type="submit"
       disabled={pending}
-      className="border border-red-500 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] text-red-500 hover:bg-red-500 hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary text-red-400"
     >
       {pending ? '삭제 중…' : '사진 삭제'}
     </button>
@@ -114,7 +114,7 @@ function MemberDeleteBtn() {
     <button
       type="submit"
       disabled={pending}
-      className="border border-red-500 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.28em] text-red-500 hover:bg-red-500 hover:text-bg-base disabled:opacity-50"
+      className="btn btn-sm btn-secondary text-red-400"
     >
       {pending ? '삭제 중…' : '이 회원 삭제'}
     </button>

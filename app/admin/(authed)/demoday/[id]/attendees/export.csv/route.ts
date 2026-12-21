@@ -20,6 +20,10 @@ const HEADERS = [
   '뒷풀이',
   '참가 목적',
   '알게된 경로',
+  '한 줄 소개',
+  '네트워킹',
+  '촬영 동의',
+  '문의',
 ]
 
 function csvCell(value: string) {
@@ -62,6 +66,14 @@ export async function GET(
           : '불참',
       a.purposes.join(' | '),
       a.referral_sources.join(' | '),
+      a.one_liner ?? '',
+      a.attend_networking == null
+        ? ''
+        : a.attend_networking
+          ? '참여'
+          : '불참',
+      a.photo_consent ? '동의' : '',
+      a.inquiry ?? '',
     ].map(csvCell),
   )
   const body = [HEADERS.map(csvCell), ...rows]

@@ -4,13 +4,7 @@ import { RULES, type RuleArticle } from '@/lib/content/rules'
 export default function RulesPage() {
   return (
     <div className="max-w-[68ch]">
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MEMBERS · RULES
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">{RULES.title}</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">{RULES.title}</h1>
       <p className="mt-3 font-display text-sm leading-relaxed text-fg-muted">
         {RULES.effective}
         <br />

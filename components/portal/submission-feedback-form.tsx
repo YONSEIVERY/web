@@ -46,7 +46,7 @@ export function SubmissionFeedbackForm({
         maxLength={2000}
         aria-label="이 발표자료에 대한 피드백"
         placeholder="이 팀에 줄 피드백을 적어주세요. 한 건에 한 가지씩 적으면 읽기 쉽습니다."
-        className="w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm"
+        className="field w-full"
       />
       <div className="mt-2 flex flex-wrap items-center gap-4">
         <button
@@ -54,10 +54,9 @@ export function SubmissionFeedbackForm({
           onClick={submit}
           disabled={pending}
           translate="no"
-          className="inline-flex items-center gap-3 border border-fg-primary px-4 py-2 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn btn-sm btn-secondary"
         >
           {pending ? '저장 중…' : '피드백 등록'}
-          <span aria-hidden>→</span>
         </button>
         {error && (
           <p role="alert" className="text-sm text-red-400">

@@ -27,7 +27,7 @@ export default function AdminError({
     <div className="max-w-2xl">
       <p
         translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs"
+        className="ui-meta text-fg-muted"
       >
         ADMIN · ERROR
       </p>
@@ -39,7 +39,7 @@ export default function AdminError({
         코드와 함께 개발 담당에게 알려주세요.
       </p>
       {error.digest && (
-        <p translate="no" className="mt-6 font-mono text-[10px] text-fg-muted">
+        <p translate="no" className="ui-meta mt-6 text-fg-muted">
           ERROR ID · {error.digest}
         </p>
       )}
@@ -48,14 +48,13 @@ export default function AdminError({
         <button
           type="button"
           onClick={() => unstable_retry()}
-          className="inline-flex w-fit items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+          className="btn btn-secondary"
         >
           다시 시도
-          <span aria-hidden>→</span>
         </button>
         <Link
           href={'/admin' as Route}
-          className="font-mono text-[11px] uppercase tracking-[0.24em] text-fg-subtle underline hover:text-fg-primary"
+          className="ui-label text-fg-subtle underline hover:text-fg-primary"
         >
           어드민 홈
         </Link>

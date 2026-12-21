@@ -106,14 +106,9 @@ export async function SessionPosts({
 
   return (
     <section className="mt-14 border-t border-border pt-10">
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
-      >
-        MEMBER NOTES · {posts.length}
-      </p>
-      <h2 className="mt-3 font-display text-xl font-bold tracking-tight text-fg-primary md:text-2xl">
+      <h2 className="flex items-baseline gap-2 font-display text-xl font-bold tracking-tight text-fg-primary md:text-2xl">
         학회원 기록
+        <span className="ui-meta font-medium text-fg-muted">{posts.length}</span>
       </h2>
 
       {session.post_due && (
@@ -140,7 +135,7 @@ export async function SessionPosts({
       )}
 
       {closed ? (
-        <p className="mt-6 border border-border px-5 py-4 font-display text-sm text-fg-muted">
+        <p className="card mt-6 px-5 py-4 font-display text-sm text-fg-muted">
           마감되었습니다. 늦은 제출이 필요하면 임원진에게 문의해주세요.
         </p>
       ) : (
@@ -231,7 +226,7 @@ function SubHeading({ text }: { text: string }) {
   return (
     <p
       translate="no"
-      className="mt-10 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
+      className="ui-label mt-10 text-fg-primary"
     >
       {text}
     </p>
@@ -248,17 +243,17 @@ function MissingBox({
   doneText: string
 }) {
   return (
-    <div className="border border-border p-5">
+    <div className="card p-5">
       <p
         translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
+        className="ui-meta text-fg-muted"
       >
         {label}
       </p>
       <p className="mt-3 font-display text-sm text-fg-subtle">
         {names.length > 0 ? names.join(', ') : doneText}
       </p>
-      <p className="mt-3 font-mono text-[10px] text-fg-muted">
+      <p className="ui-meta mt-3 text-fg-muted">
         임원진에게만 보입니다
       </p>
     </div>
@@ -285,7 +280,7 @@ function PostList({
       {posts.map((post) => {
         const mine = post.author_email.toLowerCase() === viewer
         return (
-          <li key={post.id} className="border border-border p-5">
+          <li key={post.id} className="card p-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="font-display text-sm font-bold text-fg-primary">
                 {post.author_name}
@@ -293,12 +288,12 @@ function PostList({
               {post.team_label && (
                 <span
                   translate="no"
-                  className="border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-subtle"
+                  className="badge"
                 >
                   {post.team_label}
                 </span>
               )}
-              <span className="font-mono text-[10px] text-fg-muted">
+              <span className="ui-meta text-fg-muted">
                 {formatKstDateTime(post.created_at)}
               </span>
               {(mine || viewerIsExec) && (
@@ -319,7 +314,7 @@ function PostList({
             )}
 
             {post.file_paths.length > 0 && (
-              <ul className="mt-4 divide-y divide-border border border-border">
+              <ul className="mt-4 divide-y divide-border overflow-hidden rounded-xl bg-white/[0.04]">
                 {post.file_paths.map((path, i) => {
                   const name = post.file_names[i] ?? 'file'
                   const url = fileUrls.get(path)
@@ -332,9 +327,9 @@ function PostList({
                       <span
                         translate="no"
                         aria-hidden
-                        className="w-12 shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-fg-muted"
+                        className="ui-meta w-12 shrink-0 text-fg-muted"
                       >
-                        {ext || 'FILE'}
+                        {(ext || 'file').toUpperCase()}
                       </span>
                       {url ? (
                         <a
@@ -365,7 +360,7 @@ function PostList({
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block overflow-hidden border border-border"
+                      className="block overflow-hidden rounded-xl"
                     >
                       {/* 서명 URL은 만료가 있어 next/image 캐시와 맞지 않는다 */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -384,7 +379,7 @@ function PostList({
         )
       })}
       {posts.length === 0 && (
-        <li className="border border-border p-8 text-center font-display text-sm text-fg-muted">
+        <li className="card p-8 text-center font-display text-sm text-fg-muted">
           {emptyText}
         </li>
       )}

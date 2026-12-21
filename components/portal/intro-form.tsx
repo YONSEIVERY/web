@@ -31,9 +31,9 @@ const EXT_BY_MIME: Record<string, string> = {
 }
 
 const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
+  'field w-full'
 const LABEL_CLASS =
-  'font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs'
+  'ui-label text-fg-primary'
 const HINT_CLASS = 'font-display text-xs leading-relaxed text-fg-muted'
 
 export type IntroFormInitial = {
@@ -156,7 +156,7 @@ export function IntroForm({ initial }: { initial: IntroFormInitial }) {
           <img
             src={shownPhoto}
             alt="대표사진 미리보기"
-            className="h-40 w-40 border border-border object-cover"
+            className="h-40 w-40 object-cover rounded-xl"
           />
         ) : (
           <p className={HINT_CLASS}>
@@ -169,13 +169,13 @@ export function IntroForm({ initial }: { initial: IntroFormInitial }) {
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(e) => pickFile(e.target.files)}
-            className="font-display text-xs text-fg-subtle file:mr-4 file:border file:border-border file:bg-bg-base file:px-4 file:py-2 file:font-mono file:text-[10px] file:uppercase file:tracking-[0.2em] file:text-fg-primary"
+            className="file-pick"
           />
           {shownPhoto && (
             <button
               type="button"
               onClick={removePhoto}
-              className="font-mono text-[10px] uppercase tracking-[0.2em] text-fg-muted underline hover:text-fg-primary"
+              className="ui-meta text-fg-muted underline hover:text-fg-primary"
             >
               사진 삭제
             </button>
@@ -193,7 +193,7 @@ export function IntroForm({ initial }: { initial: IntroFormInitial }) {
           pattern="[A-Za-z]{4}"
           title="알파벳 4글자로 입력해주세요"
           autoCapitalize="characters"
-          className={`${INPUT_CLASS} max-w-[10rem] font-mono uppercase`}
+          className={`${INPUT_CLASS} max-w-[10rem] uppercase`}
         />
       </Section>
 
@@ -238,10 +238,9 @@ export function IntroForm({ initial }: { initial: IntroFormInitial }) {
           type="submit"
           disabled={pending}
           translate="no"
-          className="inline-flex w-fit items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:opacity-60 md:text-xs"
+          className="btn btn-primary"
         >
           {pending ? '저장 중…' : '저장하기'}
-          <span aria-hidden>→</span>
         </button>
         {result.status === 'success' && (
           <p role="status" className="font-display text-sm text-fg-primary">
@@ -297,9 +296,9 @@ function ItemsSection({
             <div className="flex items-center gap-3">
               <span
                 aria-hidden
-                className="font-mono text-xs tabular-nums text-fg-muted"
+                className="ui-meta w-4 shrink-0 text-fg-muted"
               >
-                {i + 1}.
+                {i + 1}
               </span>
               <input
                 type="text"

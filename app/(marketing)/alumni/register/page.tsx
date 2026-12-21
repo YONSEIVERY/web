@@ -13,11 +13,11 @@ export default function RegisterPage() {
       <div className="mx-auto max-w-2xl">
         <p
           translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+          className="eyebrow text-fg-primary"
         >
           ALUMNI · REGISTER
         </p>
-        <h1 className="mt-4 font-display text-4xl md:text-5xl text-fg-primary">
+        <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-fg-primary md:text-5xl">
           알럼나이 등록
         </h1>
         <p className="mt-4 font-display text-base text-fg-subtle">

@@ -1,10 +1,17 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { submitMemberSignup } from '@/app/actions/member-signup'
 import {
   MEMBER_SIGNUP_INITIAL_STATE,
   type MemberSignupState,
 } from '@/app/actions/member-signup-state'
+import {
+  Field,
+  FormError,
+  FormSection,
+  SubmitButton,
+  SuccessPanel,
+} from '@/components/forms/fields'
 import { PrivacyConsent } from '@/components/forms/privacy-consent'
 
 /**
@@ -23,22 +30,29 @@ import { PrivacyConsent } from '@/components/forms/privacy-consent'
  * 스팸 억제는 서버 액션의 이중 rate limit이 맡는다.
  */
 
-const INPUT_CLASS =
-  'w-full border border-border bg-bg-base px-4 py-3 font-display text-base text-fg-primary placeholder:text-fg-muted focus:border-fg-primary focus:outline-none md:text-sm'
-const LABEL_CLASS =
-  'flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs'
-
 const CONSENT_TEXT =
   '학회원 포털 계정 등록과 학회 운영을 위해 이름, 이메일, 연락처, 생년월일과 학번·단과대·전공을 수집·이용하는 것에 동의합니다. 정보는 학회원 자격이 유지되는 동안 보유하며, 본인이 삭제를 요청하면 파기합니다. 동의를 거부할 권리가 있으며, 거부 시 등록 신청이 불가합니다.'
 
 export function MemberSignupForm({ cohort }: { cohort: number }) {
   const [pending, setPending] = useState(false)
-  const [result, setResult] = useState<MemberSignupState>(
-    MEMBER_SIGNUP_INITIAL_STATE,
-  )
+  const [result, setResult] = useState<MemberSignupState>(MEMBER_SIGNUP_INITIAL_STATE)
   const [localError, setLocalError] = useState<string | null>(null)
 
-  if (result.status === 'success') return <Success email={result.email} />
+  if (result.status === 'success')
+    // 접수된 주소를 그대로 보여준다. 이 주소가 곧 로그인 계정이라
+    // "오타를 확인하라"는 안내만으로는 확인할 대상이 없다.
+    return (
+      <SuccessPanel title="등록 신청이 접수되었습니다.">
+        <p
+          translate="no"
+          className="bg-surface-2 text-fg-primary mb-3 rounded-xl px-4 py-3 break-all"
+        >
+          {result.email}
+        </p>
+        위 주소로 접수되었습니다. 운영진 승인 후 이 주소의 구글 계정으로 포털에 로그인하실 수
+        있습니다. 주소가 잘못 적혔다면 운영진에게 알려주셔야 합니다.
+      </SuccessPanel>
+    )
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -49,8 +63,7 @@ export function MemberSignupForm({ cohort }: { cohort: number }) {
     setResult(MEMBER_SIGNUP_INITIAL_STATE)
 
     const value = (name: string) =>
-      (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ??
-      ''
+      (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? ''
     // 오타 방지가 이 폼의 핵심이라 왕복 전에 먼저 잡아준다. 서버도 같은
     // 검증을 다시 한다.
     if (value('email').toLowerCase() !== value('email_confirm').toLowerCase()) {
@@ -72,17 +85,16 @@ export function MemberSignupForm({ cohort }: { cohort: number }) {
     }
   }
 
-  const errorMessage =
-    localError ?? (result.status === 'error' ? result.message : null)
+  const errorMessage = localError ?? (result.status === 'error' ? result.message : null)
 
   return (
-    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-8">
+    <form onSubmit={onSubmit} className="grid grid-cols-1 gap-6">
       {/* 기수는 사용자가 고르지 않는다. 서버가 site_config에서 읽은 값을
           그대로 보여주고, 서버 액션도 hidden 값을 믿지 않고 다시 읽는다. */}
       <input type="hidden" name="cohort" value={cohort} />
 
-      <Fieldset legend="신청자 정보">
-        <p className="font-display text-sm text-fg-subtle">
+      <FormSection title="신청자 정보">
+        <p className="font-display text-fg-subtle text-sm">
           신청 기수:{' '}
           <span className="text-fg-primary" translate="no">
             {cohort}기
@@ -91,7 +103,7 @@ export function MemberSignupForm({ cohort }: { cohort: number }) {
         <Field name="name" label="이름" required maxLength={80} />
         <Field
           name="email"
-          label="이메일 (포털 로그인 계정)"
+          label="이메일"
           required
           type="email"
           maxLength={254}
@@ -109,155 +121,40 @@ export function MemberSignupForm({ cohort }: { cohort: number }) {
         />
         <Field
           name="phone"
-          label="연락처 (예: 010-0000-0000)"
+          label="연락처"
+          placeholder="010-0000-0000"
           required
           type="tel"
           autoComplete="tel"
           pattern="[0-9+\-\s()]{7,20}"
           title="숫자와 하이픈(-)으로 입력해주세요"
         />
-        <Field
-          name="birth"
-          label="생년월일"
-          required
-          type="date"
-          autoComplete="bday"
-        />
-      </Fieldset>
+        <Field name="birth" label="생년월일" required type="date" autoComplete="bday" />
+      </FormSection>
 
-      <Fieldset legend="학적 정보">
+      <FormSection title="학적 정보">
         <Field name="student_id" label="학번" required maxLength={20} />
         <Field name="college" label="단과대" required maxLength={60} />
         <Field name="major" label="전공" required maxLength={60} />
-      </Fieldset>
+      </FormSection>
 
-      <div className="border-t border-border pt-8">
+      <div className="px-1 pt-2">
         <PrivacyConsent text={CONSENT_TEXT} />
       </div>
 
       {result.status === 'notice' && (
         <p
           aria-live="polite"
-          className="border border-border-strong px-4 py-3 font-display text-sm leading-relaxed text-fg-subtle"
+          className="bg-surface-2 font-display text-fg-subtle rounded-xl px-4 py-3 text-sm leading-relaxed"
         >
           {result.message}
         </p>
       )}
-      {errorMessage && (
-        <p aria-live="polite" className="text-sm text-red-400">
-          {errorMessage}
-        </p>
-      )}
+      <FormError>{errorMessage}</FormError>
 
-      <button
-        type="submit"
-        disabled={pending}
-        translate="no"
-        className="inline-flex w-fit items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base disabled:cursor-not-allowed disabled:opacity-60 md:text-xs"
-      >
-        {pending ? '신청 중…' : '등록 신청하기'}
-        <span aria-hidden>→</span>
-      </button>
+      <SubmitButton pending={pending} pendingLabel="신청 중…">
+        등록 신청하기
+      </SubmitButton>
     </form>
-  )
-}
-
-function Success({ email }: { email: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }, [])
-  return (
-    <div ref={ref} className="border border-border bg-bg-base p-8">
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
-      >
-        RECEIVED
-      </p>
-      <p className="mt-4 font-display text-xl font-bold tracking-tight text-fg-primary md:text-2xl">
-        등록 신청이 접수되었습니다.
-      </p>
-      {/* 접수된 주소를 그대로 보여준다. 이 주소가 곧 로그인 계정이라
-          "오타를 확인하라"는 안내만으로는 확인할 대상이 없다. */}
-      <p
-        translate="no"
-        className="mt-4 break-all border border-border px-4 py-3 font-mono text-sm text-fg-primary"
-      >
-        {email}
-      </p>
-      <p className="mt-3 font-display text-sm leading-[1.8] text-fg-subtle md:text-base">
-        위 주소로 접수되었습니다. 운영진 승인 후 이 주소의 구글 계정으로
-        포털에 로그인하실 수 있습니다. 주소가 잘못 적혔다면 운영진에게
-        알려주셔야 합니다.
-      </p>
-    </div>
-  )
-}
-
-function Fieldset({
-  legend,
-  children,
-}: {
-  legend: string
-  children: React.ReactNode
-}) {
-  return (
-    <fieldset className="grid grid-cols-1 gap-6 border-t border-border pt-8">
-      <legend
-        translate="no"
-        className="-mt-12 mb-2 bg-bg-base pr-4 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
-      >
-        {legend}
-      </legend>
-      {children}
-    </fieldset>
-  )
-}
-
-function Field({
-  name,
-  label,
-  type = 'text',
-  required,
-  maxLength,
-  pattern,
-  title,
-  hint,
-  autoComplete,
-}: {
-  name: string
-  label: string
-  type?: 'text' | 'email' | 'tel' | 'date'
-  required?: boolean
-  maxLength?: number
-  pattern?: string
-  title?: string
-  hint?: string
-  autoComplete?: string
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <label className="flex flex-col gap-2">
-        {/* 모든 칸이 필수라 표시가 정보를 주지 않는다. 별표를 붙이면
-            선택 항목이 있는 것처럼 읽혀 오히려 헷갈린다. */}
-        <span className={LABEL_CLASS}>{label}</span>
-        <input
-          type={type}
-          name={name}
-          required={required}
-          maxLength={maxLength}
-          pattern={pattern}
-          title={title}
-          autoComplete={autoComplete}
-          className={INPUT_CLASS}
-        />
-      </label>
-      {hint && (
-        <span className="font-display text-xs leading-relaxed text-fg-muted">
-          {hint}
-        </span>
-      )}
-    </div>
   )
 }

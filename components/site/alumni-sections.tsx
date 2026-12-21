@@ -41,7 +41,7 @@ function IntroSection() {
       <div className="col-span-12 md:col-span-8 md:col-start-3">
         <p
           translate="no"
-          className="mb-8 flex items-center font-mono text-[10px] uppercase tracking-[0.4em] text-fg-muted md:text-xs"
+          className="eyebrow mb-8 flex items-center text-fg-muted"
         >
           <span aria-hidden className="mr-3 inline-block h-px w-8 bg-fg-muted" />
           Alumni · Network
@@ -76,7 +76,7 @@ function StatsSection() {
               </span>
               <span
                 translate="no"
-                className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+                className="eyebrow text-fg-primary"
               >
                 {s.label}
               </span>
@@ -99,7 +99,7 @@ function SpotlightSection({ companies }: { companies: AlumniCompany[] }) {
         <h2 className="about-anim-title font-display text-[clamp(1.75rem,_4vw,_2.75rem)] font-bold leading-[1.15] tracking-tight text-fg-primary">
           {title}
         </h2>
-        <p className="about-anim-body mt-6 max-w-[58ch] font-mono text-[11px] uppercase tracking-[0.24em] leading-[1.7] text-fg-muted md:text-xs">
+        <p className="ui-label about-anim-body mt-6 max-w-[58ch] text-fg-muted">
           {note}
         </p>
         {companies.length === 0 ? (
@@ -107,7 +107,7 @@ function SpotlightSection({ companies }: { companies: AlumniCompany[] }) {
             곧 공개됩니다.
           </p>
         ) : (
-          <ul className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden border-t border-border bg-border md:grid-cols-2 md:border md:border-border">
+          <ul className="about-anim-meta mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
             {companies.map((company) => (
               <li key={company.id} className="bg-bg-base">
                 <div className="flex h-full flex-col gap-4 px-6 py-8 md:px-8 md:py-10">
@@ -121,7 +121,7 @@ function SpotlightSection({ companies }: { companies: AlumniCompany[] }) {
                     {company.stage && (
                       <span
                         translate="no"
-                        className="font-mono text-[10px] uppercase tracking-[0.32em] text-accent-text md:text-xs"
+                        className="eyebrow text-accent-text"
                       >
                         {company.stage}
                       </span>
@@ -153,7 +153,7 @@ function PathwaysSection() {
             <li key={item.mono} className="flex flex-col gap-3">
               <span
                 translate="no"
-                className="flex items-center font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary md:text-xs"
+                className="eyebrow flex items-center text-fg-primary"
               >
                 <span
                   aria-hidden
@@ -219,7 +219,7 @@ function SponsorSubsection({
       <p className="font-display text-lg font-bold tracking-tight text-fg-primary md:text-xl">
         {title}
       </p>
-      <ul className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 md:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 md:grid-cols-3 overflow-hidden rounded-2xl">
         {items.map((s) => (
           <li key={s.id} className="bg-bg-base">
             <div className="flex h-full flex-col gap-3 px-6 py-6 md:px-7 md:py-7">
@@ -232,7 +232,7 @@ function SponsorSubsection({
                 </p>
                 <span
                   translate="no"
-                  className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted"
+                  className="ui-meta text-fg-muted"
                 >
                   {SPONSOR_KIND_LABEL[s.kind]}
                 </span>
@@ -240,7 +240,7 @@ function SponsorSubsection({
               {s.cohort_label && (
                 <span
                   translate="no"
-                  className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent-text"
+                  className="eyebrow text-accent-text"
                 >
                   {s.cohort_label}
                 </span>
@@ -273,10 +273,9 @@ function RegisterCTASection() {
           <Link
             href={'/alumni/register' as Route}
             translate="no"
-            className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary"
           >
             알럼나이 등록하기
-            <span aria-hidden>→</span>
           </Link>
         </div>
       </div>
@@ -299,17 +298,16 @@ function ClosingSection() {
           <Link
             href={primary.href as Route}
             translate="no"
-            className="inline-flex items-center gap-3 border border-fg-primary px-6 py-3 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-primary transition-colors hover:bg-fg-primary hover:text-bg-base md:text-xs"
+            className="btn btn-secondary"
           >
             {primary.label}
-            <span aria-hidden>→</span>
           </Link>
           <a
             href={secondary.href}
             target="_blank"
             rel="noopener noreferrer"
             translate="no"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.32em] text-fg-muted transition-colors hover:text-fg-primary md:text-xs"
+            className="eyebrow inline-flex items-center gap-2 text-fg-muted transition-colors hover:text-fg-primary"
           >
             {secondary.label}
             <span aria-hidden>↗</span>

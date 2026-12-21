@@ -52,17 +52,17 @@ export default async function AdminAlumniDetailPage({
     <div className="max-w-3xl">
       <Link
         href={'/admin/alumni' as Route}
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted hover:text-fg-primary"
+        className="ui-meta text-fg-muted hover:text-fg-primary"
       >
         ← 알럼나이 목록
       </Link>
 
       <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        <h1 className="font-display text-3xl text-fg-primary md:text-4xl">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl md:text-4xl">
           {data.name}
         </h1>
         <StatusBadge status={data.status} />
-        <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted md:text-xs">
+        <span className="ui-meta text-fg-muted">
           {data.cohort}기
         </span>
       </div>
@@ -118,7 +118,7 @@ export default async function AdminAlumniDetailPage({
             {data.alumni_companies.map((c) => (
               <li
                 key={c.id}
-                className="flex flex-col gap-4 border border-border p-4 sm:flex-row md:p-6"
+                className="card flex flex-col gap-4 p-4 sm:flex-row md:p-6"
               >
                 {c.logo_url ? (
                   <div className="shrink-0">
@@ -127,11 +127,11 @@ export default async function AdminAlumniDetailPage({
                       alt={c.name}
                       width={80}
                       height={80}
-                      className="border border-border object-contain"
+                      className="object-contain rounded-xl"
                     />
                   </div>
                 ) : (
-                  <div className="flex h-20 w-20 shrink-0 items-center justify-center border border-border text-[10px] uppercase text-fg-muted">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center text-[10px] uppercase text-fg-muted rounded-2xl bg-surface-2">
                     No Logo
                   </div>
                 )}
@@ -142,7 +142,7 @@ export default async function AdminAlumniDetailPage({
                     </p>
                     <StatusBadge status={c.status} small />
                     {c.stage && (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+                      <span className="ui-meta text-fg-muted">
                         {c.stage}
                       </span>
                     )}
@@ -162,7 +162,7 @@ export default async function AdminAlumniDetailPage({
                   )}
                   {c.status === 'approved' && (
                     <div className="pt-2">
-                      <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+                      <span className="ui-meta mr-2 text-fg-muted">
                         노출
                       </span>
                       <PublishToggle
@@ -216,7 +216,7 @@ export default async function AdminAlumniDetailPage({
           </p>
           <Link
             href={`/admin/applications/alumni/${data.id}` as Route}
-            className="mt-3 inline-block font-mono text-xs uppercase tracking-[0.28em] text-fg-primary underline"
+            className="ui-label mt-3 inline-block text-fg-primary underline"
           >
             → 신청 큐 상세로 이동
           </Link>
@@ -227,7 +227,7 @@ export default async function AdminAlumniDetailPage({
         <div className="mt-10 border-t border-border pt-6">
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+              <span className="ui-meta text-fg-muted">
                 노출
               </span>
               <PublishToggle
@@ -259,7 +259,7 @@ function Row({
 }) {
   return (
     <>
-      <dt className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+      <dt className="ui-meta text-fg-muted">
         {label}
       </dt>
       <dd className="text-fg-subtle">{children}</dd>
@@ -273,7 +273,7 @@ function Muted({ children }: { children: React.ReactNode }) {
 
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary">
+    <p className="ui-label text-fg-primary">
       {children}
     </p>
   )
@@ -287,15 +287,15 @@ function StatusBadge({
   small?: boolean
 }) {
   const map = {
-    pending: { label: 'PENDING', color: 'text-amber-500' },
-    approved: { label: 'APPROVED', color: 'text-green-500' },
-    rejected: { label: 'REJECTED', color: 'text-red-500' },
+    pending: { label: '대기', color: 'text-amber-500' },
+    approved: { label: '승인', color: 'text-green-500' },
+    rejected: { label: '거절', color: 'text-red-500' },
   }
   const { label, color } = map[status]
   return (
     <span
       translate="no"
-      className={`font-mono uppercase tracking-[0.28em] ${color} ${small ? 'text-[9px]' : 'text-[10px] md:text-xs'}`}
+      className={`${small ? 'ui-meta' : 'ui-label'} ${color}`}
     >
       {label}
     </span>

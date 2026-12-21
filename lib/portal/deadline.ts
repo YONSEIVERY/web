@@ -17,3 +17,18 @@ export function isPastDue(due: string | null): boolean {
   if (Number.isNaN(at)) return false
   return at < Date.now()
 }
+
+/**
+ * 마감까지 남은 날을 한국 날짜 기준으로 센다. 시간 차로 나누면 자정을
+ * 앞둔 마감이 "D-0"이 아니라 하루 어긋나 보인다.
+ */
+export function dDayLabel(due: string, now: number = Date.now()): string {
+  const kstDay = (ms: number) => Math.floor((ms + 9 * 60 * 60 * 1000) / 86400000)
+  const left = kstDay(Date.parse(due)) - kstDay(now)
+  return left <= 0 ? '오늘 마감' : `D-${left}`
+}
+
+/** 아직 시작하지 않은 일정인지. 목록에서 다음 회차를 짚는 데 쓴다. */
+export function isUpcoming(iso: string | null): boolean {
+  return iso !== null && Date.parse(iso) >= Date.now()
+}

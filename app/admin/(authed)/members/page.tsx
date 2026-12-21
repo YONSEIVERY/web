@@ -198,13 +198,7 @@ export default async function AdminMembersPage({
 
   return (
     <div>
-      <p
-        translate="no"
-        className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary"
-      >
-        MEMBERS
-      </p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">학회원</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">학회원</h1>
       <p className="mt-2 text-sm text-fg-subtle">
         <Link
           href={`/admin/members/new?cohort=${selectedCohort}` as Route}
@@ -215,7 +209,7 @@ export default async function AdminMembersPage({
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted">
+        <span className="ui-meta text-fg-muted">
           기수
         </span>
         {cohortList.map((c) => {
@@ -224,11 +218,7 @@ export default async function AdminMembersPage({
             <Link
               key={c.cohort}
               href={`/admin/members?cohort=${c.cohort}` as Route}
-              className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] ${
-                active
-                  ? 'border-fg-primary text-fg-primary'
-                  : 'border-border text-fg-subtle hover:border-fg-primary hover:text-fg-primary'
-              }`}
+              className={`btn btn-sm ${active ? 'btn-primary' : 'btn-secondary'}`}
             >
               {c.cohort}기 · {c.published}/{c.total}
             </Link>
@@ -236,16 +226,16 @@ export default async function AdminMembersPage({
         })}
         <Link
           href={`/admin/members/new?cohort=${nextCohort}` as Route}
-          className="border border-dashed border-border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-muted hover:border-fg-primary hover:text-fg-primary"
+          className="btn btn-sm border border-dashed border-border-strong text-fg-subtle hover:text-fg-primary"
         >
           + 새 기수 시작 ({nextCohort}기)
         </Link>
       </div>
 
-      <section className="mt-8 border border-border p-5">
+      <section className="card mt-8 p-5">
         <p
           translate="no"
-          className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted"
+          className="ui-meta text-fg-muted"
         >
           ONBOARDING · {config.cohort}기
         </p>
@@ -319,7 +309,7 @@ export default async function AdminMembersPage({
         <div className="mt-5 border-t border-border pt-4">
           <Link
             href={'/admin/members/signups' as Route}
-            className="inline-flex min-h-11 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-fg-subtle hover:text-fg-primary"
+            className="ui-label inline-flex min-h-11 items-center gap-2 text-fg-subtle hover:text-fg-primary"
           >
             자율 등록 승인
             {pendingSignups > 0 ? (
@@ -357,10 +347,10 @@ export default async function AdminMembersPage({
                       alt={r.name}
                       width={40}
                       height={56}
-                      className="h-14 w-10 border border-border object-cover"
+                      className="h-14 w-10 object-cover rounded-xl"
                     />
                   ) : (
-                    <div className="flex h-14 w-10 items-center justify-center border border-border text-[9px] text-fg-muted">
+                    <div className="flex h-14 w-10 items-center justify-center text-[9px] text-fg-muted rounded-2xl bg-surface-2">
                       -
                     </div>
                   )}
@@ -376,7 +366,7 @@ export default async function AdminMembersPage({
                 <Td>
                   <span
                     translate="no"
-                    className="font-mono text-[10px] uppercase tracking-[0.28em]"
+                    className="ui-label"
                   >
                     {ROLE_LABEL[r.role_tier] ?? r.role_tier}
                   </span>
@@ -390,7 +380,7 @@ export default async function AdminMembersPage({
                 </Td>
                 <Td>
                   <span
-                    className={`font-mono text-[10px] uppercase tracking-[0.28em] ${r.published ? 'text-green-500' : 'text-fg-muted'}`}
+                    className={`ui-meta ${r.published ? 'text-green-500' : 'text-fg-muted'}`}
                   >
                     {r.published ? 'ON' : 'OFF'}
                   </span>
@@ -399,7 +389,7 @@ export default async function AdminMembersPage({
                 <Td>
                   <Link
                     href={`/admin/members/${r.id}` as Route}
-                    className="font-mono text-[10px] uppercase tracking-[0.28em] underline"
+                    className="ui-label underline"
                   >
                     편집
                   </Link>
@@ -424,7 +414,7 @@ export default async function AdminMembersPage({
 
 function Th({ children }: { children: React.ReactNode }) {
   return (
-    <th className="py-3 pr-4 font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted">
+    <th className="ui-meta py-3 pr-4 text-fg-muted">
       {children}
     </th>
   )

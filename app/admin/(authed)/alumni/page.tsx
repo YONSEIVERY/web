@@ -11,8 +11,7 @@ export default async function AdminAlumniPage() {
   const rows = await getApprovedAlumni()
   return (
     <div>
-      <p translate="no" className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-primary">ALUMNI</p>
-      <h1 className="mt-2 font-display text-3xl text-fg-primary">승인된 알럼나이</h1>
+      <h1 className="font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl">승인된 알럼나이</h1>
 
       <div className="mt-10 overflow-x-auto">
       <table className="w-full min-w-[560px] text-sm">
@@ -53,7 +52,7 @@ export default async function AdminAlumniPage() {
 }
 
 function Th({ children }: { children: React.ReactNode }) {
-  return <th className="font-mono text-[10px] uppercase tracking-[0.32em] text-fg-muted py-3 pr-4">{children}</th>
+  return <th className="ui-meta text-fg-muted py-3 pr-4">{children}</th>
 }
 function Td({ children, colSpan }: { children: React.ReactNode; colSpan?: number }) {
   return <td colSpan={colSpan} className="py-4 pr-4 text-fg-subtle">{children}</td>
