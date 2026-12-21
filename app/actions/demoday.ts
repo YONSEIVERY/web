@@ -66,7 +66,6 @@ export async function submitDemodayAttendee(
   const email = String(formData.get('email') ?? '').trim()
   const isVeryAlumniRaw = String(formData.get('is_very_alumni') ?? '').trim()
   const veryCohortRaw = String(formData.get('very_cohort') ?? '').trim()
-  const role = String(formData.get('role') ?? '').trim()
   const privacyConsent = formData.get('privacy_consent') === 'on'
 
   if (!name || name.length > 80)
@@ -102,12 +101,14 @@ export async function submitDemodayAttendee(
   const allowedRoles = new Set(current.form_choices.roles)
   const allowedSources = new Set(current.form_choices.sources)
 
+  // role은 text 한 칸이라 여러 개를 쉼표로 이어 저장한다. 명단·엑셀·메일이 그대로 읽는다.
+  // ponytail: 역할별 집계가 필요해지면 text[]로 옮긴다.
+  const role = pickArray(formData, 'role', allowedRoles).join(', ')
+  if (!role) return fail('역할을 최소 1개 선택해주세요.', 'role')
+
   const purposes = pickArray(formData, 'purposes', allowedPurposes)
   if (purposes.length === 0)
     return fail('참가 목적을 최소 1개 선택해주세요.', 'purposes')
-
-  if (!allowedRoles.has(role))
-    return fail('역할을 선택해주세요.', 'role')
 
   const referralSources = pickArray(formData, 'referral_sources', allowedSources)
 

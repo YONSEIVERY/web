@@ -129,7 +129,9 @@ export function DemodayAttendeeForm({
           <ChoiceGroup
             name="role"
             label="현재 역할"
+            hint="여러 개 고를 수 있습니다."
             options={toOptions(roles)}
+            multiple
             required
             error={errorOf('role')}
           />
