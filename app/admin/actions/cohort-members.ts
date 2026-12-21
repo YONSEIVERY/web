@@ -2,7 +2,6 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import type { Route } from 'next'
-import { createClient } from '@/lib/supabase/server'
 import { supabaseService } from '@/lib/supabase/service'
 import { requireAdmin, requireLead } from '@/lib/admin/is-admin'
 import { deleteBlockedMessage } from '@/lib/db/fk-error'
@@ -226,7 +225,6 @@ export async function uploadMemberPhoto(
   const cohort = (row as { cohort?: number } | null)?.cohort ?? 43
   const oldPhotoUrl = (row as { photo_url?: string | null } | null)?.photo_url ?? null
 
-  const supabase = await createClient()
   const ext =
     file.type === 'image/png'
       ? 'png'
@@ -234,14 +232,14 @@ export async function uploadMemberPhoto(
         ? 'webp'
         : 'jpg'
   const path = `${cohort}/${id}/${crypto.randomUUID()}.${ext}`
-  const { error: upErr } = await supabase.storage
+  const { error: upErr } = await supabaseService.storage
     .from('cohort-member-photos')
     .upload(path, file, { contentType: file.type, upsert: false })
   if (upErr) {
     console.error('[uploadMemberPhoto] upload failed', upErr)
     return { status: 'error', message: '업로드에 실패했습니다.' }
   }
-  const { data: pub } = supabase.storage
+  const { data: pub } = supabaseService.storage
     .from('cohort-member-photos')
     .getPublicUrl(path)
 

@@ -2,7 +2,6 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import type { Route } from 'next'
-import { createClient } from '@/lib/supabase/server'
 import { supabaseService } from '@/lib/supabase/service'
 import { requireAdmin, requireLead } from '@/lib/admin/is-admin'
 import type { DemodayActionState } from './demoday-state'
@@ -10,6 +9,8 @@ import type { DemodayActionState } from './demoday-state'
 /**
  * 데모데이 어드민 액션 모음. 회차 생성·편집·삭제, 포스터 업로드,
  * 신청 접수 토글, 현재 회차 전환을 모두 server-side에서 처리한다.
+ * 스토리지 업로드도 service_role로 한다. 0018이 익명 업로드 정책을 없애서
+ * 세션 클라이언트로 올리면 RLS에 막힌다.
  *
  * `is_current=true`는 부분 유니크 인덱스로 1개만 허용되므로 전환 시
  * 트랜잭션 대신 "기존 current → false" → "대상 → true" 순서로 두 번
@@ -169,7 +170,6 @@ export async function uploadDemodayPoster(
   if (!POSTER_MIME.has(file.type))
     return { status: 'error', message: 'PNG/JPEG/WEBP만 허용됩니다.' }
 
-  const supabase = await createClient()
   const ext =
     file.type === 'image/png'
       ? 'png'
@@ -177,14 +177,14 @@ export async function uploadDemodayPoster(
         ? 'webp'
         : 'jpg'
   const path = `${id}/${crypto.randomUUID()}.${ext}`
-  const { error: upErr } = await supabase.storage
+  const { error: upErr } = await supabaseService.storage
     .from('demoday-posters')
     .upload(path, file, { contentType: file.type, upsert: false })
   if (upErr) {
     console.error('[uploadDemodayPoster] upload failed', upErr)
     return { status: 'error', message: '업로드에 실패했습니다.' }
   }
-  const { data: pub } = supabase.storage
+  const { data: pub } = supabaseService.storage
     .from('demoday-posters')
     .getPublicUrl(path)
 
@@ -221,7 +221,6 @@ export async function uploadDemodayGroupPhoto(
   if (!POSTER_MIME.has(file.type))
     return { status: 'error', message: 'PNG/JPEG/WEBP만 허용됩니다.' }
 
-  const supabase = await createClient()
   const ext =
     file.type === 'image/png'
       ? 'png'
@@ -230,14 +229,14 @@ export async function uploadDemodayGroupPhoto(
         : 'jpg'
   // 포스터와 같은 bucket을 path prefix(group/)로 구분해 재사용.
   const path = `${id}/group/${crypto.randomUUID()}.${ext}`
-  const { error: upErr } = await supabase.storage
+  const { error: upErr } = await supabaseService.storage
     .from('demoday-posters')
     .upload(path, file, { contentType: file.type, upsert: false })
   if (upErr) {
     console.error('[uploadDemodayGroupPhoto] upload failed', upErr)
     return { status: 'error', message: '업로드에 실패했습니다.' }
   }
-  const { data: pub } = supabase.storage
+  const { data: pub } = supabaseService.storage
     .from('demoday-posters')
     .getPublicUrl(path)
 
