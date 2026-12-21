@@ -27,6 +27,7 @@ export async function generateMetadata() {
       'VERY의 학기 말 데모데이. 학회의 모든 창업팀이 한 무대에 올라 IR 피칭으로 한 학기를 결산하는 자리.',
     ),
     path: '/demoday',
+    imageUrl: isDemodayEnded(current) ? null : current?.poster_url,
   })
 }
 
@@ -160,11 +161,16 @@ function DemodayHero({ current, ended }: { current: DemodayEvent | null; ended: 
         {/* 포스터가 올라오기 전에는 지난 회차 현장 사진이 자리를 맡는다. */}
         <div className="about-anim-meta mt-12 md:col-span-5 md:mt-2">
           {current?.poster_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            // 원본이 1MB를 넘어 next/image로 줄여 보낸다. 크기 값은 비율 자리만 잡고,
+            // 실제 높이는 올라온 포스터를 따른다.
+            <Image
               src={current.poster_url}
-              alt={`Vol.${current.volume} 데모데이 포스터`}
-              className="w-full rounded-2xl"
+              alt={`VERY ${current.volume}기 데모데이 포스터`}
+              width={1500}
+              height={1800}
+              priority
+              sizes="(max-width: 768px) 100vw, 42vw"
+              className="h-auto w-full rounded-2xl"
             />
           ) : (
             <figure>

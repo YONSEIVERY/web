@@ -22,6 +22,7 @@ export async function generateMetadata() {
       'VERY 데모데이 참관 신청. 한 학기 동안 다진 IR 피칭을 결산 무대에서 직접 관람하실 수 있습니다.',
     ),
     path: '/demoday/register',
+    imageUrl: isDemodayEnded(current) ? null : current?.poster_url,
   })
 }
 
@@ -71,14 +72,27 @@ export default async function DemodayRegisterPage() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 pt-8 pb-28 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:pt-14 lg:pb-36">
         <div>
           <div className="lg:sticky lg:top-24">
-            <Image
-              src={stagePhoto}
-              alt="지난 43기 데모데이를 마친 학회원 단체사진"
-              priority
-              placeholder="blur"
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="aspect-[16/9] w-full rounded-2xl object-cover"
-            />
+            {current.poster_url ? (
+              // 세로 포스터를 그대로 두면 행사 정보가 화면 밖으로 밀린다. 가운데만 보인다.
+              <Image
+                src={current.poster_url}
+                alt={`VERY ${current.volume}기 데모데이 포스터`}
+                width={1200}
+                height={900}
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="aspect-[4/3] w-full rounded-2xl object-cover"
+              />
+            ) : (
+              <Image
+                src={stagePhoto}
+                alt="지난 43기 데모데이를 마친 학회원 단체사진"
+                priority
+                placeholder="blur"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="aspect-[16/9] w-full rounded-2xl object-cover"
+              />
+            )}
             <h1 className="font-display text-fg-primary mt-7 text-[1.75rem] leading-[1.25] font-bold tracking-tight sm:text-4xl">
               VERY {current.volume}기 데모데이
               <br />
