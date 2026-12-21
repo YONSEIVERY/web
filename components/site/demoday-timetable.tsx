@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils/cn'
 import type { DemodayScheduleItem } from '@/lib/demoday/queries'
 
 /**
- * 데모데이 시간표. 데모데이 본편과 참관 신청 페이지가 함께 쓴다.
+ * 데모데이 타임테이블. 데모데이 본편과 참관 신청 페이지가 함께 쓴다.
  * 쉬는 시간은 한 단계 낮춰 적어 IR 피칭 세 부가 먼저 눈에 들어오게 한다.
  */
 export function DemodayTimetable({

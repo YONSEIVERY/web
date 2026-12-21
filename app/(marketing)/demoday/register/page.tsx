@@ -144,7 +144,7 @@ export default async function DemodayRegisterPage() {
             {current.schedule.length > 0 && (
               <details className="card group mt-7 px-5 py-1">
                 <summary className="ui-label text-fg-primary flex min-h-12 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                  시간표
+                  타임테이블
                   <span className="ui-meta text-fg-muted group-open:hidden">펼치기</span>
                   <span className="ui-meta text-fg-muted hidden group-open:inline">접기</span>
                 </summary>
