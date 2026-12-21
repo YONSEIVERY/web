@@ -11,7 +11,8 @@
  */
 export const DEMODAY = {
   hero: {
-    eventTitle: 'VERIFY',
+    /** 회차마다 새로 정하는 행사명. 43기 VERIFY, 44기 VERY:ATION. 새 포스터가 나오면 바꾼다. */
+    eventTitle: 'VERY:ATION',
     /** 현재 회차가 없을 때만 쓰는 폴백. 회차가 있으면 volume으로 렌더한다. */
     headlineLine1: 'VERY 데모데이',
     headlineLine2: '',
