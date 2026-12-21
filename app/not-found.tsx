@@ -5,8 +5,7 @@ import { SiteFooter } from '@/components/site/site-footer'
 /**
  * 전역 404. 루트 세그먼트 소속이라 (marketing) 레이아웃 밖에서 렌더되므로
  * 네비·푸터를 직접 조합해 사이트 프레임을 유지한다 (마키는 제외, 유틸리티
- * 페이지에는 과함). 카피는 매거진 메타포를 따른다: 없는 주소 = 인쇄되지
- * 않은 페이지.
+ * 페이지에는 과함). 카피는 기능 문구만 쓴다.
  */
 export default function NotFound() {
   return (
@@ -23,10 +22,10 @@ export default function NotFound() {
               404 · Page Not Found
             </p>
             <h1 className="mt-8 font-display text-[clamp(2rem,_5vw,_3.5rem)] font-bold leading-tight tracking-tight text-fg-primary md:mt-10">
-              이 페이지는 인쇄되지 않았습니다.
+              페이지를 찾을 수 없습니다.
             </h1>
             <p className="mt-6 max-w-[58ch] font-display text-base leading-[1.8] text-fg-subtle md:text-lg">
-              주소가 바뀌었거나 처음부터 없던 페이지입니다.
+              주소가 변경되었거나 존재하지 않는 페이지입니다.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Link

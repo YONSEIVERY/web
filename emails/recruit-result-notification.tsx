@@ -31,7 +31,7 @@ export default function RecruitResultNotification(p: Props) {
                     축하드립니다.
                   </Text>
                   <Text style={{ margin: '12px 0 4px', fontSize: '13px', lineHeight: '1.8', color: '#57534e' }}>
-                    면접 일정과 장소는 남겨주신 연락처로 개별 안내드립니다.
+                    면접 일정과 장소는 지원 시 입력하신 연락처로 개별 안내드립니다.
                     연락을 받지 못하시면 아래 메일로 문의해주세요.
                   </Text>
                 </>
@@ -42,7 +42,7 @@ export default function RecruitResultNotification(p: Props) {
                   </Text>
                   <Text style={{ margin: '12px 0 4px', fontSize: '13px', lineHeight: '1.8', color: '#57534e' }}>
                     오리엔테이션과 첫 일정 안내를 곧 보내드립니다. 한 학기
-                    동안 함께 지반을 다져 봅시다.
+                    동안 잘 부탁드립니다.
                   </Text>
                 </>
               )

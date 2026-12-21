@@ -1,10 +1,8 @@
 /**
  * /alumni page content.
  *
- * Brand metaphor (per VERY BI doc): the alumni network is a layered
- * ground - each cohort hands the next a more compacted layer to land on.
- * Magazine vocabulary (책장 / 표지 / 한 권) is reserved for masthead-style
- * markers (VOL.43 etc.); body copy uses 지반 / 기수 / 누적.
+ * 문체(2026-12-21 학회장 지시): 지반·착지·받치다 같은 비유와 잘 안 쓰는
+ * 순우리말을 쓰지 않는다. 실제로 말하는 한자어·외래어로, 합니다체 문장으로 쓴다.
  *
  * Canonical alumni roster is managed in the Supabase admin DB; entries
  * appear here after the operator approves them. Spotlight cards below
@@ -15,16 +13,10 @@
 import { STATS } from './site'
 
 export const ALUMNI = {
-  hero: {
-    headlineLine1: '졸업은 끝이 아니라,',
-    headlineLine2: '다음 지반의 시작',
-    subline:
-      '학회를 거친 사람은 학기와 함께 사라지지 않습니다. 매 기수가 더 단단해진 지반으로 누적됩니다.',
-  },
   intro: {
     label: 'NETWORK',
-    title: '학기로 끝나지 않는 네트워크',
-    body: '학기가 끝나도 네트워크의 문은 닫히지 않습니다. 선배 기수가 후배 팀의 멘토와 투자자, 동료로 다시 돌아와 30년 가까운 시간 동안 그 두께를 더해 왔습니다.',
+    title: '수료 후에도 계속되는 네트워크',
+    body: '수료한 선배가 후배 팀의 멘토나 투자자가 되고, 팀에 합류하기도 합니다.',
   },
   stats: {
     label: 'BY THE NUMBERS',
@@ -33,12 +25,12 @@ export const ALUMNI = {
       {
         value: String(STATS.yearsActive),
         label: 'YEARS',
-        note: '1997년부터 멈춘 적 없는 활동',
+        note: '1997년 창립',
       },
       {
         value: String(STATS.cohorts),
         label: 'COHORTS',
-        note: '누적된 기수의 수',
+        note: '누적 기수',
       },
       {
         value: `${STATS.alumniCount}+`,
@@ -48,14 +40,14 @@ export const ALUMNI = {
       {
         value: `${STATS.startupsCount}+`,
         label: 'STARTUPS',
-        note: '학회를 거쳐간 창업팀',
+        note: 'VERY 출신 창업팀',
       },
     ],
   },
   spotlight: {
     label: 'SPOTLIGHT',
-    title: '알럼나이가 세운 회사들',
-    note: '정식 알럼나이 명단은 운영진 검토를 거쳐 순차적으로 공개됩니다. 아래는 그 자리를 미리 마련해 둔 카드입니다.',
+    title: '알럼나이 창업 기업',
+    note: '운영진 검토를 거쳐 순차적으로 공개합니다.',
     items: [
       {
         cohort: 'VOL.40',
@@ -89,29 +81,29 @@ export const ALUMNI = {
   },
   pathways: {
     label: 'PATHWAYS',
-    title: '졸업 후에도 이어지는 관계',
+    title: '알럼나이와 함께하는 방법',
     items: [
       {
         mono: 'MENTORSHIP',
-        title: '멘토링으로 돌아옵니다',
-        body: '직전 학기를 마친 동문이 다음 기수의 팀에 직접 피드백을 주는 자리. 학기 중 1:1, 학기 말 데모데이에서 자연스럽게 연결됩니다.',
+        title: '후배 팀 멘토링',
+        body: '직전 기수 동문이 후배 팀에 직접 피드백합니다. 학기 중 1:1 멘토링과 학기 말 데모데이에서 만날 수 있습니다.',
       },
       {
         mono: 'FOLLOW-ON',
-        title: '팀에 다시 합류하기도 합니다',
-        body: '데모데이 무대에서 시작된 팀이 졸업 회원의 후속 합류로 본격 회사가 되는 사례. 학회는 이 다리를 직접 놓아줍니다.',
+        title: '창업팀 합류',
+        body: '데모데이에서 시작한 팀에 동문이 합류해 회사로 성장한 사례가 있습니다. 학회가 팀과 동문을 연결합니다.',
       },
       {
         mono: 'CAPITAL',
-        title: '투자로 이어집니다',
-        body: '동문 VC·엔젤이 학회 팀의 첫 미팅 상대가 되는 경우가 많습니다. 발표 → 후속 미팅 → 라운드까지의 거리가 가까운 편입니다.',
+        title: '투자 연결',
+        body: '동문 VC와 엔젤 투자자가 학회 팀의 첫 투자 미팅 상대가 되는 경우가 많습니다. 데모데이 발표 후 후속 미팅과 투자 라운드로 이어지기도 합니다.',
       },
     ],
   },
   closing: {
     label: 'JOIN',
-    title: '다음 기수에 합류할 사람을 찾고 있습니다.',
-    body: '메일이나 인스타그램으로 가볍게 연락 주세요. 시즌 일정은 인스타에 가장 먼저 올라갑니다.',
+    title: '다음 기수 학회원을 찾습니다.',
+    body: '궁금한 점은 메일이나 DM으로 문의해주세요. 모집 일정은 인스타그램에 가장 먼저 공지합니다.',
     primary: { label: 'CONTACT', href: '/contact' as const },
     secondary: {
       label: '@VERY_YONSEI',

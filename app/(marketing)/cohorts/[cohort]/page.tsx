@@ -64,7 +64,7 @@ export default async function CohortDetailPage({
           translate="no"
           className="about-anim-subline mt-8 max-w-[58ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
         >
-          이번 학기 지반을 함께 다지는 사람들.
+          회장단, 임원진, 학회원을 소개합니다.
         </p>
       </section>
 

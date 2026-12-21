@@ -15,6 +15,6 @@ export const MANIFESTO = {
   heroSubline: 'Be ready to fail forward.',
   heroSub: '실패를 통해, 앞으로 나아가다.',
   heroSupport: 'Start early. Fail often. Build real.',
-  whoWeAre: `VERY는 1997년 벤처창업연구회로 시작한 창업학회입니다. 연세대학교에서 가장 깊은 뿌리를 내린 창업학회로서, 그 자리에 주어진 명예와 책임을 묵묵히 지키며 수많은 예비 창업가의 첫걸음을 함께해 왔습니다.`,
-  vision: `단순한 '학회'에 머무르지 않습니다. 안팎의 실전 경험을 차곡차곡 쌓아, 대학생 창업 생태계와 우리 사회 전반의 발전을 이끄는 선두 주자로 자리하고자 합니다.`,
+  whoWeAre: `VERY는 1997년 벤처창업연구회로 시작한 연세대학교 창업학회입니다. 수많은 예비 창업가의 시작을 함께했습니다.`,
+  vision: `실전 경험을 바탕으로 대학생 창업 생태계를 이끄는 학회가 되겠습니다.`,
 } as const

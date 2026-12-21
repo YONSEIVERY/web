@@ -35,7 +35,7 @@ export async function PartnerMarquee() {
           Partners · Vol.{siteConfig.cohort}
         </p>
         <p className="text-xs text-fg-muted md:text-sm">
-          이번 학기를 함께 받치는 협력사
+          이번 학기 협력사
         </p>
       </div>
       <div

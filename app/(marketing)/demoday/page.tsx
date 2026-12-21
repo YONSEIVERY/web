@@ -25,7 +25,7 @@ export async function generateMetadata() {
     title: current ? `${current.volume}기 데모데이` : '데모데이',
     description: demodayDescription(
       current,
-      'VERY의 학기 말 데모데이. 학회의 모든 창업팀이 한 무대에 올라 IR 피칭으로 한 학기를 결산하는 자리.',
+      'VERY 데모데이. 학회의 모든 창업팀이 CEO와 VC 심사역 앞에서 IR 피칭을 진행합니다.',
     ),
     path: '/demoday',
     imageUrl: isDemodayEnded(current) ? null : current?.poster_url,

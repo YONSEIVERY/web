@@ -254,7 +254,7 @@ export function MockInvestForm({
           </p>
         ) : saved ? (
           <p className="font-display text-sm text-fg-subtle">
-            제출했습니다. 라운드가 열려 있는 동안 다시 고칠 수 있습니다.
+            제출했습니다. 라운드 진행 중에는 수정할 수 있습니다.
           </p>
         ) : null}
       </div>

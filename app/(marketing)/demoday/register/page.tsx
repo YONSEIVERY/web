@@ -27,7 +27,7 @@ export async function generateMetadata() {
       : '데모데이 참관 신청',
     description: demodayDescription(
       current,
-      'VERY 데모데이 참관 신청. 한 학기 동안 다진 IR 피칭을 결산 무대에서 직접 관람하실 수 있습니다.',
+      'VERY 데모데이 참관 신청. 한 학기 동안 준비한 창업팀의 IR 피칭을 직접 관람하실 수 있습니다.',
     ),
     path: '/demoday/register',
     imageUrl: isDemodayEnded(current) ? null : current?.poster_url,
@@ -51,7 +51,7 @@ export default async function DemodayRegisterPage() {
           <p className="font-display text-fg-subtle mt-5 max-w-[52ch] text-base leading-[1.75] md:text-lg">
             {closed
               ? `참관 문의는 ${SITE.email}으로 보내주세요.`
-              : '일정은 인스타그램에 가장 먼저 올라갑니다.'}
+              : '일정은 인스타그램에 가장 먼저 공지합니다.'}
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link href={'/demoday' as Route} className="btn btn-primary">

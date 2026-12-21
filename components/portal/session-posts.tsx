@@ -155,13 +155,13 @@ export async function SessionPosts({
               sessionId={session.id}
               scope="individual"
               attachments={session.post_attachments}
-              label={session.post_scope === 'both' ? '개인 제출' : '기록 남기기'}
+              label={session.post_scope === 'both' ? '개인 제출' : '기록 작성'}
               placeholder={
                 session.post_scope === 'both'
-                  ? '후기와 배운 점을 남겨주세요.'
+                  ? '후기와 배운 점을 작성해주세요.'
                   : session.post_attachments
-                    ? '소감문, 내용 정리, 사진 한 줄 설명 등 자유롭게 남겨주세요. (마크다운 지원)'
-                    : '소감문을 자유롭게 남겨주세요. (마크다운 지원)'
+                    ? '소감문, 내용 정리, 사진 한 줄 설명 등 자유롭게 작성해주세요. (마크다운 지원)'
+                    : '소감문을 자유롭게 작성해주세요. (마크다운 지원)'
               }
             />
           )}
@@ -196,7 +196,7 @@ export async function SessionPosts({
           fileUrls={fileUrls}
           viewer={viewer}
           viewerIsExec={viewerIsExec}
-          emptyText="아직 기록이 없습니다. 첫 기록을 남겨보세요."
+          emptyText="아직 기록이 없습니다. 첫 기록을 작성해보세요."
         />
       )}
 

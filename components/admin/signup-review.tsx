@@ -51,7 +51,7 @@ export function SignupReview({
           onSubmit={(e) => {
             if (
               !confirm(
-                `승인하시겠습니까?\n\n${label}\n\n${cohort}기 학회원 명단에 등록되고 포털 로그인이 열립니다.`,
+                `승인하시겠습니까?\n\n${label}\n\n${cohort}기 학회원 명단에 등록되고 포털 로그인이 허용됩니다.`,
               )
             )
               e.preventDefault()
@@ -70,7 +70,7 @@ export function SignupReview({
           onSubmit={(e) => {
             if (
               !confirm(
-                `반려하시겠습니까?\n\n${label}\n\n학회원으로 등록되지 않습니다. 신청 기록은 남습니다.\n\n` +
+                `반려하시겠습니까?\n\n${label}\n\n학회원으로 등록되지 않습니다. 신청 기록은 보관됩니다.\n\n` +
                   '이 이메일로는 다시 신청할 수 없습니다(기수당 1회). ' +
                   '오타나 착오로 반려한 것이라면 학회원 등록 화면에서 직접 추가하십시오.',
               )

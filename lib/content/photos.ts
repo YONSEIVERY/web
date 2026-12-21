@@ -19,7 +19,7 @@ export const CURRICULUM_PHOTOS: {
   caption: string
   items: readonly { src: string; alt: string; label: string }[]
 } = {
-  caption: '기록은 슬라이드가 아니라 무대에 남습니다.',
+  caption: '43기 정규 커리큘럼 현장',
   items: [
     {
       src: '/photos/vol43-manple.jpg',
@@ -43,7 +43,7 @@ export const HOME_PHOTOS: {
   caption: string
   slots: readonly [PhotoSlot, PhotoSlot, PhotoSlot]
 } = {
-  caption: '43기 데모데이 VERIFY, 그리고 한 학기의 현장.',
+  caption: '43기 데모데이 VERIFY와 한 학기 활동 현장',
   slots: [
     {
       src: '/photos/vol43-demoday2.jpg',

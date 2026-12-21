@@ -34,7 +34,7 @@ export default async function CohortsIndexPage() {
           translate="no"
           className="about-anim-subline mt-8 max-w-[58ch] font-display text-base leading-[1.75] text-fg-subtle md:mt-10 md:text-lg"
         >
-          매 학기 지반을 함께 다진 사람들의 기록.
+          기수별 학회원과 알럼나이를 소개합니다.
         </p>
       </section>
 

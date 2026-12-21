@@ -57,7 +57,7 @@ export function DemodayAttendeeForm({
   if (state.status === 'success')
     return (
       <SuccessPanel title="참관 신청을 접수했습니다.">
-        적어주신 주소로 접수 확인 메일을 보내드립니다. 몇 분 안에 오지 않으면 스팸함을
+        입력하신 주소로 접수 확인 메일을 보내드립니다. 몇 분 안에 오지 않으면 스팸함을
         확인해주세요.
         {dateLine && (
           <span className="mt-1 block font-semibold text-fg-primary">
@@ -130,7 +130,7 @@ export function DemodayAttendeeForm({
           <ChoiceGroup
             name="role"
             label="현재 역할"
-            hint="여러 개 고를 수 있습니다."
+            hint="복수 선택할 수 있습니다."
             options={toOptions(roles)}
             multiple
             required
@@ -183,7 +183,7 @@ export function DemodayAttendeeForm({
           <ChoiceGroup
             name="purposes"
             label="참가 목적"
-            hint="여러 개 고를 수 있습니다."
+            hint="복수 선택할 수 있습니다."
             options={toOptions(purposes)}
             multiple
             required
@@ -204,7 +204,7 @@ export function DemodayAttendeeForm({
           <ChoiceGroup
             name="referral_sources"
             label="알게 된 경로"
-            hint="여러 개 고를 수 있습니다."
+            hint="복수 선택할 수 있습니다."
             optional
             options={toOptions(sources)}
             multiple
