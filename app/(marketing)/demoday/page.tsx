@@ -97,7 +97,7 @@ function DemodayHero({ current, ended }: { current: DemodayEvent | null; ended: 
             translate="no"
             className="about-anim-headline text-fg-primary mt-4 block font-sans font-bold tracking-tight md:mt-6"
           >
-            <span className="block text-[clamp(3.5rem,_11vw,_9rem)] leading-[0.95]">
+            <span className="block text-[14.5vw] leading-[0.95] whitespace-nowrap md:text-[min(8.4vw,8.25rem)]">
               {eventTitle}
             </span>
           </h1>
