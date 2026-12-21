@@ -75,7 +75,7 @@ export default function DemodayApplicantConfirmation(p: Props) {
           </Section>
           {p.schedule.length > 0 && (
             <Section style={{ padding: '0 32px' }}>
-              <Text style={{ ...label, marginBottom: '6px' }}>시간표</Text>
+              <Text style={{ ...label, marginBottom: '6px' }}>타임테이블</Text>
               <table width="100%" cellPadding={0} cellSpacing={0} role="presentation">
                 <tbody>
                   {p.schedule.map((s) => (
