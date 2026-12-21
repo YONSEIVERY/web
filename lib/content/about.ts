@@ -4,11 +4,9 @@
  * Eight blocks: Hero, Origin, Manifesto, Core Value, Mindset, What We Do,
  * Leadership, Closing.
  *
- * Brand metaphor anchor (per VERY BI doc): "We are the very first ground
- * where ideas meet reality." All body copy uses GROUND / FIELD / 착지 /
- * 지반 vocabulary - NOT the magazine vocabulary (책장 / 표지 / 한 권)
- * that the site once used. Volume markers (VOL.43 / EST.1997) stay only
- * as masthead-style metadata.
+ * 문체(2026-12-21 학회장 지시): 지반·착지·받치다 같은 비유와 잘 안 쓰는
+ * 순우리말을 쓰지 않는다. 실제로 말하는 한자어·외래어로, 합니다체 문장으로 쓴다.
+ * Hero 제목(아이디어가 현실을 처음 마주하는 땅)만 VERY BI 문서의 슬로건이라 유지한다.
  *
  * Core Value(KNOWLEDGE/EXPERIENCE/NETWORK) and Mindset(인재상) are lifted
  * verbatim from VERY_43기_OT.pdf p.5-6 - do not paraphrase. The OT deck
@@ -19,12 +17,12 @@ export const ABOUT = {
     headlineLine1: '아이디어가 현실을',
     headlineLine2: '처음 마주하는 땅',
     subline:
-      '매 학기, 더 단단해진 지반 위에서 다음 기수가 착지합니다.',
+      '아이디어를 실제 시장에서 검증하는 연세대학교 창업학회입니다.',
   },
   origin: {
     label: 'ORIGIN',
     title: 'Since 1997',
-    body: '1997년 벤처창업연구회로 발족한 이래, 연세대학교에서 가장 오랜 명맥을 이어 온 창업학회로서 매 학기 더 단단해진 지반을 다음 기수에게 물려주어 왔습니다. 학기마다 새로 일군 땅, 그 누적이 곧 학회의 정체성입니다.',
+    body: '1997년 벤처창업연구회로 발족한, 연세대학교에서 가장 오래된 창업학회입니다.',
     milestones: [
       { year: '1997', label: 'FOUNDED', note: '벤처창업연구회로 발족' },
     ],
@@ -32,17 +30,17 @@ export const ABOUT = {
   manifesto: {
     label: 'MANIFESTO',
     title: '실패를 다루는 방식',
-    body: '실패는 피할 게 아니라 반복하고 활용하는 방법입니다. 실행 → 실패 → 다시 실행. VERY가 일하는 단 하나의 사이클이며, 학기마다 우리가 다지는 지반의 단위입니다.',
+    body: '실행하고, 실패하고, 다시 실행합니다. VERY는 한 학기 동안 이 사이클을 반복하며 성장합니다.',
     lines: [
-      'Fail Forward · 실패는 피하지 않고, 성장의 방법으로 재사용한다.',
-      'Low Barrier, High Intensity · 누구에게나 열려 있되, 끝까지 가는 사람만 남는다.',
-      'Real-world Deployment · 아이디어는 책상 위가 아니라 현실 안에서 지금 검증한다.',
+      'Fail Forward · 실패를 피하지 않고 성장의 방법으로 활용한다.',
+      'Low Barrier, High Intensity · 진입 장벽은 낮게, 활동 강도는 높게 유지한다.',
+      'Real-world Deployment · 프로덕트를 시장에 바로 내놓고 검증한다.',
     ],
   },
   coreValue: {
     label: 'CORE VALUE',
     title: 'VERY의 핵심가치',
-    body: 'VERY를 떠받치는 세 기둥. 지식과 경험, 그리고 사람으로 학회가 움직입니다.',
+    body: 'VERY가 가장 중요하게 생각하는 세 가지입니다.',
     items: [
       {
         mono: 'KNOWLEDGE',
@@ -64,7 +62,7 @@ export const ABOUT = {
   mindset: {
     label: 'MINDSET',
     title: 'VERY가 찾는 사람',
-    body: '두 갈래의 자질. 창업에 대한 진심과, 그것을 행동으로 옮기는 실행력.',
+    body: '창업에 대한 진심과 실행력, 두 가지를 봅니다.',
     items: [
       {
         mono: 'SINCERITY',
@@ -88,7 +86,7 @@ export const ABOUT = {
   },
   whatWeDo: {
     label: 'WHAT WE DO',
-    title: '학회는 네 가지 축으로 움직입니다.',
+    title: 'VERY의 네 가지 활동',
     items: [
       {
         monoLabel: 'SESSIONS',
@@ -105,13 +103,13 @@ export const ABOUT = {
       {
         monoLabel: 'ALUMNI',
         title: '알럼나이 네트워크',
-        body: '재학생과 졸업생을 잇는 네트워크입니다. 멘토링·투자·팀 합류가 여기서 시작됩니다.',
+        body: '재학생과 졸업생을 연결하는 네트워크입니다. 멘토링, 투자, 팀 합류로 이어집니다.',
         href: '/cohorts#alumni',
       },
       {
         monoLabel: 'PARTNERS',
         title: '산학·시장 파트너',
-        body: '기업, VC, 교내 창업 지원 프로그램과 협력하며, 학회원이 실제 시장·자본과 만나는 자리를 만듭니다.',
+        body: '기업, VC, 교내 창업 지원 프로그램과 협력하며, 학회원에게 시장과 투자자를 만날 기회를 제공합니다.',
         href: '/partners',
       },
     ],
@@ -136,8 +134,8 @@ export const ABOUT = {
   },
   closing: {
     label: 'NEXT',
-    title: '다음 학기에 함께 착지할 사람을 찾고 있습니다.',
-    body: '메일이나 인스타그램으로 가볍게 연락 주세요. 시즌 일정은 인스타에 가장 먼저 올라갑니다.',
+    title: '다음 기수 학회원을 찾습니다.',
+    body: '궁금한 점은 메일이나 DM으로 문의해주세요. 모집 일정은 인스타그램에 가장 먼저 공지합니다.',
     primary: { label: 'CONTACT', href: '/contact' as const },
     secondary: {
       label: '@VERY_YONSEI',

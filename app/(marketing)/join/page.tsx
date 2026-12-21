@@ -45,15 +45,14 @@ export default async function JoinPage() {
 
         <ul className="mt-10 grid grid-cols-1 gap-4 rounded-2xl bg-surface px-5 py-5">
           <Point label="01">
-            여기 적는 이메일이 그대로 포털 로그인 계정이 됩니다.{' '}
+            입력하신 이메일이 포털 로그인 계정이 됩니다.{' '}
             <strong className="font-semibold text-fg-primary">
               구글 로그인이 되는 주소
             </strong>
-            를 적어주세요. 지원서에 쓴 주소와 달라도 괜찮습니다.
+            를 입력해주세요. 지원서에 적은 주소와 달라도 괜찮습니다.
           </Point>
           <Point label="02">
-            운영진 승인 후에 포털에 입장할 수 있습니다. 신청 즉시 열리지
-            않습니다.
+            포털은 운영진 승인 후에 로그인할 수 있습니다.
           </Point>
           <Point label="03">
             수집 항목은 이름, 이메일, 연락처, 생년월일, 학번, 단과대,

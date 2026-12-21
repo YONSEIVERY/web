@@ -260,7 +260,7 @@ export default async function AdminMembersPage({
           {preview.kind === 'read_failed' && (
             <p className="text-xs text-red-400">
               {preview.missingColumn
-                ? '등록 회신 컬럼(applications.registration)이 아직 없습니다. 0028 마이그레이션을 적용한 뒤 다시 확인해주세요.'
+                ? '등록 회신 컬럼(applications.registration)이 아직 없습니다. 0028 마이그레이션을 적용한 후 다시 확인해주세요.'
                 : '합격자 명단을 읽지 못했습니다. 잠시 후 새로고침해주세요.'}
             </p>
           )}

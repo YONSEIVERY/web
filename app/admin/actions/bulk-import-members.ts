@@ -94,7 +94,7 @@ export async function bulkImportFinalPassMembers(
   if (round.cohort !== config.cohort)
     return {
       status: 'error',
-      message: `현재 기수(${config.cohort}기)와 진행 중인 모집 라운드(${round.cohort}기)가 다릅니다. 둘을 맞춘 뒤 다시 시도해주세요.`,
+      message: `현재 기수(${config.cohort}기)와 진행 중인 모집 라운드(${round.cohort}기)가 다릅니다. 둘을 맞춘 후 다시 시도해주세요.`,
     }
   const cohort = config.cohort
 
@@ -120,7 +120,7 @@ export async function bulkImportFinalPassMembers(
       return {
         status: 'error',
         message:
-          '등록 회신 컬럼(applications.registration)이 아직 없습니다. 마이그레이션을 적용한 뒤 다시 시도해주세요.',
+          '등록 회신 컬럼(applications.registration)이 아직 없습니다. 마이그레이션을 적용한 후 다시 시도해주세요.',
       }
     return { status: 'error', message: '합격자 명단을 읽지 못했습니다.' }
   }
@@ -152,7 +152,7 @@ export async function bulkImportFinalPassMembers(
           ['회신 없음', noReply],
           ['등록 포기', declined],
         ]) +
-        '. 지원서에서 등록 회신을 표시한 뒤 다시 시도해주세요.',
+        '. 지원서에서 등록 회신을 표시한 후 다시 시도해주세요.',
     }
 
   const { data: existing, error: exErr } = await supabaseService
@@ -257,7 +257,7 @@ export async function bulkImportFinalPassMembers(
   if (partialError)
     return {
       status: 'error',
-      message: `${inserted}명까지 등록한 뒤 오류가 났습니다. 다시 누르면 남은 인원만 등록됩니다.`,
+      message: `${inserted}명까지 등록한 후 오류가 났습니다. 다시 누르면 남은 인원만 등록됩니다.`,
     }
 
   // 건너뛴 이유를 네 갈래로 나눠 돌려준다. 합계만 보고는 다음에 뭘 해야 할지
@@ -275,7 +275,7 @@ export async function bulkImportFinalPassMembers(
   // 사실을 모른 채 넘어가면 남은 3명은 로그인하지 못한 채로 방치된다.
   if (noReply > 0)
     notes.push(
-      `아직 등록 회신이 표시되지 않은 최종 합격자가 ${noReply}명 있습니다. 지원서에서 회신을 표시한 뒤 다시 눌러주세요.`,
+      `아직 등록 회신이 표시되지 않은 최종 합격자가 ${noReply}명 있습니다. 지원서에서 회신을 표시한 후 다시 눌러주세요.`,
     )
   if (invalid > 0)
     notes.push('이메일이 비었거나 형식이 이상한 건은 직접 추가해주세요.')

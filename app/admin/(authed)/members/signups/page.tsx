@@ -163,8 +163,8 @@ export default async function MemberSignupsPage() {
       </h1>
       <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-fg-subtle">
         학회원이 직접 낸 신청입니다. 승인하면 해당 기수 학회원 명단에 등록되고
-        그 이메일로 포털 로그인이 열립니다. 공개 폼이라 오타와 사칭이 섞일 수
-        있으니, 지원서 대조 배지를 확인한 뒤 승인하십시오.
+        그 이메일로 포털 로그인이 허용됩니다. 공개 폼이라 오타와 사칭이 섞일 수
+        있으니, 지원서 대조 배지를 확인한 후 승인하십시오.
       </p>
       <p className="mt-2 text-sm text-fg-subtle">
         <Link href={'/admin/members' as Route} className="underline">

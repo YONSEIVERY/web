@@ -57,8 +57,8 @@ export function PostComposer({
   scope = 'individual',
   teams = [],
   attachments = true,
-  label = '기록 남기기',
-  placeholder = '소감문, 내용 정리, 사진 한 줄 설명 등 자유롭게 남겨주세요. (마크다운 지원)',
+  label = '기록 작성',
+  placeholder = '소감문, 내용 정리, 사진 한 줄 설명 등 자유롭게 작성해주세요. (마크다운 지원)',
 }: {
   sessionId: string
   scope?: 'individual' | 'team'

@@ -123,7 +123,7 @@ export function SubmissionComposer({ sessionId }: { sessionId: string }) {
         onChange={(e) => setNote(e.target.value)}
         rows={2}
         maxLength={1000}
-        placeholder="전달할 말이 있으면 남겨주세요. (선택)"
+        placeholder="전달 사항이 있으면 작성해주세요. (선택)"
         className={`${INPUT_CLASS} mt-3`}
       />
 
@@ -152,7 +152,7 @@ export function SubmissionComposer({ sessionId }: { sessionId: string }) {
       ) : (
         <p className="mt-2 font-display text-xs text-fg-muted">
           {Math.floor(MAX_FILE_BYTES / (1024 * 1024))}MB 이하. 다시 제출하면
-          새 파일로 쌓이고, 이전 것은 직접 지울 수 있습니다.
+          새 파일로 추가되며, 이전 파일은 직접 삭제할 수 있습니다.
         </p>
       )}
       {error && <p className="mt-2 text-sm text-red-400">{error}</p>}

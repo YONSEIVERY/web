@@ -187,7 +187,7 @@ export async function approveMemberSignup(
     return fail(
       `${signup.name}님은 이미 ${shown || '이메일 없이'} ${signup.cohort}기 명단에 있습니다. ` +
         `이대로 승인하면 같은 사람이 두 번 등록됩니다. 학회원 화면에서 그 행의 이메일을 ` +
-        `${signup.email}로 고친 뒤 이 신청을 반려하십시오.`,
+        `${signup.email}로 고친 후 이 신청을 반려하십시오.`,
     )
   }
 

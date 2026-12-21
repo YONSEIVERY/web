@@ -8,7 +8,7 @@ import { getPublicLeadership } from '@/lib/cohort-members/queries'
 export const metadata = pageMeta({
   title: '소개',
   description:
-    '연세대학교 창업학회 VERY. 1997년 벤처창업연구회로 발족, 매 학기 더 단단해진 지반을 다음 기수에게 넘겨오며 44기째 이어오고 있는 학회.',
+    '1997년 벤처창업연구회로 발족한 연세대학교 창업학회 VERY의 핵심가치, 인재상, 활동과 회장단을 소개합니다.',
   path: '/about',
 })
 

@@ -21,8 +21,8 @@ export default function RegisterPage() {
           알럼나이 등록
         </h1>
         <p className="mt-4 font-display text-base text-fg-subtle">
-          VERY를 거쳐간 사람이라면 누구든, 본인 정보와 (있다면) 회사도 함께
-          알려주세요. 회장단 승인 후 공개됩니다.
+          VERY 출신이라면 누구나 등록하실 수 있습니다. 창업한 회사가 있다면 함께
+          등록해주세요. 회장단 승인 후 공개됩니다.
         </p>
         <div className="mt-12">
           <AlumniRegistrationForm />

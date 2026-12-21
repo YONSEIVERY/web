@@ -10,7 +10,7 @@ import { IndustryInquiryForm } from '@/components/forms/industry-inquiry-form'
 export const metadata = pageMeta({
   title: '커리큘럼',
   description:
-    'VERY 정규 커리큘럼. 10만원 프로젝트 → 프리토타이핑 → 아이디어톤 → 데모데이의 네 단계와 스터디·인사이트·컨벤션 세 갈래의 보조 세션, 그리고 산학 협력.',
+    'VERY 정규 커리큘럼. 10만원 프로젝트, 프리토타이핑, 아이디어톤, 데모데이 4단계와 스터디·인사이트·컨벤션 보조 세션, 산학 협력을 소개합니다.',
   path: '/curriculum',
 })
 
@@ -281,7 +281,7 @@ function IndustryInquirySection() {
           산학협력 문의
         </h2>
         <p className="about-anim-body mt-6 max-w-[58ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
-          멘토링, 세션 진행, 공동 프로젝트, 함께 만들 일이 있다면 알려주세요.
+          멘토링, 세션 진행, 공동 프로젝트 등 협업 제안을 보내주세요.
         </p>
         <div className="about-anim-meta mt-12 border-t border-border pt-10">
           <IndustryInquiryForm />

@@ -41,7 +41,7 @@ export function IntroCommentForm({ profileId }: { profileId: string }) {
         onChange={(e) => setBody(e.target.value)}
         rows={3}
         maxLength={1000}
-        placeholder="이 소개를 읽고 떠오른 한마디를 남겨주세요."
+        placeholder="소개를 읽고 댓글을 작성해주세요."
         className="field w-full"
       />
       <div className="mt-3 flex flex-wrap items-center gap-4">
@@ -52,7 +52,7 @@ export function IntroCommentForm({ profileId }: { profileId: string }) {
           translate="no"
           className="btn btn-sm btn-secondary"
         >
-          {pending ? '남기는 중…' : '댓글 남기기'}
+          {pending ? '등록 중…' : '댓글 등록'}
         </button>
         {error && (
           <p role="alert" className="text-sm text-red-400">

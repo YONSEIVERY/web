@@ -294,7 +294,7 @@ export function SessionForm({
             className="tick"
           />
           <span className="font-display text-sm text-fg-subtle">
-            제출 받기 (켜면 세션 화면에 제출 칸이 열립니다)
+            제출 받기 (켜면 세션 화면에 제출란이 표시됩니다)
           </span>
         </label>
 

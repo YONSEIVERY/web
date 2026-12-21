@@ -186,8 +186,7 @@ function HallOfHonorSection({ sponsors }: { sponsors: Sponsor[] }) {
           명예의 전당
         </h2>
         <p className="about-anim-body mt-6 max-w-[58ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
-          VERY의 데모데이 상금과 학회 운영을 뒷받침해 주신 분들. 이 자리를
-          지켜 온 것은 이 이름들 덕분입니다.
+          VERY의 데모데이 상금과 학회 운영을 후원해 주신 분들입니다. 감사드립니다.
         </p>
         <div className="about-anim-meta mt-12 flex flex-col gap-14 md:gap-16">
           {prize.length > 0 && (
@@ -266,8 +265,8 @@ function RegisterCTASection() {
           알럼나이 등록
         </h2>
         <p className="about-anim-body mt-6 max-w-[58ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
-          VERY를 거쳐간 사람이라면 누구든, 본인 정보와 (있다면) 회사도 함께
-          알려주세요.
+          VERY 출신이라면 누구나 등록하실 수 있습니다. 창업한 회사가 있다면 함께
+          등록해주세요.
         </p>
         <div className="about-anim-meta mt-10 flex flex-wrap items-center gap-6 md:gap-8">
           <Link

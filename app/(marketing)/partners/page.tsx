@@ -10,7 +10,7 @@ import { PartnerApplicationForm } from '@/components/forms/partner-application-f
 export const metadata = pageMeta({
   title: '파트너',
   description:
-    'VERY의 산업·자본·교내 파트너십. 학회 팀이 학기 안에서 직접 만나는 기업·VC·교내 트랙.',
+    'VERY의 기업, VC, 교내 파트너십과 진행 방식을 소개합니다.',
   path: '/partners',
 })
 
@@ -213,8 +213,8 @@ function ApplySection() {
           파트너십 신청
         </h2>
         <p className="about-anim-body mt-6 max-w-[58ch] text-base leading-[1.8] text-fg-subtle md:text-lg">
-          기업·자본·교내 어느 갈래든, 학기 안으로 함께 들어올 분이라면 아래로
-          신청해 주세요. 검토 후 신청자 이메일로 회신드립니다.
+          기업, VC, 교내 기관 모두 신청하실 수 있습니다. 검토 후 신청자 이메일로
+          회신드립니다.
         </p>
         <div className="about-anim-meta mt-12 border-t border-border pt-10">
           <PartnerApplicationForm />

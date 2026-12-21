@@ -321,12 +321,12 @@ async function StatsSection() {
     {
       value: String(yearsActive),
       label: '년의 활동',
-      caption: '벤처창업연구회로 시작한 시간',
+      caption: '1997년 벤처창업연구회로 시작',
     },
     {
       value: String(siteConfig.cohort),
       label: '번째 기수',
-      caption: '학기마다 다진 한 묶음의 지반',
+      caption: '현재 활동 기수',
     },
     {
       value: `${STATS.alumniCount}+`,
@@ -336,7 +336,7 @@ async function StatsSection() {
     {
       value: `${STATS.startupsCount}+`,
       label: '개의 창업팀',
-      caption: '학회를 거쳐간 팀들',
+      caption: 'VERY 출신 창업팀',
     },
   ]
 
@@ -350,7 +350,7 @@ async function StatsSection() {
         id="stats-heading"
         className="stats-anim-eyebrow font-display text-2xl font-bold tracking-tight text-fg-primary md:text-3xl"
       >
-        {siteConfig.sinceYear}년부터 멈춘 적 없이 이어져 왔습니다
+        숫자로 보는 VERY
       </h2>
 
       <hr

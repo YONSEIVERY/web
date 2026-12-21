@@ -25,7 +25,7 @@ export default function RecruitApplicantConfirmation(p: Props) {
               접수 파일: {p.fileName}
             </Text>
             <Text style={{ margin: '12px 0 4px', fontSize: '13px', lineHeight: '1.8', color: '#57534e' }}>
-              서류 결과와 면접 일정은 이 메일 주소와 남겨주신 연락처로
+              서류 결과와 면접 일정은 이 메일 주소와 지원 시 입력하신 연락처로
               안내드립니다. 제출 내용 수정이 필요하면
               yonseivery1997@gmail.com으로 연락해주세요.
             </Text>

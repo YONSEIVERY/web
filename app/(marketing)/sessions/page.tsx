@@ -34,7 +34,7 @@ const SESSIONS_HERO = {
   headlineLine1: '한 학기,',
   headlineLine2: '주간 세션 구조',
   subline:
-    '정규 4단계 트랙과 보조 3세션이 매주 함께 굴러갑니다. 시장에서 시작해, 시장에서 검증하고, 시장에서 발표합니다.',
+    '정규 커리큘럼 4단계와 보조 세션 3종을 매주 병행합니다.',
 }
 
 async function SessionsHero() {

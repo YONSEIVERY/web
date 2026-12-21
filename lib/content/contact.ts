@@ -10,7 +10,7 @@ import { SITE } from './site'
 export const CONTACT = {
   hero: {
     headlineLine1: 'Get in touch',
-    headlineLine2: '사람이 직접 답장합니다.',
+    headlineLine2: '무엇이든 문의해주세요.',
     subline:
       '모집·파트너십·언론 문의는 이메일과 인스타그램으로 받고 있습니다.',
   },
@@ -34,7 +34,7 @@ export const CONTACT = {
         mono: 'INSTAGRAM',
         label: '@very_yonsei',
         href: SITE.instagram,
-        note: '학기 중 가장 자주 업데이트되는 채널. 모집 시즌 공지도 여기에 가장 먼저 올라옵니다.',
+        note: '학기 중 가장 자주 업데이트되는 채널. 모집 일정도 여기에 가장 먼저 공지합니다.',
         external: true,
       },
       {
@@ -52,11 +52,11 @@ export const CONTACT = {
     items: [
       {
         q: '학회는 언제 모집하나요?',
-        a: '학기 시작 전(보통 2월·8월) 시즌으로 모집합니다. 정확한 일정은 인스타그램에 가장 먼저 올라갑니다.',
+        a: '학기 시작 전(보통 2월·8월) 시즌으로 모집합니다. 정확한 일정은 인스타그램에 가장 먼저 공지합니다.',
       },
       {
         q: '연세대학교 학생만 지원할 수 있나요?',
-        a: '기본은 연세대 재학생 대상이지만, 시즌별로 외부 협업 트랙이 열리기도 합니다. 시즌 공지를 참고해 주세요.',
+        a: '네, 연세대학교 재학생, 휴학생, 대학원생이 지원할 수 있습니다.',
       },
       {
         q: '회신은 얼마나 걸리나요?',
@@ -66,8 +66,8 @@ export const CONTACT = {
   },
   closing: {
     label: 'STILL HERE',
-    title: '메시지를 기다리고 있습니다.',
-    body: '문의든 협업 제안이든, 짧게 남겨주시면 담당자가 확인 후 이메일로 회신드립니다.',
+    title: '궁금한 점이 있으시면 연락 주세요.',
+    body: '문의나 협업 제안을 보내주시면 담당자가 확인 후 이메일로 회신드립니다.',
     primary: { label: 'EMAIL US', href: `mailto:${SITE.email}` },
     secondary: { label: '@VERY_YONSEI', href: SITE.instagram },
   },
