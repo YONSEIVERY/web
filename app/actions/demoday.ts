@@ -2,8 +2,15 @@
 import { headers } from 'next/headers'
 import { supabaseService } from '@/lib/supabase/service'
 import { checkRateLimit } from '@/lib/server/rate-limit'
-import { sendDemodayAttendeeNotification } from '@/lib/email/notifications'
-import { getCurrentDemoday, isDemodayEnded } from '@/lib/demoday/queries'
+import {
+  sendDemodayApplicantConfirmation,
+  sendDemodayAttendeeNotification,
+} from '@/lib/email/notifications'
+import {
+  getCurrentDemoday,
+  isRegisterOpen,
+  isRegisterPastDeadline,
+} from '@/lib/demoday/queries'
 import type { DemodayFormState } from './demoday-state'
 
 /**
@@ -53,10 +60,12 @@ export async function submitDemodayAttendee(
   if (!current) {
     return { status: 'error', message: '진행 중인 데모데이가 없습니다.' }
   }
-  if (!current.register_open || isDemodayEnded(current)) {
+  if (!isRegisterOpen(current)) {
     return {
       status: 'error',
-      message: '지금은 신청을 받고 있지 않습니다. 인스타그램으로 일정을 확인해주세요.',
+      message: isRegisterPastDeadline(current)
+        ? '참관 신청이 마감되었습니다.'
+        : '지금은 신청을 받고 있지 않습니다. 인스타그램으로 일정을 확인해주세요.',
     }
   }
 
@@ -160,7 +169,7 @@ export async function submitDemodayAttendee(
     return { status: 'error', message: '저장에 실패했습니다.' }
   }
 
-  await sendDemodayAttendeeNotification({
+  const notify = sendDemodayAttendeeNotification({
     eventId: current.id,
     attendeeId,
     volume: current.volume,
@@ -181,6 +190,7 @@ export async function submitDemodayAttendee(
     newsConsent,
     inquiry,
   })
+  await Promise.all([notify, sendDemodayApplicantConfirmation({ to: email, event: current })])
 
   return { status: 'success' }
 }

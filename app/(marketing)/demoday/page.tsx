@@ -7,6 +7,7 @@ import {
   getCurrentDemoday,
   getDemodayVolumes,
   isDemodayEnded,
+  isRegisterOpen,
   type DemodayEvent,
   type DemodayScheduleItem,
 } from '@/lib/demoday/queries'
@@ -67,7 +68,7 @@ export default async function DemodayPage() {
       )}
       <VolumesSection volumes={volumes} />
       <AudienceSection ended={ended} />
-      <ClosingSection current={current} ended={ended} />
+      <ClosingSection current={current} />
     </main>
   )
 }
@@ -84,7 +85,11 @@ function DemodayHero({ current, ended }: { current: DemodayEvent | null; ended: 
   const location = current?.location ?? null
   const locationNote = current?.location_note ?? null
   const introText = current?.intro_text ?? subline
-  const showRegister = (current?.register_open ?? false) && !ended
+  const showRegister = isRegisterOpen(current)
+  const deadlineLine =
+    showRegister && current?.register_deadline
+      ? `${formatKstRange(current.register_deadline, null)}까지`
+      : null
   return (
     <section className="about-hero relative px-6 pt-28 pb-24 md:px-10 md:pt-44 md:pb-32">
       <div className="md:grid md:grid-cols-12 md:items-start md:gap-x-10 lg:gap-x-16">
@@ -139,6 +144,14 @@ function DemodayHero({ current, ended }: { current: DemodayEvent | null; ended: 
                             {locationNote}
                           </span>
                         )}
+                      </dd>
+                    </div>
+                  )}
+                  {deadlineLine && (
+                    <div className="sm:col-span-2">
+                      <dt className="ui-meta text-fg-muted">신청 마감</dt>
+                      <dd className="text-fg-primary mt-1 text-lg font-semibold tracking-tight tabular-nums">
+                        {deadlineLine}
                       </dd>
                     </div>
                   )}
@@ -272,7 +285,7 @@ function VolumesSection({ volumes }: { volumes: DemodayEvent[] }) {
             const status = v.is_current
               ? isDemodayEnded(v)
                 ? 'ENDED'
-                : v.register_open
+                : isRegisterOpen(v)
                   ? 'OPEN'
                   : 'UPCOMING'
               : 'CLOSED'
@@ -366,9 +379,9 @@ function AudienceSection({ ended }: { ended: boolean }) {
   )
 }
 
-function ClosingSection({ current, ended }: { current: DemodayEvent | null; ended: boolean }) {
+function ClosingSection({ current }: { current: DemodayEvent | null }) {
   const { title, body, primary, secondary } = DEMODAY.closing
-  const registerOpen = (current?.register_open ?? false) && !ended
+  const registerOpen = isRegisterOpen(current)
   return (
     <section className="about-section relative grid grid-cols-12 gap-x-8 px-6 py-32 md:gap-x-12 md:px-10 md:py-40">
       <div className="col-span-12 md:col-span-8 md:col-start-3">

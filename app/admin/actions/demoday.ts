@@ -108,6 +108,7 @@ export async function updateDemodayEvent(
 
   const eventDateRaw = String(formData.get('event_date') ?? '').trim()
   const eventEndDateRaw = String(formData.get('event_end_date') ?? '').trim()
+  const registerDeadlineRaw = String(formData.get('register_deadline') ?? '').trim()
   const location = String(formData.get('location') ?? '').trim() || null
   const locationNote =
     String(formData.get('location_note') ?? '').trim() || null
@@ -133,6 +134,7 @@ export async function updateDemodayEvent(
     .update({
       event_date: eventDate,
       event_end_date: eventEndDate,
+      register_deadline: registerDeadlineRaw ? kstLocalToISO(registerDeadlineRaw) : null,
       location,
       location_note: locationNote,
       intro_text: introText,

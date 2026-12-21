@@ -57,7 +57,8 @@ export function DemodayAttendeeForm({
   if (state.status === 'success')
     return (
       <SuccessPanel title="참관 신청을 접수했습니다.">
-        행사 안내는 적어주신 메일로 보내드립니다.
+        적어주신 주소로 접수 확인 메일을 보내드립니다. 몇 분 안에 오지 않으면 스팸함을
+        확인해주세요.
         {dateLine && (
           <span className="mt-1 block font-semibold text-fg-primary">
             {dateLine}에 뵙겠습니다.
