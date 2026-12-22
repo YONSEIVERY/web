@@ -155,7 +155,8 @@ h2 { font-size: calc(var(--u) * 116); }
 .award input::placeholder { color: rgb(255 255 255 / .34); font-size: calc(var(--u) * 54); font-weight: 600; letter-spacing: -.02em; }
 .award input:focus { outline: 0; border-color: var(--sky); }
 .list { margin-top: auto; }
-.list p { font-size: calc(var(--u) * 45); font-weight: 750; letter-spacing: -.03em; line-height: 1.38; }
+.list { columns: 2; column-gap: calc(var(--u) * 70); width: fit-content; }
+.list p { font-size: calc(var(--u) * 46); font-weight: 750; letter-spacing: -.03em; line-height: 1.7; white-space: nowrap; }
 
 /* 마무리 */
 .dates { margin-top: auto; }
@@ -186,7 +187,7 @@ body.awake #hud { opacity: 1; }
   .slide { position: relative; inset: auto; min-height: 100svh; opacity: 1; visibility: visible; padding: calc(var(--u) * 110) calc(var(--u) * 60); }
   h1 { font-size: calc(var(--u) * 180); } h2, .award h2 { font-size: calc(var(--u) * 108); }
   .lead { font-size: calc(var(--u) * 48); }
-  .more { font-size: calc(var(--u) * 42); }
+  .more { font-size: calc(var(--u) * 42); } .list { columns: 1; }
   .guide div { grid-template-columns: 1fr; gap: calc(var(--u) * 10); }
   .rules, .goals, .guide, .table, .dates, .list { padding-top: calc(var(--u) * 80); }
   .split, #invest .split { grid-template-columns: 1fr; gap: calc(var(--u) * 70); align-items: start; }
@@ -398,13 +399,15 @@ const VOTE = '사전 투표'
 const AWARDS = [
   ['마감 1분 전', '마감 직전에 제출하고도 한 번도 늦지 않은 사람', '포털 제출 기록'],
   ['남의 덱도 파는 사람', '오늘 피치 가라오케에서 가장 설득력 있던 발표자', '현장 투표: 셋을 세면 동시에 가리켜 주세요'],
-  ['VC보다 무서운 질문', '손을 들면 발표자가 긴장하는 사람', VOTE],
-  ['첫인상 사기', '첫인상과 지금이 가장 다른 사람', VOTE],
+  ['VC보다 무서운 질문', '손만 들면 발표자 심장이 철렁하는 사람', VOTE],
+  ['첫인상 사기', 'MT 때 인상과 지금 인상이 가장 다른 사람', VOTE],
   ['환승창업', '아이템을 가장 과감하게 갈아탄 팀', VOTE],
+  ['강철 멘탈', '그렇게 까이고도 다음 주에 멀쩡하게 또 발표한 사람', VOTE],
+  ['뒤풀이 대표이사', '세션보다 뒤풀이에서 눈빛이 더 살아 있는 사람', VOTE],
   ['1호 매출', '데모데이 팀 중 가장 먼저 돈을 번 팀', '팀 발표 자료 기록'],
-  ['같이 창업하고 싶은 사람', '다음 창업을 함께하자고 제안하고 싶은 사람', VOTE],
-  ['10년 후 연사로 모실 사람', '언젠가 VERY 인사이트 세션에 연사로 돌아올 사람', VOTE],
-  ['44기 MVP', '이 사람 없이는 44기를 설명할 수 없습니다', VOTE],
+  ['같이 창업하고 싶은 사람', '이 사람 회사면 월급이 밀려도 한 달은 참는다', VOTE],
+  ['10년 후 연사로 모실 사람', '인사이트 세션 연사로 돌아올 것 같은 사람', VOTE],
+  ['44기 MVP', '이 사람 없었으면 44기 큰일 났다', VOTE],
 ]
 $('#awards .list').innerHTML = AWARDS.map(([a]) => `<p>${a}</p>`).join('')
 $('#end').insertAdjacentHTML('beforebegin', AWARDS.map(([a, desc, how], i) => `
