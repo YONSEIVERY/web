@@ -151,10 +151,11 @@ h2 { font-size: calc(var(--u) * 116); }
 .award h2 { font-size: calc(var(--u) * 190); letter-spacing: -.05em; line-height: 1.05; text-wrap: balance; max-width: calc(var(--u) * 1100); }
 .award .how { font-size: calc(var(--u) * 36); font-weight: 600; letter-spacing: -.015em; color: var(--sky); margin-top: calc(var(--u) * 18); }
 .award input { margin-top: auto; width: 100%; border: 0; border-bottom: calc(var(--u) * 3) solid rgb(255 255 255 / .3); background: none; font-size: calc(var(--u) * 120); font-weight: 800; letter-spacing: -.04em; padding: 0 0 calc(var(--u) * 14); border-radius: 0; }
+.award .why { font-size: calc(var(--u) * 40); font-weight: 500; letter-spacing: -.015em; line-height: 1.45; min-height: 1.45em; margin-top: calc(var(--u) * 20); }
 .award input::placeholder { color: rgb(255 255 255 / .34); font-size: calc(var(--u) * 54); font-weight: 600; letter-spacing: -.02em; }
 .award input:focus { outline: 0; border-color: var(--sky); }
 .list { margin-top: auto; }
-.list p { font-size: calc(var(--u) * 60); font-weight: 750; letter-spacing: -.035em; line-height: 1.36; }
+.list p { font-size: calc(var(--u) * 45); font-weight: 750; letter-spacing: -.03em; line-height: 1.38; }
 
 /* 마무리 */
 .dates { margin-top: auto; }
@@ -170,7 +171,12 @@ body.awake #hud { opacity: 1; }
 #pill { position: fixed; left: calc(var(--u) * 36); bottom: calc(var(--u) * 30); font-size: calc(var(--u) * 34); font-weight: 700; background: var(--cobalt); color: #fff; border: 0; border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 14) calc(var(--u) * 22); line-height: 1; z-index: 5; }
 #pill[hidden] { display: none; }
 #help { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; border: 0; padding: calc(var(--u) * 56) calc(var(--u) * 64); border-radius: calc(var(--u) * 16); background: #fff; color: var(--ink); font-size: calc(var(--u) * 34); line-height: 1.7; }
-#help::backdrop { background: rgb(0 0 0 / .6); }
+#winners { position: fixed; inset: 0; margin: auto; width: calc(var(--u) * 1400); border: 0; padding: calc(var(--u) * 48); border-radius: calc(var(--u) * 16); background: #fff; color: var(--ink); font-size: calc(var(--u) * 28); }
+#winners textarea { width: 100%; height: calc(var(--u) * 560); margin: calc(var(--u) * 24) 0; padding: calc(var(--u) * 20); font: inherit; line-height: 1.6; border: 1px solid #8a8f9a; border-radius: calc(var(--u) * 10); }
+#winners div { display: flex; justify-content: flex-end; gap: calc(var(--u) * 16); }
+#winners button { border: 0; border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 18) calc(var(--u) * 28); background: #e6e8ee; font-weight: 650; }
+#winners button[value=save] { background: var(--cobalt); color: #fff; }
+#winners::backdrop, #help::backdrop { background: rgb(0 0 0 / .6); }
 #help kbd { font: inherit; font-weight: 750; display: inline-block; min-width: calc(var(--u) * 250); }
 
 /* 휴대폰 세로: 넘기는 대신 아래로 읽는다 */
@@ -355,8 +361,18 @@ body.awake #hud { opacity: 1; }
   <div><kbd>R</kbd>타이머 초기화</div>
   <div><kbd>↑ ↓</kbd>30초 더하기, 빼기</div>
   <div><kbd>N</kbd>다음 팀, 반론으로 넘기기</div>
+  <div><kbd>Enter</kbd>어워즈 수상자 공개</div>
+  <div><kbd>W</kbd>어워즈 수상자 미리 넣기</div>
   <div><kbd>F</kbd>전체 화면</div>
   <div><kbd>Home, End</kbd>첫 화면, 마지막 화면</div>
+</dialog>
+
+<dialog id="winners">
+  <form method="dialog">
+    <p>한 행에 하나씩, 부문 | 수상자 | 이유 순서로 적습니다. 이 브라우저에만 저장됩니다.</p>
+    <textarea spellcheck="false" aria-label="수상자 목록"></textarea>
+    <div><button value="">닫기</button><button value="save">저장하고 모두 가리기</button></div>
+  </form>
 </dialog>
 
 <script type="module">
@@ -378,15 +394,17 @@ const SPEAKERS = short ? 3 : 5
 if (short) $$('[data-long]').forEach((el) => (el.matches('.slide') ? (el.className = '', el.hidden = true) : el.remove()))
 
 /* ---------- 어워즈 화면은 부문마다 한 장 ---------- */
-const VOTE = '현장 투표: 셋을 세면 동시에 가리켜 주세요'
+const VOTE = '사전 투표'
 const AWARDS = [
   ['마감 1분 전', '마감 직전에 제출하고도 한 번도 늦지 않은 사람', '포털 제출 기록'],
-  ['남의 덱도 파는 사람', '오늘 피치 가라오케에서 가장 설득력 있던 발표자', VOTE],
-  ['환승창업', '아이템을 가장 과감하게 갈아탄 팀', VOTE],
+  ['남의 덱도 파는 사람', '오늘 피치 가라오케에서 가장 설득력 있던 발표자', '현장 투표: 셋을 세면 동시에 가리켜 주세요'],
   ['VC보다 무서운 질문', '손을 들면 발표자가 긴장하는 사람', VOTE],
+  ['첫인상 사기', '첫인상과 지금이 가장 다른 사람', VOTE],
+  ['환승창업', '아이템을 가장 과감하게 갈아탄 팀', VOTE],
   ['1호 매출', '데모데이 팀 중 가장 먼저 돈을 번 팀', '팀 발표 자료 기록'],
+  ['같이 창업하고 싶은 사람', '다음 창업을 함께하자고 제안하고 싶은 사람', VOTE],
   ['10년 후 연사로 모실 사람', '언젠가 VERY 인사이트 세션에 연사로 돌아올 사람', VOTE],
-  ['44기 MVP', '이 사람 없이는 44기를 설명할 수 없습니다', '학회장단 선정'],
+  ['44기 MVP', '이 사람 없이는 44기를 설명할 수 없습니다', VOTE],
 ]
 $('#awards .list').innerHTML = AWARDS.map(([a]) => `<p>${a}</p>`).join('')
 $('#end').insertAdjacentHTML('beforebegin', AWARDS.map(([a, desc, how], i) => `
@@ -394,15 +412,52 @@ $('#end').insertAdjacentHTML('beforebegin', AWARDS.map(([a, desc, how], i) => `
     <h2>${a}</h2>
     <p class="lead">${desc}</p>
     <p class="how">${how}</p>
-    <input aria-label="${a} 수상자" placeholder="수상자를 입력하고 Enter" autocomplete="off" spellcheck="false">
+    <input aria-label="${a} 수상자" autocomplete="off" spellcheck="false">
+    <p class="why" aria-live="polite"></p>
   </section>`).join(''))
-mem.winners ??= {}
-$$('.award input').forEach((el, i) => {
+/* 투표 결과는 저장소에 두지 않는다. 발표자가 W 창에 붙여 넣은 값(won)만 이 브라우저에 두고, 공개한 것(shown)만 화면에 보인다. */
+mem.won ??= {}
+mem.shown ??= {}
+const inputs = $$('.award input')
+function drawAwards() {
+  inputs.forEach((el, i) => {
+    const name = AWARDS[i][0], shown = mem.shown[name]
+    el.value = shown?.who ?? ''
+    el.placeholder = mem.won[name] ? '수상자는?' : '수상자를 입력하고 Enter'
+    el.nextElementSibling.textContent = shown?.why ?? ''
+  })
+}
+/* 미리 넣은 수상자가 아직 가려져 있으면 공개하고 true를 돌려준다. */
+function reveal() {
+  const i = inputs.findIndex((el) => slides[at].contains(el)), name = AWARDS[i]?.[0]
+  if (!mem.won[name] || mem.shown[name]) return false
+  mem.shown[name] = mem.won[name]; save(); drawAwards(); quake = 1
+  return true
+}
+inputs.forEach((el, i) => {
   const name = AWARDS[i][0]
-  el.value = mem.winners[name] ?? ''
-  el.addEventListener('input', () => { mem.winners[name] = el.value; save() })
-  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { el.blur(); quake = 1 } })
+  el.addEventListener('input', () => {
+    if (el.value) mem.shown[name] = { ...mem.shown[name], who: el.value }
+    else delete mem.shown[name]
+    save()
+  })
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { el.blur(); if (!reveal()) quake = 1 } })
 })
+drawAwards()
+$('#winners').addEventListener('close', () => {
+  if ($('#winners').returnValue !== 'save') return
+  mem.won = {}; mem.shown = {}
+  for (const line of $('#winners textarea').value.split('\n')) {
+    const [name, who, ...why] = line.split('|').map((t) => t.trim())
+    if (who && AWARDS.some(([a]) => a === name)) mem.won[name] = { who, why: why.join(' | ') }
+  }
+  save(); drawAwards()
+})
+function openWinners() {
+  $('#winners textarea').value = AWARDS.map(([a]) => [a, mem.won[a]?.who ?? '', mem.won[a]?.why ?? ''].join(' | ')).join('\n')
+  $('#winners').returnValue = ''
+  $('#winners').showModal()
+}
 
 /* ---------- 진행 순서 ---------- */
 $('#table .table').innerHTML = (short ? PROGRAM_2H : PROGRAM)
@@ -661,6 +716,8 @@ function show(n, push = true) {
   if (s.id === 'ring') paintArcs()
   document.activeElement?.blur?.()
 }
+/* 어워즈에서는 수상자를 먼저 공개하고, 한 번 더 누르면 다음 화면으로 간다. */
+function next() { if (!reveal()) show(at + 1) }
 addEventListener('hashchange', () => { const i = slides.findIndex((s) => '#' + s.id === location.hash); if (i >= 0) show(i, false) })
 const timerHere = () => timers[$('.timer', slides[at])?.dataset.id]
 function full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() }
@@ -670,13 +727,13 @@ function nextTeam() {
   if (id === 'karaoke' && mem.pairs) pickPair((mem.kNow + 1) % mem.pairs.length)
 }
 addEventListener('keydown', (e) => {
-  if (e.target.matches('input') || e.ctrlKey || e.metaKey || e.altKey || $('#help').open) return
+  if (e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]')) return
   const t = timerHere(), map = {
-    ArrowRight: () => show(at + 1), PageDown: () => show(at + 1), ArrowLeft: () => show(at - 1), PageUp: () => show(at - 1),
-    Home: () => show(0), End: () => show(slides.length - 1), ' ': () => (t ? t.toggle() : show(at + 1)),
+    ArrowRight: next, PageDown: next, Enter: reveal, w: openWinners, ArrowLeft: () => show(at - 1), PageUp: () => show(at - 1),
+    Home: () => show(0), End: () => show(slides.length - 1), ' ': () => (t ? t.toggle() : next()),
     ArrowUp: () => t?.plus(), ArrowDown: () => t?.minus(), r: () => t && (t.again ?? t.reset).call(t), n: nextTeam, f: full, '?': () => $('#help').showModal(),
   }
-  const key = { ㄱ: 'r', ㅜ: 'n', ㄹ: 'f' }[e.key] ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
+  const key = { ㄱ: 'r', ㅜ: 'n', ㄹ: 'f', ㅈ: 'w' }[e.key] ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
   if (e.code === 'Space' && e.target.matches('button, a')) return
   if (map[key]) { e.preventDefault(); map[key]() }
 })
