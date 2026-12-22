@@ -43,6 +43,11 @@ h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
 h1 { font-size: calc(var(--u) * 210); line-height: 1.02; }
 h2 { font-size: calc(var(--u) * 116); }
 .lead { font-size: calc(var(--u) * 54); line-height: 1.42; font-weight: 600; letter-spacing: -.02em; margin-top: calc(var(--u) * 36); }
+.more { font-size: calc(var(--u) * 38); line-height: 1.55; font-weight: 500; letter-spacing: -.015em; color: #4a4f59; margin-top: calc(var(--u) * 26); max-width: calc(var(--u) * 980); text-wrap: pretty; }
+.guide { margin-top: auto; }
+.guide div { display: grid; grid-template-columns: calc(var(--u) * 450) 1fr; align-items: baseline; padding: calc(var(--u) * 32) 0; border-top: 1px solid rgb(22 22 22 / .2); }
+.guide dt { font-size: calc(var(--u) * 54); font-weight: 750; letter-spacing: -.03em; }
+.guide dd { font-size: calc(var(--u) * 40); font-weight: 500; letter-spacing: -.015em; line-height: 1.45; }
 .rules { list-style: none; padding: 0; margin-top: auto; max-width: calc(var(--u) * 1080); }
 .rules li {
   font-size: calc(var(--u) * 40); line-height: 1.45; font-weight: 500; letter-spacing: -.015em;
@@ -93,7 +98,7 @@ h2 { font-size: calc(var(--u) * 116); }
 .pair.used { color: rgb(255 255 255 / .28); }
 
 /* 세 단계 길이 */
-.span { display: grid; grid-template-columns: 20fr 5fr 4fr; gap: calc(var(--u) * 12); margin-top: calc(var(--u) * 64); width: calc(var(--u) * 1080); }
+.span { display: grid; grid-template-columns: 20fr 8fr 8fr; gap: calc(var(--u) * 12); margin-top: calc(var(--u) * 44); width: calc(var(--u) * 1080); }
 .span div { background: var(--ink); color: #fff; padding: calc(var(--u) * 26) calc(var(--u) * 28); font-size: calc(var(--u) * 40); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; border-radius: calc(var(--u) * 6); white-space: nowrap; }
 .span div:nth-child(2) { background: var(--cobalt); }
 .span div:nth-child(3) { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 calc(var(--u) * 3) var(--ink); }
@@ -174,7 +179,9 @@ body.awake #hud { opacity: 1; }
   .slide { position: relative; inset: auto; min-height: 100svh; opacity: 1; visibility: visible; padding: calc(var(--u) * 110) calc(var(--u) * 60); }
   h1 { font-size: calc(var(--u) * 180); } h2, .award h2 { font-size: calc(var(--u) * 108); }
   .lead { font-size: calc(var(--u) * 48); }
-  .rules, .goals, .table, .dates, .list { padding-top: calc(var(--u) * 80); }
+  .more { font-size: calc(var(--u) * 42); }
+  .guide div { grid-template-columns: 1fr; gap: calc(var(--u) * 10); }
+  .rules, .goals, .guide, .table, .dates, .list { padding-top: calc(var(--u) * 80); }
   .split, #invest .split { grid-template-columns: 1fr; gap: calc(var(--u) * 70); align-items: start; }
   .span { width: 100%; grid-template-columns: 1fr; }
   .row { grid-template-columns: calc(var(--u) * 130) 1fr; font-size: calc(var(--u) * 46); }
@@ -220,10 +227,11 @@ body.awake #hud { opacity: 1; }
 <section class="slide" id="karaoke-rule" data-land="soft">
   <h2>피치 가라오케</h2>
   <p class="lead">처음 보는 다른 팀 덱으로 3분 동안 발표합니다.</p>
+  <p class="more">추첨된 팀에서 한 명씩 나와 다른 팀이 제출한 IR 덱을 받습니다. 미리 볼 시간 없이, 장표가 화면에 뜨는 대로 설명합니다. 덱만 보고도 내용이 전달되는지 확인하는 순서입니다.</p>
   <ul class="rules">
     <li>장표는 순서대로 넘기고, 건너뛸 수 없습니다.</li>
     <li>모르는 내용은 상상해서 말합니다.</li>
-    <li>덱 주인 팀은 발표자가 막힌 장표를 기록합니다.<br>그 장표는 데모데이 청중도 이해하지 못합니다.</li>
+    <li>덱 주인 팀은 발표자가 막힌 장표를 기록합니다.<br>처음 본 사람이 설명하지 못하면 데모데이 청중도 이해하지 못합니다.</li>
   </ul>
 </section>
 
@@ -237,12 +245,24 @@ body.awake #hud { opacity: 1; }
 <section class="slide" id="killer-rule" data-long data-land="rough">
   <h2>킬러 경쟁사 피칭</h2>
   <p class="lead">상대 팀을 시장에서 밀어낼 경쟁 스타트업을 설계합니다.</p>
-  <div class="span"><div>설계<br>20분</div><div>피칭<br>3분</div><div>반론<br>1분</div></div>
+  <p class="more">추첨으로 정한 상대 팀의 고객을 빼앗을 회사를 하나 만들고, 그 회사 대표가 되어 피칭합니다. 공격받은 팀은 바로 이어서 반론합니다.</p>
+  <div class="span"><div>설계 20분</div><div>피칭 3분</div><div>반론 1분</div></div>
   <ul class="rules">
-    <li>실존 기업을 참고해도 됩니다.</li>
+    <li>장표는 만들지 않고 말로만 발표합니다.</li>
     <li>공격 근거는 상대 팀 덱과 지금까지 받은 피드백에서 찾습니다.</li>
     <li>막지 못한 공격은 데모데이 예상 질문으로 정리해 팀별로 전달합니다.</li>
   </ul>
+</section>
+
+<section class="slide" id="killer-guide" data-long data-land="far">
+  <h2>3분 피칭에 담을 네&nbsp;가지</h2>
+  <p class="lead">앞 10분은 상대 덱에서 약점을 찾고, 뒤 10분은 내용을 정리합니다.</p>
+  <dl class="guide">
+    <div><dt>회사 소개</dt><dd>이름과 하는 일을 한 문장으로 말합니다. 실존 기업을 참고해도 됩니다.</dd></div>
+    <div><dt>빼앗을 고객</dt><dd>상대 팀 고객 중 누구를 가장 먼저 데려올지 정합니다.</dd></div>
+    <div><dt>상대보다 나은 점</dt><dd>가격, 속도, 편의성처럼 확실히 앞서는 것 하나만 고릅니다.</dd></div>
+    <div><dt>막기 어려운 이유</dt><dd>상대 팀이 알고도 바로 따라 할 수 없는 이유를 설명합니다.</dd></div>
+  </dl>
 </section>
 
 <section class="slide live" id="ring" data-long data-land="under">
@@ -270,6 +290,7 @@ body.awake #hud { opacity: 1; }
 <section class="slide" id="ir-rule" data-land="soft">
   <h2>실전 IR 피칭</h2>
   <p class="lead">데모데이와 같은 형식으로 팀당 5분 발표합니다.</p>
+  <p class="more">시간 배분과 장표 흐름을 데모데이와 같은 조건에서 점검합니다. 발표를 들으면서 모의 투자 때 어느 팀에 투자할지 생각해 주세요.</p>
   <ul class="rules">
     <li>5분이 지나면 발표를 끊습니다.</li>
     <li>발표 순서는 덱 제출의 역순입니다.</li>
@@ -286,11 +307,11 @@ body.awake #hud { opacity: 1; }
 <section class="slide" id="money" data-land="towers0">
   <h2>1인당 1억 원을 투자합니다</h2>
   <p class="lead">1,000만 원 칩 10개를 팀에 나눠 투자합니다.</p>
+  <p class="more">투자한 이유와 하지 않은 이유는 다음 날 팀별로 전달합니다.</p>
   <div class="chips"></div>
   <ul class="rules">
     <li>자기 팀에는 투자할 수 없고, 한 팀에 최대 5,000만 원까지 가능합니다.</li>
-    <li>투자한 팀마다 이유를 한 문장씩 적습니다.</li>
-    <li>투자하지 않은 팀 중 한 곳을 골라 그 이유도 적습니다.</li>
+    <li>투자한 팀마다 이유를 한 문장씩 적고,<br>투자하지 않은 팀도 한 곳을 골라 이유를 적습니다.</li>
   </ul>
 </section>
 
