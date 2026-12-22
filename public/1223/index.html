@@ -148,12 +148,13 @@ h2 { font-size: calc(var(--u) * 116); }
 
 /* 시리즈 A, 어워즈 */
 .huge { font-size: calc(var(--u) * 250); line-height: .96; }
-.award h2 { font-size: calc(var(--u) * 190); letter-spacing: -.05em; line-height: 1.05; }
+.award h2 { font-size: calc(var(--u) * 190); letter-spacing: -.05em; line-height: 1.05; text-wrap: balance; max-width: calc(var(--u) * 1100); }
+.award .how { font-size: calc(var(--u) * 36); font-weight: 600; letter-spacing: -.015em; color: var(--sky); margin-top: calc(var(--u) * 18); }
 .award input { margin-top: auto; width: 100%; border: 0; border-bottom: calc(var(--u) * 3) solid rgb(255 255 255 / .3); background: none; font-size: calc(var(--u) * 120); font-weight: 800; letter-spacing: -.04em; padding: 0 0 calc(var(--u) * 14); border-radius: 0; }
 .award input::placeholder { color: rgb(255 255 255 / .34); font-size: calc(var(--u) * 54); font-weight: 600; letter-spacing: -.02em; }
 .award input:focus { outline: 0; border-color: var(--sky); }
 .list { margin-top: auto; }
-.list p { font-size: calc(var(--u) * 84); font-weight: 780; letter-spacing: -.04em; line-height: 1.32; }
+.list p { font-size: calc(var(--u) * 60); font-weight: 750; letter-spacing: -.035em; line-height: 1.36; }
 
 /* 마무리 */
 .dates { margin-top: auto; }
@@ -333,8 +334,7 @@ body.awake #hud { opacity: 1; }
 </section>
 
 <section class="slide" id="awards" data-land="side">
-  <h2>VERY 어워즈 2026</h2>
-  <p class="lead">상품 없이 명예와 상장으로 시상합니다.</p>
+  <h2>영예로운 VERY 어워즈의<br>주인공은?</h2>
   <div class="list"></div>
 </section>
 
@@ -378,17 +378,29 @@ const SPEAKERS = short ? 3 : 5
 if (short) $$('[data-long]').forEach((el) => (el.matches('.slide') ? (el.className = '', el.hidden = true) : el.remove()))
 
 /* ---------- 어워즈 화면은 부문마다 한 장 ---------- */
-const AWARDS = ['올해의 피벗', '최다 고객 인터뷰', '최고의 삽질', '가장 아팠던 피드백', '최고의 팀워크']
-$('#awards .list').innerHTML = AWARDS.map((a) => `<p>${a}</p>`).join('')
-$('#end').insertAdjacentHTML('beforebegin', AWARDS.map((a, i) => `
+const VOTE = '현장 투표: 셋을 세면 동시에 가리켜 주세요'
+const AWARDS = [
+  ['마감 1분 전', '마감 직전에 제출하고도 한 번도 늦지 않은 사람', '포털 제출 기록'],
+  ['남의 덱도 파는 사람', '오늘 피치 가라오케에서 가장 설득력 있던 발표자', VOTE],
+  ['환승창업', '아이템을 가장 과감하게 갈아탄 팀', VOTE],
+  ['VC보다 무서운 질문', '손을 들면 발표자가 긴장하는 사람', VOTE],
+  ['1호 매출', '데모데이 팀 중 가장 먼저 돈을 번 팀', '팀 발표 자료 기록'],
+  ['10년 후 연사로 모실 사람', '언젠가 VERY 인사이트 세션에 연사로 돌아올 사람', VOTE],
+  ['44기 MVP', '이 사람 없이는 44기를 설명할 수 없습니다', '학회장단 선정'],
+]
+$('#awards .list').innerHTML = AWARDS.map(([a]) => `<p>${a}</p>`).join('')
+$('#end').insertAdjacentHTML('beforebegin', AWARDS.map(([a, desc, how], i) => `
   <section class="slide live award" id="award${i}" data-land="winner">
     <h2>${a}</h2>
+    <p class="lead">${desc}</p>
+    <p class="how">${how}</p>
     <input aria-label="${a} 수상자" placeholder="수상자를 입력하고 Enter" autocomplete="off" spellcheck="false">
   </section>`).join(''))
 mem.winners ??= {}
 $$('.award input').forEach((el, i) => {
-  el.value = mem.winners[i] ?? ''
-  el.addEventListener('input', () => { mem.winners[i] = el.value; save() })
+  const name = AWARDS[i][0]
+  el.value = mem.winners[name] ?? ''
+  el.addEventListener('input', () => { mem.winners[name] = el.value; save() })
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { el.blur(); quake = 1 } })
 })
 
