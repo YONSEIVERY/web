@@ -75,6 +75,13 @@ const nextConfig: NextConfig = {
         destination: '/cohorts#alumni',
         permanent: false,
       },
+      // 44기 어워즈 투표 폼. 진행 화면의 QR과 톡방 공지가 이 주소를 쓴다.
+      {
+        source: '/vote',
+        destination:
+          'https://docs.google.com/forms/d/1MXUa0HLgnuGiukTRf6FH6V-1LF9BzMyo2gp4B4WmGP0/viewform',
+        permanent: false,
+      },
     ]
   },
 }
