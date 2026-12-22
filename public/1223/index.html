@@ -143,6 +143,8 @@ h2 { font-size: calc(var(--u) * 116); }
 #invest h2 { font-size: calc(var(--u) * 104); }
 #invest .lead { font-size: calc(var(--u) * 44); }
 .qr { width: calc(var(--u) * 660); height: calc(var(--u) * 660); background: #fff; padding: calc(var(--u) * 16); border-radius: calc(var(--u) * 12); display: block; }
+.vote { text-align: center; font-size: calc(var(--u) * 42); font-weight: 700; letter-spacing: -.025em; line-height: 1.35; }
+.vote img { width: calc(var(--u) * 440); background: #fff; padding: calc(var(--u) * 12); border-radius: calc(var(--u) * 12); display: block; margin: calc(var(--u) * 24) auto calc(var(--u) * 18); }
 .url { font-size: calc(var(--u) * 47); font-weight: 700; letter-spacing: -.025em; margin-top: calc(var(--u) * 30); }
 #invest .clock { font-size: calc(var(--u) * 300); }
 
@@ -292,7 +294,10 @@ body.awake #hud { opacity: 1; }
 <section class="slide live" id="rest" data-land="clock">
   <h2>휴식</h2>
   <p class="lead">다음 순서는 실전 IR 피칭입니다. 발표 자료를 준비해 주세요.</p>
-  <div class="bottom"><div class="timer" data-id="rest" data-min="10"></div></div>
+  <div class="bottom">
+    <div class="timer" data-id="rest" data-min="10"></div>
+    <div class="vote"><p>쉬는 동안 VERY 어워즈에<br>투표해 주세요</p><img src="/1223/vote.svg" alt="VERY 어워즈 투표 폼 QR 코드"><p class="link">yonseivery.com/vote</p></div>
+  </div>
 </section>
 
 <section class="slide" id="ir-rule" data-land="soft">
@@ -393,9 +398,15 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)) } catc
 const short = new URLSearchParams(location.search).get('v') === '2h'
 const SPEAKERS = short ? 3 : 5
 if (short) $$('[data-long]').forEach((el) => (el.matches('.slide') ? (el.className = '', el.hidden = true) : el.remove()))
+/* 2시간 버전은 휴식이 IR 피칭 다음에 온다(PROGRAM_2H와 같은 순서). */
+if (short) {
+  $('#ir').after($('#rest'))
+  $('#rest .lead').textContent = '다음 순서는 모의 투자입니다. 투자할 팀을 정해 주세요.'
+  $('#rest .timer').dataset.min = 5
+}
 
 /* ---------- 어워즈 화면은 부문마다 한 장 ---------- */
-const VOTE = '사전 투표'
+const VOTE = '44기 투표'
 const AWARDS = [
   ['마감 1분 전', '마감 직전에 제출하고도 한 번도 늦지 않은 사람', '포털 제출 기록'],
   ['남의 덱도 파는 사람', '오늘 피치 가라오케에서 가장 설득력 있던 발표자', '현장 투표: 셋을 세면 동시에 가리켜 주세요'],
