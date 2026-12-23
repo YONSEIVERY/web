@@ -12,7 +12,7 @@ export const TEAMS = [
   'TICKER',
 ]
 
-export const PROGRAM = ['피치 가라오케', '킬러 경쟁사 피칭', '휴식', '실전 IR 피칭', '모의 투자', 'VERY 어워즈']
+export const PROGRAM = ['피치 가라오케', '실전 IR 피칭', '휴식', '킬러 경쟁사 피칭', '모의 투자', 'VERY 어워즈']
 // 2시간 안에 마칠 때 쓴다(주소 뒤 ?v=2h).
 export const PROGRAM_2H = ['피치 가라오케', '실전 IR 피칭', '휴식', '모의 투자', 'VERY 어워즈']
 

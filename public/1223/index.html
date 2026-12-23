@@ -253,6 +253,43 @@ body.awake #hud { opacity: 1; }
   </div>
 </section>
 
+<section class="slide" id="ir-rule" data-land="soft">
+  <h2>실전 IR 피칭</h2>
+  <p class="lead">데모데이와 같은 형식으로 팀당 5분 발표합니다.</p>
+  <p class="more">시간 배분과 장표 흐름을 데모데이와 같은 조건에서 점검합니다.</p>
+  <ul class="rules">
+    <li>5분이 지나면 발표를 끊습니다.</li>
+    <li>발표 순서는 덱 제출의 역순입니다.</li>
+    <li data-long>다음 순서에서 이 중 한 팀을 공격합니다. 약점을 메모해 주세요.</li>
+  </ul>
+</section>
+
+<section class="slide" id="money" data-land="towers0">
+  <h2>1인당 1억 원을 투자합니다</h2>
+  <p class="lead">1,000만 원 칩 10개를 팀에 나눠 투자합니다.</p>
+  <p class="more">발표를 들으면서 투자할 팀과 이유를 정해 주세요.</p>
+  <div class="chips"></div>
+  <ul class="rules">
+    <li>자기 팀에는 투자할 수 없고, 한 팀에 최대 5,000만 원까지 가능합니다.</li>
+    <li>투자한 팀마다 이유를 한 문장씩 적고,<br>투자하지 않은 팀도 한 곳을 골라 이유를 적습니다.</li>
+  </ul>
+</section>
+
+<section class="slide live" id="ir" data-land="clock">
+  <div class="teams"></div>
+  <div class="name"></div>
+  <div class="bottom"><div class="timer" data-id="ir" data-min="5"></div></div>
+</section>
+
+<section class="slide live" id="rest" data-land="clock">
+  <h2>휴식</h2>
+  <p class="lead">다음 순서는 킬러 경쟁사 피칭입니다. 공격할 팀은 추첨합니다.</p>
+  <div class="bottom">
+    <div class="timer" data-id="rest" data-min="5"></div>
+    <div class="vote"><p>쉬는 동안 VERY 어워즈에<br>투표해 주세요</p><img src="/1223/vote.svg" alt="VERY 어워즈 투표 폼 QR 코드"><p class="link">yonseivery.com/vote</p></div>
+  </div>
+</section>
+
 <section class="slide" id="killer-rule" data-long data-land="rough">
   <h2>킬러 경쟁사 피칭</h2>
   <p class="lead">상대 팀을 시장에서 밀어낼 경쟁 스타트업을 설계합니다.</p>
@@ -260,7 +297,7 @@ body.awake #hud { opacity: 1; }
   <div class="span"><div>설계 15분</div><div>피칭 3분</div><div>반론 1분</div></div>
   <ul class="rules">
     <li>장표는 만들지 않고 말로만 발표합니다.</li>
-    <li>공격 근거는 상대 팀 덱과 지금까지 받은 피드백에서 찾습니다.</li>
+    <li>공격 근거는 방금 들은 발표와 상대 팀 덱에서 찾습니다.</li>
     <li>막지 못한 공격은 데모데이 예상 질문으로 정리해 팀별로 전달합니다.</li>
   </ul>
 </section>
@@ -290,43 +327,6 @@ body.awake #hud { opacity: 1; }
     <div class="side" data-side="defend"><small>반론</small><span></span></div>
   </div>
   <div class="bottom"><div class="timer" data-id="duel" data-min="3"></div></div>
-</section>
-
-<section class="slide live" id="rest" data-land="clock">
-  <h2>휴식</h2>
-  <p class="lead">다음 순서는 실전 IR 피칭입니다. 발표 자료를 준비해 주세요.</p>
-  <div class="bottom">
-    <div class="timer" data-id="rest" data-min="5"></div>
-    <div class="vote"><p>쉬는 동안 VERY 어워즈에<br>투표해 주세요</p><img src="/1223/vote.svg" alt="VERY 어워즈 투표 폼 QR 코드"><p class="link">yonseivery.com/vote</p></div>
-  </div>
-</section>
-
-<section class="slide" id="ir-rule" data-land="soft">
-  <h2>실전 IR 피칭</h2>
-  <p class="lead">데모데이와 같은 형식으로 팀당 5분 발표합니다.</p>
-  <p class="more">시간 배분과 장표 흐름을 데모데이와 같은 조건에서 점검합니다.</p>
-  <ul class="rules">
-    <li>5분이 지나면 발표를 끊습니다.</li>
-    <li>발표 순서는 덱 제출의 역순입니다.</li>
-    <li data-long>앞에서 받은 공격을 반영해 발표합니다.</li>
-  </ul>
-</section>
-
-<section class="slide" id="money" data-land="towers0">
-  <h2>1인당 1억 원을 투자합니다</h2>
-  <p class="lead">1,000만 원 칩 10개를 팀에 나눠 투자합니다.</p>
-  <p class="more">발표를 들으면서 투자할 팀과 이유를 정해 주세요.</p>
-  <div class="chips"></div>
-  <ul class="rules">
-    <li>자기 팀에는 투자할 수 없고, 한 팀에 최대 5,000만 원까지 가능합니다.</li>
-    <li>투자한 팀마다 이유를 한 문장씩 적고,<br>투자하지 않은 팀도 한 곳을 골라 이유를 적습니다.</li>
-  </ul>
-</section>
-
-<section class="slide live" id="ir" data-land="clock">
-  <div class="teams"></div>
-  <div class="name"></div>
-  <div class="bottom"><div class="timer" data-id="ir" data-min="5"></div></div>
 </section>
 
 <section class="slide live" id="invest" data-land="towers">
@@ -399,9 +399,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)) } catc
 const short = new URLSearchParams(location.search).get('v') === '2h'
 const SPEAKERS = short ? 3 : 5
 if (short) $$('[data-long]').forEach((el) => (el.matches('.slide') ? (el.className = '', el.hidden = true) : el.remove()))
-/* 2시간 버전은 휴식이 IR 피칭 다음에 온다(PROGRAM_2H와 같은 순서). */
 if (short) {
-  $('#ir').after($('#rest'))
   $('#rest .lead').textContent = '다음 순서는 모의 투자입니다. 투자할 팀을 정해 주세요.'
 }
 
