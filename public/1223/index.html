@@ -231,7 +231,7 @@ body.awake #hud { opacity: 1; }
   <div class="goals">
     <p>투자자들의 반응을 확인합니다<span>모금액과 함께 투자한 이유, 투자하지 않은 이유를 받습니다.</span></p>
     <p data-long>경쟁사에게 먼저 공격받습니다<span>데모데이 질의응답을 미리 연습합니다.</span></p>
-    <p>44기 한 학기를 마무리합니다<span>마지막 순서는 VERY 어워즈입니다.</span></p>
+    <p>44기 한 학기를 마무리합니다<span>올해 마지막 대면 세션입니다.</span></p>
   </div>
 </section>
 
@@ -291,7 +291,7 @@ body.awake #hud { opacity: 1; }
   <p class="lead">다음 순서는 킬러 경쟁사 피칭입니다. 공격할 팀은 추첨합니다.</p>
   <div class="bottom">
     <div class="timer" data-id="rest" data-min="5"></div>
-    <div class="vote"><p>쉬는 동안 VERY 어워즈에<br>투표해 주세요</p><img src="/1223/vote.svg" alt="VERY 어워즈 투표 폼 QR 코드"><p class="link">yonseivery.com/vote</p></div>
+    <div class="vote" data-awards><p>쉬는 동안 VERY 어워즈에<br>투표해 주세요</p><img src="/1223/vote.svg" alt="VERY 어워즈 투표 폼 QR 코드"><p class="link">yonseivery.com/vote</p></div>
   </div>
 </section>
 
@@ -351,7 +351,7 @@ body.awake #hud { opacity: 1; }
   <div class="btns" style="margin-top:auto"><a class="go" href="https://yonseivery.com/members/manage/invest" target="_blank" rel="noopener">순위 화면 열기</a></div>
 </section>
 
-<section class="slide" id="awards" data-land="side">
+<section class="slide" id="awards" data-awards data-land="side">
   <h2>영예로운 VERY 어워즈의<br>주인공은?</h2>
   <div class="list"></div>
 </section>
@@ -375,8 +375,8 @@ body.awake #hud { opacity: 1; }
   <div><kbd>↑ ↓</kbd>30초 더하기, 빼기</div>
   <div><kbd>N</kbd>다음 팀, 반론으로 넘기기</div>
   <div><kbd>O</kbd>고른 팀의 덱 열기</div>
-  <div><kbd>Enter</kbd>어워즈 수상자 공개</div>
-  <div><kbd>W</kbd>어워즈 수상자 미리 넣기</div>
+  <div data-awards><kbd>Enter</kbd>어워즈 수상자 공개</div>
+  <div data-awards><kbd>W</kbd>어워즈 수상자 미리 넣기</div>
   <div><kbd>F</kbd>전체 화면</div>
   <div><kbd>Home, End</kbd>첫 화면, 마지막 화면</div>
 </dialog>
@@ -405,14 +405,18 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)) } catc
 /* 주소 뒤에 ?v=2h를 붙이면 킬러 경쟁사 피칭을 뺀 2시간 버전이 된다. */
 const short = new URLSearchParams(location.search).get('v') === '2h'
 const SPEAKERS = short ? 3 : 5
-if (short) $$('[data-long]').forEach((el) => (el.matches('.slide') ? (el.className = '', el.hidden = true) : el.remove()))
+/* 어워즈는 뺐다(12/23). 주소 뒤에 ?awards를 붙이면 다시 나온다. */
+const awards = new URLSearchParams(location.search).has('awards')
+const drop = (el) => (el.matches('.slide') ? (el.className = '', el.hidden = true) : el.remove())
+if (short) $$('[data-long]').forEach(drop)
+if (!awards) $$('[data-awards]').forEach(drop)
 if (short) {
   $('#rest .lead').textContent = '다음 순서는 모의 투자입니다. 투자할 팀을 정해 주세요.'
 }
 
 /* ---------- 어워즈 화면은 부문마다 한 장 ---------- */
 const VOTE = '44기 투표'
-const AWARDS = [
+const AWARDS = !awards ? [] : [
   ['마감 1분 전', '마감 직전에 제출하고도 한 번도 늦지 않은 사람', '포털 제출 기록'],
   ['남의 덱도 파는 사람', '오늘 피치 가라오케에서 가장 설득력 있던 발표자', '현장 투표: 셋을 세면 동시에 가리켜 주세요'],
   ['VC보다 무서운 질문', '손만 들면 발표자 심장이 철렁하는 사람', VOTE],
@@ -482,7 +486,7 @@ function openWinners() {
 }
 
 /* ---------- 진행 순서 ---------- */
-$('#table .table').innerHTML = (short ? PROGRAM_2H : PROGRAM)
+$('#table .table').innerHTML = (short ? PROGRAM_2H : PROGRAM).filter((p) => awards || p !== 'VERY 어워즈')
   .map((name, i) => `<div class="row"><b class="thin">${i + 1}</b><span>${name}</span></div>`).join('')
 
 /* ---------- 칩 예시 ---------- */
@@ -791,7 +795,7 @@ function nextTeam() {
 addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]')) return
   const t = timerHere(), map = {
-    ArrowRight: next, PageDown: next, Enter: reveal, w: openWinners, ArrowLeft: () => step(-1), PageUp: () => step(-1),
+    ArrowRight: next, PageDown: next, Enter: reveal, w: awards && openWinners, ArrowLeft: () => step(-1), PageUp: () => step(-1),
     Home: () => show(0), End: () => show(slides.length - 1), ' ': () => (t ? t.toggle() : next()),
     ArrowUp: () => t?.plus(), ArrowDown: () => t?.minus(), r: () => t && (t.again ?? t.reset).call(t), n: nextTeam, o: openDeck, f: full, '?': () => $('#help').showModal(),
   }
