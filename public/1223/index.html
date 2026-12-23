@@ -150,6 +150,7 @@ h2 { font-size: calc(var(--u) * 116); }
 
 /* 시리즈 A, 어워즈 */
 .huge { font-size: calc(var(--u) * 250); line-height: .96; }
+.slide.skip { display: none; }
 .award h2 { font-size: calc(var(--u) * 190); letter-spacing: -.05em; line-height: 1.05; text-wrap: balance; max-width: calc(var(--u) * 1100); }
 .award .how { font-size: calc(var(--u) * 36); font-weight: 600; letter-spacing: -.015em; color: var(--sky); margin-top: calc(var(--u) * 18); }
 .award input { margin-top: auto; width: 100%; border: 0; border-bottom: calc(var(--u) * 3) solid rgb(255 255 255 / .3); background: none; font-size: calc(var(--u) * 120); font-weight: 800; letter-spacing: -.04em; padding: 0 0 calc(var(--u) * 14); border-radius: 0; }
@@ -303,11 +304,22 @@ body.awake #hud { opacity: 1; }
 <section class="slide" id="ir-rule" data-land="soft">
   <h2>실전 IR 피칭</h2>
   <p class="lead">데모데이와 같은 형식으로 팀당 5분 발표합니다.</p>
-  <p class="more">시간 배분과 장표 흐름을 데모데이와 같은 조건에서 점검합니다. 발표를 들으면서 모의 투자 때 어느 팀에 투자할지 생각해 주세요.</p>
+  <p class="more">시간 배분과 장표 흐름을 데모데이와 같은 조건에서 점검합니다.</p>
   <ul class="rules">
     <li>5분이 지나면 발표를 끊습니다.</li>
     <li>발표 순서는 덱 제출의 역순입니다.</li>
     <li data-long>앞에서 받은 공격을 반영해 발표합니다.</li>
+  </ul>
+</section>
+
+<section class="slide" id="money" data-land="towers0">
+  <h2>1인당 1억 원을 투자합니다</h2>
+  <p class="lead">1,000만 원 칩 10개를 팀에 나눠 투자합니다.</p>
+  <p class="more">발표를 들으면서 투자할 팀과 이유를 정해 주세요.</p>
+  <div class="chips"></div>
+  <ul class="rules">
+    <li>자기 팀에는 투자할 수 없고, 한 팀에 최대 5,000만 원까지 가능합니다.</li>
+    <li>투자한 팀마다 이유를 한 문장씩 적고,<br>투자하지 않은 팀도 한 곳을 골라 이유를 적습니다.</li>
   </ul>
 </section>
 
@@ -317,24 +329,13 @@ body.awake #hud { opacity: 1; }
   <div class="bottom"><div class="timer" data-id="ir" data-min="5"></div></div>
 </section>
 
-<section class="slide" id="money" data-land="towers0">
-  <h2>1인당 1억 원을 투자합니다</h2>
-  <p class="lead">1,000만 원 칩 10개를 팀에 나눠 투자합니다.</p>
-  <p class="more">투자한 이유와 하지 않은 이유는 다음 날 팀별로 전달합니다.</p>
-  <div class="chips"></div>
-  <ul class="rules">
-    <li>자기 팀에는 투자할 수 없고, 한 팀에 최대 5,000만 원까지 가능합니다.</li>
-    <li>투자한 팀마다 이유를 한 문장씩 적고,<br>투자하지 않은 팀도 한 곳을 골라 이유를 적습니다.</li>
-  </ul>
-</section>
-
 <section class="slide live" id="invest" data-land="towers">
   <div class="split">
     <div><img class="qr" src="/1223/qr.svg" alt="모의 투자 화면 QR 코드"><p class="url">yonseivery.com/members/invest</p></div>
     <div>
       <h2>지금 투자해 주세요</h2>
       <p class="lead">포털에 로그인하면 투자 화면이 나옵니다.<br>마감 전까지 수정할 수 있습니다.</p>
-      <div class="timer" data-id="invest" data-min="10"></div>
+      <div class="timer" data-id="invest" data-min="5"></div>
     </div>
   </div>
 </section>
@@ -375,7 +376,7 @@ body.awake #hud { opacity: 1; }
 
 <dialog id="winners">
   <form method="dialog">
-    <p>한 행에 하나씩, 부문 | 수상자 | 이유 순서로 적습니다. 이 브라우저에만 저장됩니다.</p>
+    <p>한 행에 하나씩, 부문 | 수상자 | 이유 순서로 적습니다. 수상자가 있는 부문만 화면에 나오고, 이 브라우저에만 저장됩니다.</p>
     <textarea spellcheck="false" aria-label="수상자 목록"></textarea>
     <div><button value="">닫기</button><button value="save">저장하고 모두 가리기</button></div>
   </form>
@@ -420,7 +421,6 @@ const AWARDS = [
   ['10년 후 연사로 모실 사람', '인사이트 세션 연사로 돌아올 것 같은 사람', VOTE],
   ['44기 MVP', '이 사람 없었으면 44기 큰일 났다', VOTE],
 ]
-$('#awards .list').innerHTML = AWARDS.map(([a]) => `<p>${a}</p>`).join('')
 $('#end').insertAdjacentHTML('beforebegin', AWARDS.map(([a, desc, how], i) => `
   <section class="slide live award" id="award${i}" data-land="winner">
     <h2>${a}</h2>
@@ -434,11 +434,15 @@ mem.won ??= {}
 mem.shown ??= {}
 const inputs = $$('.award input')
 function drawAwards() {
+  /* W 창에 결과를 넣으면 수상자가 있는 부문만 진행한다. */
+  const on = AWARDS.map(([a]) => a).filter((a, _, all) => mem.won[a] || !all.some((x) => mem.won[x]))
+  $('#awards .list').innerHTML = on.map((a) => `<p>${a}</p>`).join('')
   inputs.forEach((el, i) => {
     const name = AWARDS[i][0], shown = mem.shown[name]
     el.value = shown?.who ?? ''
     el.placeholder = mem.won[name] ? '수상자는?' : '수상자를 입력하고 Enter'
     el.nextElementSibling.textContent = shown?.why ?? ''
+    el.closest('.slide').classList.toggle('skip', !on.includes(name))
   })
 }
 /* 미리 넣은 수상자가 아직 가려져 있으면 공개하고 true를 돌려준다. */
@@ -731,7 +735,12 @@ function show(n, push = true) {
   document.activeElement?.blur?.()
 }
 /* 어워즈에서는 수상자를 먼저 공개하고, 한 번 더 누르면 다음 화면으로 간다. */
-function next() { if (!reveal()) show(at + 1) }
+function step(d) {
+  let n = at + d
+  while (slides[n]?.matches('.skip')) n += d
+  show(n)
+}
+function next() { if (!reveal()) step(1) }
 addEventListener('hashchange', () => { const i = slides.findIndex((s) => '#' + s.id === location.hash); if (i >= 0) show(i, false) })
 const timerHere = () => timers[$('.timer', slides[at])?.dataset.id]
 function full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() }
@@ -743,7 +752,7 @@ function nextTeam() {
 addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]')) return
   const t = timerHere(), map = {
-    ArrowRight: next, PageDown: next, Enter: reveal, w: openWinners, ArrowLeft: () => show(at - 1), PageUp: () => show(at - 1),
+    ArrowRight: next, PageDown: next, Enter: reveal, w: openWinners, ArrowLeft: () => step(-1), PageUp: () => step(-1),
     Home: () => show(0), End: () => show(slides.length - 1), ' ': () => (t ? t.toggle() : next()),
     ArrowUp: () => t?.plus(), ArrowDown: () => t?.minus(), r: () => t && (t.again ?? t.reset).call(t), n: nextTeam, f: full, '?': () => $('#help').showModal(),
   }
