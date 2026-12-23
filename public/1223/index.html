@@ -214,7 +214,7 @@ body.awake #hud { opacity: 1; }
   .slide.live { background: rgb(22 22 22 / .86); } .slide:not(.live) { background: rgb(255 255 255 / .82); }
   #hud { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before { transition-duration: .01s !important; animation-duration: .01s !important; animation-delay: 0s !important; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) { *, *::before { transition-duration: .01s !important; animation-duration: .01s !important; animation-delay: 0s !important; } }
 </style>
 </head>
 <body>
@@ -394,7 +394,8 @@ import { TEAMS, PROGRAM, PROGRAM_2H, clock, deckByTeam, drawKaraoke, duel, shuff
 
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+/* 강의실 컴퓨터는 윈도우 애니메이션 효과가 꺼져 있는 일이 많다. 진행 화면에서는 그 설정을 따르지 않는다. */
+const still = phone.matches && matchMedia('(prefers-reduced-motion: reduce)').matches
 const phone = matchMedia('(max-width: 760px) and (orientation: portrait)')
 
 /* 새로고침해도 추첨과 진행 상황이 유지되게 이 브라우저에만 저장한다. */
