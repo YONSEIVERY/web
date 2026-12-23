@@ -558,8 +558,8 @@ const button = (box, text, fn, cls = '') => {
   box.append(b); return b
 }
 /** 뽑는 동안 이름을 섞어 보여 주고 마지막 결과에서 멈춘다. */
-async function roll(show, final) {
-  if (!still) for (let i = 0; i < 16; i++) { show(shuffle(TEAMS)); await new Promise((r) => setTimeout(r, 50 + i * 9)) }
+async function roll(show, final, list = TEAMS) {
+  if (!still) for (let i = 0; i < 16; i++) { show(shuffle(list)); await new Promise((r) => setTimeout(r, 50 + i * 9)) }
   final(); quake = 1
 }
 
@@ -588,9 +588,12 @@ const kBtn = button(kBtns, mem.pairs ? '다시 추첨' : '추첨', (b) => (mem.p
 paintPairs()
 
 /* ---------- 대진 ---------- */
-function paintRing(order = mem.ring ?? TEAMS) {
+/* 라트라스는 킬러 경쟁사 피칭에서 빠진다(12/23). 이미 뽑은 대진이 있으면 그 팀만 뺀다. */
+const DUELERS = TEAMS.filter((t) => t !== '라트라스')
+if (mem.ring) { mem.ring = mem.ring.filter((t) => DUELERS.includes(t)); mem.dNow = (mem.dNow ?? 0) % DUELERS.length }
+function paintRing(order = mem.ring ?? DUELERS) {
   const box = $('#ring .nodes'), n = order.length
-  if (!box.children.length) box.innerHTML = TEAMS.map((t) => `<div class="node" data-t="${t}">${t}</div>`).join('')
+  if (!box.children.length) box.innerHTML = DUELERS.map((t) => `<div class="node" data-t="${t}">${t}</div>`).join('')
   order.forEach((t, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2, el = $$('.node', box).find((x) => x.dataset.t === t)
     el.style.left = 50 + Math.cos(a) * 46 + '%'; el.style.top = 50 + Math.sin(a) * 47 + '%'
@@ -600,7 +603,7 @@ function paintArcs() {
   const svg = $('#ring svg'), { clientWidth: w, clientHeight: h } = $('#ring .stage')
   if (!w) return
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
-  const n = TEAMS.length, rx = w * 0.46, ry = h * 0.47, p = (a) => [w / 2 + Math.cos(a) * rx, h / 2 + Math.sin(a) * ry]
+  const n = DUELERS.length, rx = w * 0.46, ry = h * 0.47, p = (a) => [w / 2 + Math.cos(a) * rx, h / 2 + Math.sin(a) * ry]
   let d = '', heads = ''
   for (let i = 0; i < n; i++) {
     const a0 = (i / n) * Math.PI * 2 - Math.PI / 2, a = a0 + Math.PI / n, [x, y] = p(a), [x2, y2] = p(a + 0.02), r = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI, s = w * 0.011
@@ -610,8 +613,8 @@ function paintArcs() {
   svg.innerHTML = d + heads
 }
 function drawRing() {
-  const next = shuffle(TEAMS)
-  roll((s) => paintRing(s), () => { Object.assign(mem, { ring: next, dNow: 0, dSide: 'attack' }); save(); paintRing(); paintDuel(true); rBtn.textContent = '다시 추첨' })
+  const next = shuffle(DUELERS)
+  roll((s) => paintRing(s), () => { Object.assign(mem, { ring: next, dNow: 0, dSide: 'attack' }); save(); paintRing(); paintDuel(true); rBtn.textContent = '다시 추첨' }, DUELERS)
 }
 const rBtn = button($('.btns', timers.design.el), mem.ring ? '다시 추첨' : '대진 추첨', (b) => (mem.ring ? sure(b, drawRing, '다시 추첨') : drawRing()))
 paintRing()
@@ -619,20 +622,20 @@ paintRing()
 /* ---------- 공격과 반론 ---------- */
 mem.dNow ??= 0; mem.dSide ??= 'attack'
 function paintDuel(reset) {
-  const order = mem.ring ?? TEAMS, d = duel(order, mem.dNow)
+  const order = mem.ring ?? DUELERS, d = duel(order, mem.dNow)
   $$('#duel .side').forEach((el) => { $('span', el).textContent = d[el.dataset.side]; el.classList.toggle('sel', el.dataset.side === mem.dSide) })
   if (reset) timers.duel.reset(mem.dSide === 'attack' ? 180_000 : 60_000)
   dBtn.textContent = mem.dSide === 'attack' ? '반론으로' : mem.dNow === order.length - 1 ? '처음 팀으로' : '다음 팀'
 }
 function nextDuel() {
   if (mem.dSide === 'attack') mem.dSide = 'defend'
-  else { mem.dSide = 'attack'; mem.dNow = (mem.dNow + 1) % TEAMS.length }
+  else { mem.dSide = 'attack'; mem.dNow = (mem.dNow + 1) % DUELERS.length }
   save(); paintDuel(true)
 }
 const dBox = $('.btns', timers.duel.el), dBtn = button(dBox, '', nextDuel)
 button(dBox, '이전', () => {
   if (mem.dSide === 'defend') mem.dSide = 'attack'
-  else { mem.dSide = 'defend'; mem.dNow = (mem.dNow + TEAMS.length - 1) % TEAMS.length }
+  else { mem.dSide = 'defend'; mem.dNow = (mem.dNow + DUELERS.length - 1) % DUELERS.length }
   save(); paintDuel(true)
 })
 timers.duel.el.querySelector('[data-t=reset]').dataset.t = 'again'
