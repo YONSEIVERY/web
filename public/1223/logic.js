@@ -12,6 +12,21 @@ export const TEAMS = [
   'TICKER',
 ]
 
+/** 파일 이름에 팀 이름과 다르게 적히는 표기. */
+const ALIAS = { 라트라스: ['latrace'], 임장메이트: ['임앤장'], TICKER: ['트리플웨이브'] }
+const plain = (s) => s.normalize('NFC').toLowerCase().replace(/[^0-9a-z가-힣]/g, '')
+
+/** 최근 제출부터 온 파일을 팀에 맞춘다. 팀마다 가장 최근 파일 하나이고, Map 순서가 발표 순서(제출 역순)다. */
+export function deckByTeam(files) {
+  const out = new Map()
+  for (const f of files) {
+    const name = plain(f.name)
+    const team = TEAMS.find((t) => [t, ...(ALIAS[t] ?? [])].some((a) => name.includes(plain(a))))
+    if (team && !out.has(team)) out.set(team, f)
+  }
+  return out
+}
+
 export const PROGRAM = ['피치 가라오케', '실전 IR 피칭', '휴식', '킬러 경쟁사 피칭', '모의 투자', 'VERY 어워즈']
 // 2시간 안에 마칠 때 쓴다(주소 뒤 ?v=2h).
 export const PROGRAM_2H = ['피치 가라오케', '실전 IR 피칭', '휴식', '모의 투자', 'VERY 어워즈']

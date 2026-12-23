@@ -174,6 +174,11 @@ body.awake #hud { opacity: 1; }
 #hud button { border: 0; background: rgb(138 143 154 / .2); border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 12) calc(var(--u) * 18); line-height: 1; }
 #pill { position: fixed; left: calc(var(--u) * 36); bottom: calc(var(--u) * 30); font-size: calc(var(--u) * 34); font-weight: 700; background: var(--cobalt); color: #fff; border: 0; border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 14) calc(var(--u) * 22); line-height: 1; z-index: 5; }
 #pill[hidden] { display: none; }
+#deck { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; border: 0; padding: 0; background: #161616; overflow: hidden; }
+#deck iframe { width: 100%; height: 100%; border: 0; display: block; }
+#deck div { position: absolute; right: calc(var(--u) * 24); bottom: calc(var(--u) * 20); display: flex; gap: calc(var(--u) * 10); }
+#deck button { border: 0; border-radius: calc(var(--u) * 10); padding: calc(var(--u) * 10) calc(var(--u) * 20); background: rgb(22 22 22 / .78); color: #fff; font-size: calc(var(--u) * 30); font-weight: 700; font-variant-numeric: tabular-nums; }
+#deck button.over { background: #d3302f; }
 #help { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; border: 0; padding: calc(var(--u) * 56) calc(var(--u) * 64); border-radius: calc(var(--u) * 16); background: #fff; color: var(--ink); font-size: calc(var(--u) * 34); line-height: 1.7; }
 #winners { position: fixed; inset: 0; margin: auto; width: calc(var(--u) * 1400); border: 0; padding: calc(var(--u) * 48); border-radius: calc(var(--u) * 16); background: #fff; color: var(--ink); font-size: calc(var(--u) * 28); }
 #winners textarea { width: 100%; height: calc(var(--u) * 560); margin: calc(var(--u) * 24) 0; padding: calc(var(--u) * 20); font: inherit; line-height: 1.6; border: 1px solid #8a8f9a; border-radius: calc(var(--u) * 10); }
@@ -361,6 +366,7 @@ body.awake #hud { opacity: 1; }
 </section>
 
 <button id="pill" hidden></button>
+<dialog id="deck"><iframe title="발표 덱"></iframe><div><button data-act="time"></button><button data-act="close">닫기</button></div></dialog>
 <div id="hud"><span id="page"></span><button data-act="help">조작법</button><button data-act="full">전체 화면</button></div>
 <dialog id="help">
   <div><kbd>← →</kbd>이전, 다음 화면</div>
@@ -368,6 +374,7 @@ body.awake #hud { opacity: 1; }
   <div><kbd>R</kbd>타이머 초기화</div>
   <div><kbd>↑ ↓</kbd>30초 더하기, 빼기</div>
   <div><kbd>N</kbd>다음 팀, 반론으로 넘기기</div>
+  <div><kbd>O</kbd>고른 팀의 덱 열기</div>
   <div><kbd>Enter</kbd>어워즈 수상자 공개</div>
   <div><kbd>W</kbd>어워즈 수상자 미리 넣기</div>
   <div><kbd>F</kbd>전체 화면</div>
@@ -383,7 +390,7 @@ body.awake #hud { opacity: 1; }
 </dialog>
 
 <script type="module">
-import { TEAMS, PROGRAM, PROGRAM_2H, clock, drawKaraoke, duel, shuffle } from '/1223/logic.js'
+import { TEAMS, PROGRAM, PROGRAM_2H, clock, deckByTeam, drawKaraoke, duel, shuffle } from '/1223/logic.js'
 
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -630,15 +637,48 @@ paintDuel(true)
 /* ---------- IR ---------- */
 mem.irUsed ??= []; mem.irNow ??= null
 function paintIr() {
-  $('#ir .teams').innerHTML = TEAMS.map((t) => `<button class="${t === mem.irNow ? 'sel' : mem.irUsed.includes(t) ? 'used' : ''}" data-t="${t}">${t}</button>`).join('')
+  $('#ir .teams').innerHTML = irOrder().map((t) => `<button class="${t === mem.irNow ? 'sel' : mem.irUsed.includes(t) ? 'used' : ''}" data-t="${t}">${t}</button>`).join('')
   $('#ir .name').textContent = mem.irNow ?? '발표 팀 선택'
 }
-$('#ir .teams').addEventListener('click', (e) => {
-  const t = e.target.dataset.t; if (!t) return
+function pickIr(t) {
   if (mem.irNow && mem.irNow !== t && !mem.irUsed.includes(mem.irNow)) mem.irUsed.push(mem.irNow)
   mem.irUsed = mem.irUsed.filter((x) => x !== t); mem.irNow = t; save(); timers.ir.reset(); paintIr()
+}
+$('#ir .teams').addEventListener('click', (e) => { if (e.target.dataset.t) pickIr(e.target.dataset.t) })
+
+/* ---------- 덱 ----------
+   포털 12주차 제출물을 임원진으로 로그인한 브라우저에서만 받아 둔다. 저장소와 이 페이지에는 파일을 두지 않는다. */
+let decks = new Map(), deckState = '덱 불러오는 중'
+const irOrder = () => [...decks.keys(), ...TEAMS.filter((t) => !decks.has(t))]
+const deckNow = () => (slides[at].id === 'karaoke' ? mem.pairs?.[mem.kNow]?.deck : slides[at].id === 'ir' ? mem.irNow : null)
+const deckBtns = [button(kBtns, '', openDeck), button($('.btns', timers.ir.el), '', openDeck)]
+function paintDecks() { deckBtns.forEach((b) => { b.textContent = deckState }) }
+async function openDeck() {
+  const d = decks.get(deckNow())
+  if (!d) return
+  $('#deck iframe').src = `${await d.blob}#toolbar=0&navpanes=0&view=Fit`
+  $('#deck').showModal()
+}
+$('#deck iframe').addEventListener('load', () => $('#deck iframe').focus())
+$('#deck').addEventListener('close', () => { $('#deck iframe').src = 'about:blank' })
+$('#deck').addEventListener('click', (e) => {
+  if (e.target.dataset.act === 'close') $('#deck').close()
+  if (e.target.dataset.act === 'time') { timerHere()?.toggle(); $('#deck iframe').focus() }
 })
-paintIr()
+async function loadDecks() {
+  try {
+    const res = await fetch('/members/manage/decks?session=0b1473fd-9371-4a92-b464-d14c24d50676', { redirect: 'manual' })
+    if (!res.ok) throw new Error('login')
+    decks = deckByTeam(await res.json())
+    let done = 0
+    for (const d of decks.values()) {
+      const got = fetch(d.url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob() })
+      d.blob = got.then((b) => URL.createObjectURL(new Blob([b], { type: 'application/pdf' })))
+      d.blob.then(() => { done++; deckState = done === decks.size ? '덱 열기' : `덱 열기 (${done}/${decks.size})`; paintDecks() }, () => {})
+    }
+  } catch { deckState = '포털 로그인 후 덱 열기' }
+  paintDecks(); paintIr()
+}
 
 /* ---------- 지형 ---------- */
 // x, y: 화면 비율 위치 / s: 크기 / gap: 층 간격 / h: 층별 높이 / a: 선 농도 / t: 기둥, w: 1위 기둥만
@@ -744,6 +784,7 @@ function full() { document.fullscreenElement ? document.exitFullscreen() : docum
 function nextTeam() {
   const id = slides[at].id
   if (id === 'duel') nextDuel()
+  if (id === 'ir') { const o = irOrder(); pickIr(o[(o.indexOf(mem.irNow) + 1) % o.length]) }
   if (id === 'karaoke' && mem.pairs) pickPair((mem.kNow + 1) % mem.pairs.length)
 }
 addEventListener('keydown', (e) => {
@@ -751,9 +792,9 @@ addEventListener('keydown', (e) => {
   const t = timerHere(), map = {
     ArrowRight: next, PageDown: next, Enter: reveal, w: openWinners, ArrowLeft: () => step(-1), PageUp: () => step(-1),
     Home: () => show(0), End: () => show(slides.length - 1), ' ': () => (t ? t.toggle() : next()),
-    ArrowUp: () => t?.plus(), ArrowDown: () => t?.minus(), r: () => t && (t.again ?? t.reset).call(t), n: nextTeam, f: full, '?': () => $('#help').showModal(),
+    ArrowUp: () => t?.plus(), ArrowDown: () => t?.minus(), r: () => t && (t.again ?? t.reset).call(t), n: nextTeam, o: openDeck, f: full, '?': () => $('#help').showModal(),
   }
-  const key = { ㄱ: 'r', ㅜ: 'n', ㄹ: 'f', ㅈ: 'w' }[e.key] ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
+  const key = { ㄱ: 'r', ㅜ: 'n', ㅐ: 'o', ㄹ: 'f', ㅈ: 'w' }[e.key] ?? (e.key.length === 1 ? e.key.toLowerCase() : e.key)
   if (e.code === 'Space' && e.target.matches('button, a')) return
   if (map[key]) { e.preventDefault(); map[key]() }
 })
@@ -767,8 +808,13 @@ setInterval(() => {
   Object.values(timers).forEach((t) => t.tick())
   const run = Object.values(timers).find((t) => t.running && !(slides[at].contains(t.el)))
   const pill = $('#pill'); pill.hidden = !run || phone.matches
+  const t = $('#deck').open && timerHere()
+  if (t) { const b = $('#deck [data-act=time]'); b.textContent = clock(t.ms); b.classList.toggle('over', t.ms <= 0) }
   if (run) { pill.textContent = clock(run.ms); pill.onclick = () => show(slides.findIndex((s) => s.contains(run.el))) }
 }, 100)
+
+paintDecks(); paintIr()
+if (!phone.matches) loadDecks()
 
 if (phone.matches) {
   new IntersectionObserver((list) => list.forEach((x) => { if (x.isIntersecting) { at = slides.indexOf(x.target); aim = LAND[x.target.dataset.land]; clockId = null } }), { threshold: .55 }).observe(slides[0])
