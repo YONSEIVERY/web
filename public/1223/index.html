@@ -660,7 +660,8 @@ async function openDeck() {
   $('#deck').showModal()
 }
 $('#deck iframe').addEventListener('load', () => $('#deck iframe').focus())
-$('#deck').addEventListener('close', () => { $('#deck iframe').src = 'about:blank' })
+/* close 이벤트는 늦게 올 수 있다. 그사이 다른 덱을 열었으면 비우지 않는다. */
+$('#deck').addEventListener('close', () => { if (!$('#deck').open) $('#deck iframe').src = 'about:blank' })
 $('#deck').addEventListener('click', (e) => {
   if (e.target.dataset.act === 'close') $('#deck').close()
   if (e.target.dataset.act === 'time') { timerHere()?.toggle(); $('#deck iframe').focus() }
