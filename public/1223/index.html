@@ -296,7 +296,7 @@ body.awake #hud { opacity: 1; }
   <h2>휴식</h2>
   <p class="lead">다음 순서는 실전 IR 피칭입니다. 발표 자료를 준비해 주세요.</p>
   <div class="bottom">
-    <div class="timer" data-id="rest" data-min="10"></div>
+    <div class="timer" data-id="rest" data-min="5"></div>
     <div class="vote"><p>쉬는 동안 VERY 어워즈에<br>투표해 주세요</p><img src="/1223/vote.svg" alt="VERY 어워즈 투표 폼 QR 코드"><p class="link">yonseivery.com/vote</p></div>
   </div>
 </section>
@@ -403,7 +403,6 @@ if (short) $$('[data-long]').forEach((el) => (el.matches('.slide') ? (el.classNa
 if (short) {
   $('#ir').after($('#rest'))
   $('#rest .lead').textContent = '다음 순서는 모의 투자입니다. 투자할 팀을 정해 주세요.'
-  $('#rest .timer').dataset.min = 5
 }
 
 /* ---------- 어워즈 화면은 부문마다 한 장 ---------- */
