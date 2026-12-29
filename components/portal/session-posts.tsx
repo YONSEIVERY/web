@@ -147,7 +147,11 @@ export async function SessionPosts({
               teams={session.post_teams}
               attachments={session.post_attachments}
               label="조 제출"
-              placeholder="책 내용 정리, 토론 정리를 적고 인증샷과 녹음본을 함께 올려주세요."
+              placeholder={
+                session.post_attachments
+                  ? '책 내용 정리, 토론 정리를 적고 인증샷과 녹음본을 함께 올려주세요.'
+                  : '내용이나 링크를 적어주세요.'
+              }
             />
           )}
           {wantsSolo && (
